@@ -139,8 +139,9 @@ those bits with a non-zero exit. Do the same after changing a test.
   slice 0 and bank A slice 1; NPU_SLICE slice 0 of the bus is the bottom
   instance, so README slice `[s]` is bus slice `7-s`. SOC_DEBUG instance `k`
   (column `k+1`) is slice `k`.
-- **`MAX_BITBYTES`.** The bitstream is about 18 KB because the border rows
-  carry configuration frames. `MAX_BITBYTES` (32768) must be the same in
+- **`MAX_BITBYTES`.** The bitstream is 20 + columns x 47 frames x 76 + 4 bytes
+  (q-of-n frame strobes, border rows with configuration frames): 39316 bytes
+  with 11 columns, 42888 with 12. `MAX_BITBYTES` (49152) must be the same in
   `Taskfile.yml` and every testbench's `localparam`; `makehex.py`
   aborts with an `AssertionError` when the bitstream outgrows it.
 - **Two files per design.** The Taskfile's synthesis reads both

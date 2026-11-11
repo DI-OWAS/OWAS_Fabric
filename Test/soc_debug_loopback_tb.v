@@ -96,7 +96,7 @@ module soc_debug_loopback_tb;
         m_irq3     <= raw_irq3;
     end
 
-    localparam integer MAX_BITBYTES = 32768;  // must match MAX_BITBYTES in Test/Taskfile.yml
+    localparam integer MAX_BITBYTES = 49152;  // must match MAX_BITBYTES in Test/Taskfile.yml
     reg [7:0] bitstream[MAX_BITBYTES];
     reg [2047:0] bitstream_hex_arg;
     reg [2047:0] output_waveform_arg;

@@ -165,7 +165,7 @@ module npu_accum_loopback_tb;
     wire [63:0] exp_wdata = {exp_wdata_a, exp_wdata_b};
     wire [5:0]  exp_rbs   = {exp_rbs_a, exp_rbs_b};
 
-    localparam integer MAX_BITBYTES = 32768;  // must match MAX_BITBYTES in Test/Taskfile.yml
+    localparam integer MAX_BITBYTES = 49152;  // must match MAX_BITBYTES in Test/Taskfile.yml
     reg [7:0] bitstream[MAX_BITBYTES];
     reg [2047:0] bitstream_hex_arg;
     reg [2047:0] output_waveform_arg;

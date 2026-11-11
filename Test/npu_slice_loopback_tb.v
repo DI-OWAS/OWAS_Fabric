@@ -393,7 +393,7 @@ module npu_slice_loopback_tb;
     wire [7:0]  exp_wse   = {e_wse0, e_wse1, e_wse2, e_wse3, e_wse4, e_wse5, e_wse6, e_wse7};
     wire [31:0] exp_xbar  = {e_xbar0, e_xbar1, e_xbar2, e_xbar3, e_xbar4, e_xbar5, e_xbar6, e_xbar7};
 
-    localparam integer MAX_BITBYTES = 32768;  // must match MAX_BITBYTES in Test/Taskfile.yml
+    localparam integer MAX_BITBYTES = 49152;  // must match MAX_BITBYTES in Test/Taskfile.yml
     reg [7:0] bitstream[MAX_BITBYTES];
     reg [2047:0] bitstream_hex_arg;
     reg [2047:0] output_waveform_arg;
