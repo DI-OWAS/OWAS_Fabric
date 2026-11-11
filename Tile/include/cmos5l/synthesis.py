@@ -165,7 +165,7 @@ def own_ties_for_async_pins(d, hicell: list, locell: list) -> int:
             if sig.size() != 1 or not sig.is_fully_const():
                 continue
             tcell, tport = hicell if sig.as_bool() else locell
-            wire = top.addWire(ys.IdString(f"\\tie_async_{n}"), 1)
+            wire = top.addWire(ys.IdString(f"\\tie_async_{n}_net"), 1)  # wires and cells share the name space
             tie = top.addCell(ys.IdString(f"\\tie_async_{n}"), ys.IdString(f"\\{tcell}"))
             tie.setPort(ys.IdString(f"\\{tport}"), ys.SigSpec(wire))
             cell.setPort(pname, ys.SigSpec(wire))
