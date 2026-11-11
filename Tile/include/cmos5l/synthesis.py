@@ -73,7 +73,8 @@ def library_priority(path: str) -> int:
 
 
 # Options from FABULOUS_SYNTH_RECIPE_OPTIONS (strings); set in synthesize(), defaults keep
-# the established recipe: direct_port_drive=false, tie_singleton=false, mux4_cost=210,
+# the established recipe: direct_port_drive=false, tie_singleton=false (true: one tie cell per
+# polarity; data: like true, but asynchronous set/reset pins keep their own tie cell), mux4_cost=210,
 # mux2_cost=100.
 RECIPE_OPTIONS: dict = {}
 
@@ -145,6 +146,32 @@ def drive_output_ports_directly(d):
     top.new_connections(new_conns)
     ys.log(f"drive_output_ports_directly: {len(moved)} output port bits now driven by their cell\n")
     return len(moved)
+
+
+def own_ties_for_async_pins(d, hicell: list, locell: list) -> int:
+    """Give every constant asynchronous set/reset pin (RESET_B, SET_B) its own tie cell.
+
+    Runs before `hilomap -singleton`, which then shares one tie cell per polarity among the
+    remaining constant inputs (switch-matrix mux inputs). A shared, long and weakly driven tie
+    net on an asynchronous reset could pick up crosstalk glitches that clear the flip-flops;
+    with one tie cell per pin the reset nets stay short, as in the default (non-singleton) map.
+    """
+    top = d.top_module()
+    n = 0
+    for cell in list(top.cells_.values()):
+        for pname, sig in list(cell.connections().items()):
+            if pname.str() not in ("\\RESET_B", "\\SET_B") or cell.output(pname):
+                continue
+            if sig.size() != 1 or not sig.is_fully_const():
+                continue
+            tcell, tport = hicell if sig.as_bool() else locell
+            wire = top.addWire(ys.IdString(f"\\tie_async_{n}"), 1)
+            tie = top.addCell(ys.IdString(f"\\tie_async_{n}"), ys.IdString(f"\\{tcell}"))
+            tie.setPort(ys.IdString(f"\\{tport}"), ys.SigSpec(wire))
+            cell.setPort(pname, ys.SigSpec(wire))
+            n += 1
+    ys.log(f"own_ties_for_async_pins: {n} asynchronous set/reset pins tied by their own tie cell\n")
+    return n
 
 
 def librelane_proc(d: ys.Design, report_dir: str):
@@ -620,13 +647,18 @@ def synthesize(
             flag = "-zero" if value == "low" else "-one"
             d.run_pass("setundef", flag)
 
+        tie_mode = recipe_option("tie_singleton", "false")
+        if tie_mode == "data":
+            own_ties_for_async_pins(
+                d, config["SYNTH_TIEHI_CELL"].split("/"), config["SYNTH_TIELO_CELL"].split("/")
+            )
         d.run_pass(
             "hilomap",
             "-hicell",
             *config["SYNTH_TIEHI_CELL"].split("/"),
             "-locell",
             *config["SYNTH_TIELO_CELL"].split("/"),
-            *(["-singleton"] if recipe_option("tie_singleton", "false") == "true" else []),
+            *(["-singleton"] if tie_mode in ("true", "data") else []),
         )
 
         if config["SYNTH_SPLITNETS"]:
