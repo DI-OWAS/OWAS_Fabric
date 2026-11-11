@@ -65,10 +65,35 @@ module EXT_PMOD_BEL #(
     wire [7:0] effective_fab_o  = FAB_PMOD_O;
     wire [7:0] effective_fab_oe = TIE_OFF_OE ? STATIC_OE : FAB_PMOD_OE;
 
-    always @(posedge UserCLK) begin
-        reg_pmod_o  <= effective_fab_o;
-        reg_pmod_oe <= effective_fab_oe;
-        reg_fab_i   <= LOOPBACK_EN ? effective_fab_o : PMOD_IO_I;
+    wire [7:0] next_fab_i = LOOPBACK_EN ? effective_fab_o : PMOD_IO_I;
+
+    // UserCLK through 4 leaf buffers, 6 FFs each: one leaf per two PMOD bits
+    // (the output, output enable and input register of a bit sit at its pins).
+    wire clk_l0, clk_l1, clk_l2, clk_l3;
+    clk_leaf_buf inst_clk_leaf0 (.A(UserCLK), .X(clk_l0));
+    clk_leaf_buf inst_clk_leaf1 (.A(UserCLK), .X(clk_l1));
+    clk_leaf_buf inst_clk_leaf2 (.A(UserCLK), .X(clk_l2));
+    clk_leaf_buf inst_clk_leaf3 (.A(UserCLK), .X(clk_l3));
+
+    always @(posedge clk_l0) begin
+        reg_pmod_o[1:0]  <= effective_fab_o[1:0];
+        reg_pmod_oe[1:0] <= effective_fab_oe[1:0];
+        reg_fab_i[1:0]   <= next_fab_i[1:0];
+    end
+    always @(posedge clk_l1) begin
+        reg_pmod_o[3:2]  <= effective_fab_o[3:2];
+        reg_pmod_oe[3:2] <= effective_fab_oe[3:2];
+        reg_fab_i[3:2]   <= next_fab_i[3:2];
+    end
+    always @(posedge clk_l2) begin
+        reg_pmod_o[5:4]  <= effective_fab_o[5:4];
+        reg_pmod_oe[5:4] <= effective_fab_oe[5:4];
+        reg_fab_i[5:4]   <= next_fab_i[5:4];
+    end
+    always @(posedge clk_l3) begin
+        reg_pmod_o[7:6]  <= effective_fab_o[7:6];
+        reg_pmod_oe[7:6] <= effective_fab_oe[7:6];
+        reg_fab_i[7:6]   <= next_fab_i[7:6];
     end
 
     wire [7:0] active_out = BYPASS_OUT_REG ? effective_fab_o  : reg_pmod_o;

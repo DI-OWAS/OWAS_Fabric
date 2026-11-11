@@ -48,21 +48,38 @@ module NPU_ACCUM_SRAM_BEL #(
     wire [7:0] WRITE_LOCK = ConfigBits[7:0];
     wire [7:0] active_we  = FAB_WE & ~WRITE_LOCK;
 
+    // UserCLK through 11 leaf buffers, one per register byte (the FFs of a byte
+    // sit together at its pins): ADDR, WE, WDATA x4, READ_BANK_SEL, RDATA x4.
+    wire clk_l0, clk_l1, clk_l2, clk_l3, clk_l4, clk_l5, clk_l6, clk_l7, clk_l8, clk_l9, clk_l10;
+    clk_leaf_buf inst_clk_leaf0  (.A(UserCLK), .X(clk_l0));
+    clk_leaf_buf inst_clk_leaf1  (.A(UserCLK), .X(clk_l1));
+    clk_leaf_buf inst_clk_leaf2  (.A(UserCLK), .X(clk_l2));
+    clk_leaf_buf inst_clk_leaf3  (.A(UserCLK), .X(clk_l3));
+    clk_leaf_buf inst_clk_leaf4  (.A(UserCLK), .X(clk_l4));
+    clk_leaf_buf inst_clk_leaf5  (.A(UserCLK), .X(clk_l5));
+    clk_leaf_buf inst_clk_leaf6  (.A(UserCLK), .X(clk_l6));
+    clk_leaf_buf inst_clk_leaf7  (.A(UserCLK), .X(clk_l7));
+    clk_leaf_buf inst_clk_leaf8  (.A(UserCLK), .X(clk_l8));
+    clk_leaf_buf inst_clk_leaf9  (.A(UserCLK), .X(clk_l9));
+    clk_leaf_buf inst_clk_leaf10 (.A(UserCLK), .X(clk_l10));
+
     // -------------------------------------------------------------------------
     // Outbound Launch Pipeline Registers (Fabric -> NPU: +1 Clock Cycle)
     // -------------------------------------------------------------------------
-    always @(posedge UserCLK) begin
-        NPU_ADDR          <= FAB_ADDR;
-        NPU_WE            <= active_we;
-        NPU_WDATA         <= FAB_WDATA;
-        NPU_READ_BANK_SEL <= FAB_READ_BANK_SEL;
-    end
+    always @(posedge clk_l0) NPU_ADDR          <= FAB_ADDR;
+    always @(posedge clk_l1) NPU_WE            <= active_we;
+    always @(posedge clk_l2) NPU_WDATA[7:0]    <= FAB_WDATA[7:0];
+    always @(posedge clk_l3) NPU_WDATA[15:8]   <= FAB_WDATA[15:8];
+    always @(posedge clk_l4) NPU_WDATA[23:16]  <= FAB_WDATA[23:16];
+    always @(posedge clk_l5) NPU_WDATA[31:24]  <= FAB_WDATA[31:24];
+    always @(posedge clk_l6) NPU_READ_BANK_SEL <= FAB_READ_BANK_SEL;
 
     // -------------------------------------------------------------------------
     // Inbound Capture Pipeline Registers (NPU -> Fabric: +1 Clock Cycle)
     // -------------------------------------------------------------------------
-    always @(posedge UserCLK) begin
-        FAB_RDATA <= NPU_RDATA;
-    end
+    always @(posedge clk_l7)  FAB_RDATA[7:0]   <= NPU_RDATA[7:0];
+    always @(posedge clk_l8)  FAB_RDATA[15:8]  <= NPU_RDATA[15:8];
+    always @(posedge clk_l9)  FAB_RDATA[23:16] <= NPU_RDATA[23:16];
+    always @(posedge clk_l10) FAB_RDATA[31:24] <= NPU_RDATA[31:24];
 
 endmodule

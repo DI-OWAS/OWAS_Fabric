@@ -49,8 +49,20 @@ module NPU_SLICE_DATA_SRAM_BEL #(
     (* FABulous, GLOBAL *) input wire [NoConfigBits-1:0] ConfigBits
 );
 
+    // UserCLK through leaf buffers: 6 for the registers (at most 8 FFs each,
+    // grouped by pin position) and one of the same cell for the clock forwarded
+    // to the act bank, so the forwarded clock and the interface registers have
+    // the same insertion delay.
+    wire clk_l0, clk_l1, clk_l2, clk_l3, clk_l4, clk_l5;
+    clk_leaf_buf inst_clk_leaf0 (.A(UserCLK), .X(clk_l0));
+    clk_leaf_buf inst_clk_leaf1 (.A(UserCLK), .X(clk_l1));
+    clk_leaf_buf inst_clk_leaf2 (.A(UserCLK), .X(clk_l2));
+    clk_leaf_buf inst_clk_leaf3 (.A(UserCLK), .X(clk_l3));
+    clk_leaf_buf inst_clk_leaf4 (.A(UserCLK), .X(clk_l4));
+    clk_leaf_buf inst_clk_leaf5 (.A(UserCLK), .X(clk_l5));
+
     // Route the fabric user clock to an external pin.
-    assign FAB_USER_CLK = UserCLK;
+    clk_leaf_buf inst_clk_user_out (.A(UserCLK), .X(FAB_USER_CLK));
 
     // -------------------------------------------------------------------------
     // Bit 0:   FORCE_ZERO_XBAR     -> Clamps [3] to 1'b1 (crossbar MSB=1 forces zero)
@@ -75,20 +87,29 @@ module NPU_SLICE_DATA_SRAM_BEL #(
     // -------------------------------------------------------------------------
     // Outbound Launch Pipeline Registers (Fabric -> NPU: +1 Clock Cycle)
     // -------------------------------------------------------------------------
-    always @(posedge UserCLK) begin
-        NPU_ACT_ADDR        <= FAB_ACT_ADDR;
-        NPU_ACT_WDATA       <= FAB_ACT_WDATA;
+    always @(posedge clk_l0) begin
+        NPU_ACT_ADDR[7:0]   <= FAB_ACT_ADDR[7:0];
+    end
+    always @(posedge clk_l1) begin
+        NPU_ACT_ADDR[8]     <= FAB_ACT_ADDR[8];
         NPU_ACT_WE          <= active_act_we;
-        NPU_WEIGHT_IN       <= FAB_WEIGHT_IN;
         NPU_WEIGHT_SHIFT_EN <= FAB_WEIGHT_SHIFT_EN;
         NPU_XBAR_SEL        <= active_xbar_sel;
+    end
+    always @(posedge clk_l2) begin
+        NPU_ACT_WDATA       <= FAB_ACT_WDATA;
+    end
+    always @(posedge clk_l3) begin
+        NPU_WEIGHT_IN       <= FAB_WEIGHT_IN;
     end
 
     // -------------------------------------------------------------------------
     // Inbound Capture Pipeline Registers (NPU -> Fabric: +1 Clock Cycle)
     // -------------------------------------------------------------------------
-    always @(posedge UserCLK) begin
+    always @(posedge clk_l4) begin
         FAB_ACT_RDATA <= NPU_ACT_RDATA;
+    end
+    always @(posedge clk_l5) begin
         FAB_OUT_ACT   <= NPU_OUT_ACT;
     end
 
