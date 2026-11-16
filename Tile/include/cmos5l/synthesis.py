@@ -75,12 +75,34 @@ def library_priority(path: str) -> int:
 # Options from FABULOUS_SYNTH_RECIPE_OPTIONS (strings); set in synthesize(), defaults keep
 # the established recipe: direct_port_drive=false, tie_singleton=false (true: one tie cell per
 # polarity; data: like true, but asynchronous set/reset pins keep their own tie cell), mux4_cost=210,
-# mux2_cost=100.
+# mux2_cost=100, port_buffer_cells="" (see resize_port_buffers).
 RECIPE_OPTIONS: dict = {}
 
 
 def recipe_option(name: str, default: str) -> str:
     return str(RECIPE_OPTIONS.get(name, default))
+
+
+def resize_port_buffers(d, rules: str, buffer: list) -> None:
+    """Give the `insbuf` buffers that drive selected output ports another cell type.
+
+    `rules` is "GLOB=CELL;GLOB=CELL;..." in priority order: a buffer of the SYNTH_BUFFER_CELL
+    type whose output pin drives an output port matching GLOB (yosys wildcard, e.g. `*4BEG*`)
+    becomes CELL (same pins). The first matching rule wins, buffers no rule matches keep the
+    default cell. Used for the tile wire drivers: each BEG port drives the neighbour tile's END
+    net or MID net (about 20-110 fF in the FLUT tile), which the default buf_1 drives slowly.
+    """
+    cell, _, out = buffer
+    top = d.top_module()
+
+    def count() -> int:
+        return sum(1 for c in top.cells_.values() if c.type.str() == f"\\{cell}")
+
+    for rule in filter(None, (r.strip() for r in rules.split(";"))):
+        pattern, new = (s.strip() for s in rule.split("=", 1))
+        before = count()
+        d.run_pass("chtype", "-set", new, f"o:{pattern}", f"%ci1:+[{out}]", f"t:{cell}", "%i")
+        ys.log(f"resize_port_buffers: {before - count()} {cell} -> {new} (ports {pattern})\n")
 
 
 def drive_output_ports_directly(d):
@@ -670,6 +692,8 @@ def synthesize(
             d.run_pass("opt_clean", "-purge")
         if config["SYNTH_DIRECT_WIRE_BUFFERING"]:
             d.run_pass("insbuf", "-buf", *config["SYNTH_BUFFER_CELL"].split("/"))
+            if rules := recipe_option("port_buffer_cells", ""):
+                resize_port_buffers(d, rules, config["SYNTH_BUFFER_CELL"].split("/"))
 
         d.tee("check", o=os.path.join(report_dir, "chk.rpt"))
         d.tee("stat", "-json", *lib_arguments, o=os.path.join(report_dir, "stat.json"))
