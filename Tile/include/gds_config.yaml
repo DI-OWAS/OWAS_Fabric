@@ -64,6 +64,15 @@ pdk::gf180mcuD:
 
 # Shared CMOS5L synthesis, small-latch views, placement and routing settings.
 pdk::ihp-sg13cmos5l:
+  # Timing constraints of the chip top (chip-di-owas units/top/rtl2gds: diowas_top_signoff.sdc, config.yaml),
+  # replacing the PDK placeholders (0.25 ns uncertainty, 5 % derate, fanout 10)
+  CLOCK_UNCERTAINTY_CONSTRAINT: 0.1
+  TIME_DERATING_CONSTRAINT: 0
+  CLOCK_TRANSITION_CONSTRAINT: 0.25
+  MAX_TRANSITION_CONSTRAINT: 0.8
+  MAX_FANOUT_CONSTRAINT: 16
+  PL_RESIZER_HOLD_SLACK_MARGIN: 0.15
+  GRT_RESIZER_HOLD_SLACK_MARGIN: 0.15
   DIODE_ON_PORTS: both
   RUN_LINTER: false
   DPL_CELL_PADDING: 0
