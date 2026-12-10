@@ -141,6 +141,18 @@ X0Y0:
     - Tile_X0Y0_FrameData\[\d+\]
     reverse_result: false
     sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - AXI_M_SOC_ARBURST0
+    - AXI_M_SOC_ARBURST1
+    - AXI_M_SOC_ARLOCK
+    - AXI_M_SOC_ARCACHE0
+    - AXI_M_SOC_ARCACHE1
+    - AXI_M_SOC_ARCACHE2
+    - AXI_M_SOC_ARCACHE3
+    reverse_result: false
+    sort_mode: bus_major
 X0Y1:
   EAST:
   - max_distance: null
@@ -228,6 +240,24 @@ X0Y1:
     min_distance: null
     pins:
     - Tile_X0Y1_FrameData\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - AXI_M_SOC_ARREADY
+    - AXI_M_SOC_ARLEN0
+    - AXI_M_SOC_ARLEN1
+    - AXI_M_SOC_ARLEN2
+    - AXI_M_SOC_ARLEN3
+    - AXI_M_SOC_ARLEN4
+    - AXI_M_SOC_ARLEN5
+    - AXI_M_SOC_ARLEN6
+    - AXI_M_SOC_ARLEN7
+    - AXI_M_SOC_ARSIZE0
+    - AXI_M_SOC_ARSIZE1
+    - AXI_M_SOC_ARSIZE2
+    - AXI_M_SOC_ARVALID
     reverse_result: false
     sort_mode: bus_major
 X0Y2:
@@ -319,6 +349,24 @@ X0Y2:
     - Tile_X0Y2_FrameData\[\d+\]
     reverse_result: false
     sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - AXI_M_SOC_AWREADY
+    - AXI_M_SOC_AWLEN0
+    - AXI_M_SOC_AWLEN1
+    - AXI_M_SOC_AWLEN2
+    - AXI_M_SOC_AWLEN3
+    - AXI_M_SOC_AWLEN4
+    - AXI_M_SOC_AWLEN5
+    - AXI_M_SOC_AWLEN6
+    - AXI_M_SOC_AWLEN7
+    - AXI_M_SOC_AWSIZE0
+    - AXI_M_SOC_AWSIZE1
+    - AXI_M_SOC_AWSIZE2
+    - AXI_M_SOC_AWVALID
+    reverse_result: false
+    sort_mode: bus_major
 X0Y3:
   EAST:
   - max_distance: null
@@ -406,6 +454,27 @@ X0Y3:
     min_distance: null
     pins:
     - Tile_X0Y3_FrameData\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - AXI_M_SOC_WREADY
+    - AXI_M_SOC_BVALID
+    - AXI_M_SOC_AWBURST0
+    - AXI_M_SOC_AWBURST1
+    - AXI_M_SOC_AWLOCK
+    - AXI_M_SOC_AWCACHE0
+    - AXI_M_SOC_AWCACHE1
+    - AXI_M_SOC_AWCACHE2
+    - AXI_M_SOC_AWCACHE3
+    - AXI_M_SOC_WSTRB0
+    - AXI_M_SOC_WSTRB1
+    - AXI_M_SOC_WSTRB2
+    - AXI_M_SOC_WSTRB3
+    - AXI_M_SOC_WLAST
+    - AXI_M_SOC_WVALID
+    - AXI_M_SOC_BREADY
     reverse_result: false
     sort_mode: bus_major
 X0Y4:
@@ -497,6 +566,29 @@ X0Y4:
     - Tile_X0Y4_FrameData\[\d+\]
     reverse_result: false
     sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - AXI_M_SOC_BRESP0
+    - AXI_M_SOC_BRESP1
+    - AXI_M_SOC_AWADDR16
+    - AXI_M_SOC_AWADDR17
+    - AXI_M_SOC_AWADDR18
+    - AXI_M_SOC_AWADDR19
+    - AXI_M_SOC_AWADDR20
+    - AXI_M_SOC_AWADDR21
+    - AXI_M_SOC_AWADDR22
+    - AXI_M_SOC_AWADDR23
+    - AXI_M_SOC_AWADDR24
+    - AXI_M_SOC_AWADDR25
+    - AXI_M_SOC_AWADDR26
+    - AXI_M_SOC_AWADDR27
+    - AXI_M_SOC_AWADDR28
+    - AXI_M_SOC_AWADDR29
+    - AXI_M_SOC_AWADDR30
+    - AXI_M_SOC_AWADDR31
+    reverse_result: false
+    sort_mode: bus_major
 X0Y5:
   EAST:
   - max_distance: null
@@ -584,6 +676,32 @@ X0Y5:
     min_distance: null
     pins:
     - Tile_X0Y5_FrameData\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - AXI_M_SOC_RRESP0
+    - AXI_M_SOC_RRESP1
+    - AXI_M_SOC_RLAST
+    - AXI_M_SOC_RVALID
+    - AXI_M_SOC_AWADDR0
+    - AXI_M_SOC_AWADDR1
+    - AXI_M_SOC_AWADDR2
+    - AXI_M_SOC_AWADDR3
+    - AXI_M_SOC_AWADDR4
+    - AXI_M_SOC_AWADDR5
+    - AXI_M_SOC_AWADDR6
+    - AXI_M_SOC_AWADDR7
+    - AXI_M_SOC_AWADDR8
+    - AXI_M_SOC_AWADDR9
+    - AXI_M_SOC_AWADDR10
+    - AXI_M_SOC_AWADDR11
+    - AXI_M_SOC_AWADDR12
+    - AXI_M_SOC_AWADDR13
+    - AXI_M_SOC_AWADDR14
+    - AXI_M_SOC_AWADDR15
+    - AXI_M_SOC_RREADY
     reverse_result: false
     sort_mode: bus_major
 X0Y6:
@@ -675,6 +793,35 @@ X0Y6:
     - Tile_X0Y6_FrameData\[\d+\]
     reverse_result: false
     sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - AXI_M_SOC_RDATA24
+    - AXI_M_SOC_RDATA25
+    - AXI_M_SOC_RDATA26
+    - AXI_M_SOC_RDATA27
+    - AXI_M_SOC_RDATA28
+    - AXI_M_SOC_RDATA29
+    - AXI_M_SOC_RDATA30
+    - AXI_M_SOC_RDATA31
+    - AXI_M_SOC_WDATA16
+    - AXI_M_SOC_WDATA17
+    - AXI_M_SOC_WDATA18
+    - AXI_M_SOC_WDATA19
+    - AXI_M_SOC_WDATA20
+    - AXI_M_SOC_WDATA21
+    - AXI_M_SOC_WDATA22
+    - AXI_M_SOC_WDATA23
+    - AXI_M_SOC_WDATA24
+    - AXI_M_SOC_WDATA25
+    - AXI_M_SOC_WDATA26
+    - AXI_M_SOC_WDATA27
+    - AXI_M_SOC_WDATA28
+    - AXI_M_SOC_WDATA29
+    - AXI_M_SOC_WDATA30
+    - AXI_M_SOC_WDATA31
+    reverse_result: false
+    sort_mode: bus_major
 X0Y7:
   EAST:
   - max_distance: null
@@ -764,6 +911,35 @@ X0Y7:
     - Tile_X0Y7_FrameData\[\d+\]
     reverse_result: false
     sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - AXI_M_SOC_RDATA16
+    - AXI_M_SOC_RDATA17
+    - AXI_M_SOC_RDATA18
+    - AXI_M_SOC_RDATA19
+    - AXI_M_SOC_RDATA20
+    - AXI_M_SOC_RDATA21
+    - AXI_M_SOC_RDATA22
+    - AXI_M_SOC_RDATA23
+    - AXI_M_SOC_WDATA0
+    - AXI_M_SOC_WDATA1
+    - AXI_M_SOC_WDATA2
+    - AXI_M_SOC_WDATA3
+    - AXI_M_SOC_WDATA4
+    - AXI_M_SOC_WDATA5
+    - AXI_M_SOC_WDATA6
+    - AXI_M_SOC_WDATA7
+    - AXI_M_SOC_WDATA8
+    - AXI_M_SOC_WDATA9
+    - AXI_M_SOC_WDATA10
+    - AXI_M_SOC_WDATA11
+    - AXI_M_SOC_WDATA12
+    - AXI_M_SOC_WDATA13
+    - AXI_M_SOC_WDATA14
+    - AXI_M_SOC_WDATA15
+    reverse_result: false
+    sort_mode: bus_major
 X0Y8:
   EAST:
   - max_distance: null
@@ -851,6 +1027,35 @@ X0Y8:
     min_distance: null
     pins:
     - Tile_X0Y8_FrameData\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - AXI_M_SOC_RDATA8
+    - AXI_M_SOC_RDATA9
+    - AXI_M_SOC_RDATA10
+    - AXI_M_SOC_RDATA11
+    - AXI_M_SOC_RDATA12
+    - AXI_M_SOC_RDATA13
+    - AXI_M_SOC_RDATA14
+    - AXI_M_SOC_RDATA15
+    - AXI_M_SOC_ARADDR16
+    - AXI_M_SOC_ARADDR17
+    - AXI_M_SOC_ARADDR18
+    - AXI_M_SOC_ARADDR19
+    - AXI_M_SOC_ARADDR20
+    - AXI_M_SOC_ARADDR21
+    - AXI_M_SOC_ARADDR22
+    - AXI_M_SOC_ARADDR23
+    - AXI_M_SOC_ARADDR24
+    - AXI_M_SOC_ARADDR25
+    - AXI_M_SOC_ARADDR26
+    - AXI_M_SOC_ARADDR27
+    - AXI_M_SOC_ARADDR28
+    - AXI_M_SOC_ARADDR29
+    - AXI_M_SOC_ARADDR30
+    - AXI_M_SOC_ARADDR31
     reverse_result: false
     sort_mode: bus_major
 X0Y9:
@@ -999,12 +1204,6 @@ X0Y9:
   - max_distance: null
     min_distance: null
     pins:
-    - AXI_M_SOC_AWREADY
-    - AXI_M_SOC_WREADY
-    - AXI_M_SOC_BRESP0
-    - AXI_M_SOC_BRESP1
-    - AXI_M_SOC_BVALID
-    - AXI_M_SOC_ARREADY
     - AXI_M_SOC_RDATA0
     - AXI_M_SOC_RDATA1
     - AXI_M_SOC_RDATA2
@@ -1013,124 +1212,6 @@ X0Y9:
     - AXI_M_SOC_RDATA5
     - AXI_M_SOC_RDATA6
     - AXI_M_SOC_RDATA7
-    - AXI_M_SOC_RDATA8
-    - AXI_M_SOC_RDATA9
-    - AXI_M_SOC_RDATA10
-    - AXI_M_SOC_RDATA11
-    - AXI_M_SOC_RDATA12
-    - AXI_M_SOC_RDATA13
-    - AXI_M_SOC_RDATA14
-    - AXI_M_SOC_RDATA15
-    - AXI_M_SOC_RDATA16
-    - AXI_M_SOC_RDATA17
-    - AXI_M_SOC_RDATA18
-    - AXI_M_SOC_RDATA19
-    - AXI_M_SOC_RDATA20
-    - AXI_M_SOC_RDATA21
-    - AXI_M_SOC_RDATA22
-    - AXI_M_SOC_RDATA23
-    - AXI_M_SOC_RDATA24
-    - AXI_M_SOC_RDATA25
-    - AXI_M_SOC_RDATA26
-    - AXI_M_SOC_RDATA27
-    - AXI_M_SOC_RDATA28
-    - AXI_M_SOC_RDATA29
-    - AXI_M_SOC_RDATA30
-    - AXI_M_SOC_RDATA31
-    - AXI_M_SOC_RRESP0
-    - AXI_M_SOC_RRESP1
-    - AXI_M_SOC_RLAST
-    - AXI_M_SOC_RVALID
-    - AXI_M_SOC_AWADDR0
-    - AXI_M_SOC_AWADDR1
-    - AXI_M_SOC_AWADDR2
-    - AXI_M_SOC_AWADDR3
-    - AXI_M_SOC_AWADDR4
-    - AXI_M_SOC_AWADDR5
-    - AXI_M_SOC_AWADDR6
-    - AXI_M_SOC_AWADDR7
-    - AXI_M_SOC_AWADDR8
-    - AXI_M_SOC_AWADDR9
-    - AXI_M_SOC_AWADDR10
-    - AXI_M_SOC_AWADDR11
-    - AXI_M_SOC_AWADDR12
-    - AXI_M_SOC_AWADDR13
-    - AXI_M_SOC_AWADDR14
-    - AXI_M_SOC_AWADDR15
-    - AXI_M_SOC_AWADDR16
-    - AXI_M_SOC_AWADDR17
-    - AXI_M_SOC_AWADDR18
-    - AXI_M_SOC_AWADDR19
-    - AXI_M_SOC_AWADDR20
-    - AXI_M_SOC_AWADDR21
-    - AXI_M_SOC_AWADDR22
-    - AXI_M_SOC_AWADDR23
-    - AXI_M_SOC_AWADDR24
-    - AXI_M_SOC_AWADDR25
-    - AXI_M_SOC_AWADDR26
-    - AXI_M_SOC_AWADDR27
-    - AXI_M_SOC_AWADDR28
-    - AXI_M_SOC_AWADDR29
-    - AXI_M_SOC_AWADDR30
-    - AXI_M_SOC_AWADDR31
-    - AXI_M_SOC_AWLEN0
-    - AXI_M_SOC_AWLEN1
-    - AXI_M_SOC_AWLEN2
-    - AXI_M_SOC_AWLEN3
-    - AXI_M_SOC_AWLEN4
-    - AXI_M_SOC_AWLEN5
-    - AXI_M_SOC_AWLEN6
-    - AXI_M_SOC_AWLEN7
-    - AXI_M_SOC_AWSIZE0
-    - AXI_M_SOC_AWSIZE1
-    - AXI_M_SOC_AWSIZE2
-    - AXI_M_SOC_AWBURST0
-    - AXI_M_SOC_AWBURST1
-    - AXI_M_SOC_AWLOCK
-    - AXI_M_SOC_AWCACHE0
-    - AXI_M_SOC_AWCACHE1
-    - AXI_M_SOC_AWCACHE2
-    - AXI_M_SOC_AWCACHE3
-    - AXI_M_SOC_AWVALID
-    - AXI_M_SOC_WDATA0
-    - AXI_M_SOC_WDATA1
-    - AXI_M_SOC_WDATA2
-    - AXI_M_SOC_WDATA3
-    - AXI_M_SOC_WDATA4
-    - AXI_M_SOC_WDATA5
-    - AXI_M_SOC_WDATA6
-    - AXI_M_SOC_WDATA7
-    - AXI_M_SOC_WDATA8
-    - AXI_M_SOC_WDATA9
-    - AXI_M_SOC_WDATA10
-    - AXI_M_SOC_WDATA11
-    - AXI_M_SOC_WDATA12
-    - AXI_M_SOC_WDATA13
-    - AXI_M_SOC_WDATA14
-    - AXI_M_SOC_WDATA15
-    - AXI_M_SOC_WDATA16
-    - AXI_M_SOC_WDATA17
-    - AXI_M_SOC_WDATA18
-    - AXI_M_SOC_WDATA19
-    - AXI_M_SOC_WDATA20
-    - AXI_M_SOC_WDATA21
-    - AXI_M_SOC_WDATA22
-    - AXI_M_SOC_WDATA23
-    - AXI_M_SOC_WDATA24
-    - AXI_M_SOC_WDATA25
-    - AXI_M_SOC_WDATA26
-    - AXI_M_SOC_WDATA27
-    - AXI_M_SOC_WDATA28
-    - AXI_M_SOC_WDATA29
-    - AXI_M_SOC_WDATA30
-    - AXI_M_SOC_WDATA31
-    - AXI_M_SOC_WSTRB0
-    - AXI_M_SOC_WSTRB1
-    - AXI_M_SOC_WSTRB2
-    - AXI_M_SOC_WSTRB3
-    - AXI_M_SOC_WLAST
-    - AXI_M_SOC_WVALID
-    - AXI_M_SOC_BREADY
     - AXI_M_SOC_ARADDR0
     - AXI_M_SOC_ARADDR1
     - AXI_M_SOC_ARADDR2
@@ -1147,41 +1228,5 @@ X0Y9:
     - AXI_M_SOC_ARADDR13
     - AXI_M_SOC_ARADDR14
     - AXI_M_SOC_ARADDR15
-    - AXI_M_SOC_ARADDR16
-    - AXI_M_SOC_ARADDR17
-    - AXI_M_SOC_ARADDR18
-    - AXI_M_SOC_ARADDR19
-    - AXI_M_SOC_ARADDR20
-    - AXI_M_SOC_ARADDR21
-    - AXI_M_SOC_ARADDR22
-    - AXI_M_SOC_ARADDR23
-    - AXI_M_SOC_ARADDR24
-    - AXI_M_SOC_ARADDR25
-    - AXI_M_SOC_ARADDR26
-    - AXI_M_SOC_ARADDR27
-    - AXI_M_SOC_ARADDR28
-    - AXI_M_SOC_ARADDR29
-    - AXI_M_SOC_ARADDR30
-    - AXI_M_SOC_ARADDR31
-    - AXI_M_SOC_ARLEN0
-    - AXI_M_SOC_ARLEN1
-    - AXI_M_SOC_ARLEN2
-    - AXI_M_SOC_ARLEN3
-    - AXI_M_SOC_ARLEN4
-    - AXI_M_SOC_ARLEN5
-    - AXI_M_SOC_ARLEN6
-    - AXI_M_SOC_ARLEN7
-    - AXI_M_SOC_ARSIZE0
-    - AXI_M_SOC_ARSIZE1
-    - AXI_M_SOC_ARSIZE2
-    - AXI_M_SOC_ARBURST0
-    - AXI_M_SOC_ARBURST1
-    - AXI_M_SOC_ARLOCK
-    - AXI_M_SOC_ARCACHE0
-    - AXI_M_SOC_ARCACHE1
-    - AXI_M_SOC_ARCACHE2
-    - AXI_M_SOC_ARCACHE3
-    - AXI_M_SOC_ARVALID
-    - AXI_M_SOC_RREADY
     reverse_result: false
     sort_mode: bus_major

@@ -12,6 +12,34 @@ X0Y0:
     - Tile_X0Y0_FrameData_O\[\d+\]
     reverse_result: false
     sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - NPU_OUT_ACT0
+    - NPU_OUT_ACT1
+    - NPU_OUT_ACT2
+    - NPU_OUT_ACT3
+    - NPU_OUT_ACT4
+    - NPU_OUT_ACT5
+    - NPU_OUT_ACT6
+    - NPU_OUT_ACT7
+    - NPU_ACT_ADDR0
+    - NPU_ACT_ADDR1
+    - NPU_ACT_ADDR2
+    - NPU_ACT_ADDR3
+    - NPU_ACT_ADDR4
+    - NPU_ACT_ADDR5
+    - NPU_ACT_ADDR6
+    - NPU_ACT_ADDR7
+    - NPU_ACT_ADDR8
+    - NPU_ACT_WE
+    - NPU_WEIGHT_SHIFT_EN
+    - NPU_XBAR_SEL0
+    - NPU_XBAR_SEL1
+    - NPU_XBAR_SEL2
+    - NPU_XBAR_SEL3
+    reverse_result: false
+    sort_mode: bus_major
   NORTH:
   - max_distance: null
     min_distance: null
@@ -166,23 +194,6 @@ X0Y1:
     - NPU_ACT_RDATA5
     - NPU_ACT_RDATA6
     - NPU_ACT_RDATA7
-    - NPU_OUT_ACT0
-    - NPU_OUT_ACT1
-    - NPU_OUT_ACT2
-    - NPU_OUT_ACT3
-    - NPU_OUT_ACT4
-    - NPU_OUT_ACT5
-    - NPU_OUT_ACT6
-    - NPU_OUT_ACT7
-    - NPU_ACT_ADDR0
-    - NPU_ACT_ADDR1
-    - NPU_ACT_ADDR2
-    - NPU_ACT_ADDR3
-    - NPU_ACT_ADDR4
-    - NPU_ACT_ADDR5
-    - NPU_ACT_ADDR6
-    - NPU_ACT_ADDR7
-    - NPU_ACT_ADDR8
     - NPU_ACT_WDATA0
     - NPU_ACT_WDATA1
     - NPU_ACT_WDATA2
@@ -191,7 +202,6 @@ X0Y1:
     - NPU_ACT_WDATA5
     - NPU_ACT_WDATA6
     - NPU_ACT_WDATA7
-    - NPU_ACT_WE
     - NPU_WEIGHT_IN0
     - NPU_WEIGHT_IN1
     - NPU_WEIGHT_IN2
@@ -200,11 +210,6 @@ X0Y1:
     - NPU_WEIGHT_IN5
     - NPU_WEIGHT_IN6
     - NPU_WEIGHT_IN7
-    - NPU_WEIGHT_SHIFT_EN
-    - NPU_XBAR_SEL0
-    - NPU_XBAR_SEL1
-    - NPU_XBAR_SEL2
-    - NPU_XBAR_SEL3
     - FAB_USER_CLK
     reverse_result: false
     sort_mode: bus_major
