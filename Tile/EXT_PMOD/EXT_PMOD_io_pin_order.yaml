@@ -7,6 +7,20 @@ X0Y0:
     - Tile_X0Y0_FrameStrobe_O\[\d+\]
     reverse_result: false
     sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - PMOD_IO_I0
+    - PMOD_IO_I1
+    - PMOD_IO_I2
+    - PMOD_IO_O0
+    - PMOD_IO_O1
+    - PMOD_IO_O2
+    - PMOD_IO_OE_O0
+    - PMOD_IO_OE_O1
+    - PMOD_IO_OE_O2
+    reverse_result: false
+    sort_mode: bus_major
   SOUTH:
   - max_distance: null
     min_distance: null
@@ -117,25 +131,16 @@ X1Y0:
   - max_distance: null
     min_distance: null
     pins:
-    - PMOD_IO_I0
-    - PMOD_IO_I1
-    - PMOD_IO_I2
     - PMOD_IO_I3
     - PMOD_IO_I4
     - PMOD_IO_I5
     - PMOD_IO_I6
     - PMOD_IO_I7
-    - PMOD_IO_O0
-    - PMOD_IO_O1
-    - PMOD_IO_O2
     - PMOD_IO_O3
     - PMOD_IO_O4
     - PMOD_IO_O5
     - PMOD_IO_O6
     - PMOD_IO_O7
-    - PMOD_IO_OE_O0
-    - PMOD_IO_OE_O1
-    - PMOD_IO_OE_O2
     - PMOD_IO_OE_O3
     - PMOD_IO_OE_O4
     - PMOD_IO_OE_O5

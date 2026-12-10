@@ -7,6 +7,29 @@ X0Y0:
     - Tile_X0Y0_FrameStrobe_O\[\d+\]
     reverse_result: false
     sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - NPU_QUANT_SHIFT_IN0
+    - NPU_QUANT_SHIFT_IN1
+    - NPU_QUANT_SHIFT_IN2
+    - NPU_QUANT_SHIFT_IN3
+    - NPU_QUANT_SHIFT_IN4
+    - NPU_QUANT_SHIFT_IN5
+    - NPU_QUANT_SHIFT_IN6
+    - NPU_QUANT_SHIFT_IN7
+    - NPU_QUANT_SHIFT_IN8
+    - NPU_QUANT_SHIFT_IN9
+    - NPU_QUANT_SHIFT_IN10
+    - NPU_QUANT_SHIFT_IN11
+    - NPU_QUANT_SHIFT_IN12
+    - NPU_QUANT_SHIFT_IN13
+    - NPU_QUANT_SHIFT_IN14
+    - NPU_QUANT_SHIFT_EN
+    - NPU_ARRAY_EN
+    - NPU_PSUM_SYSTOLIC_EN
+    reverse_result: false
+    sort_mode: bus_major
   SOUTH:
   - max_distance: null
     min_distance: null
@@ -117,21 +140,6 @@ X1Y0:
   - max_distance: null
     min_distance: null
     pins:
-    - NPU_QUANT_SHIFT_IN0
-    - NPU_QUANT_SHIFT_IN1
-    - NPU_QUANT_SHIFT_IN2
-    - NPU_QUANT_SHIFT_IN3
-    - NPU_QUANT_SHIFT_IN4
-    - NPU_QUANT_SHIFT_IN5
-    - NPU_QUANT_SHIFT_IN6
-    - NPU_QUANT_SHIFT_IN7
-    - NPU_QUANT_SHIFT_IN8
-    - NPU_QUANT_SHIFT_IN9
-    - NPU_QUANT_SHIFT_IN10
-    - NPU_QUANT_SHIFT_IN11
-    - NPU_QUANT_SHIFT_IN12
-    - NPU_QUANT_SHIFT_IN13
-    - NPU_QUANT_SHIFT_IN14
     - NPU_QUANT_SHIFT_IN15
     - NPU_QUANT_SHIFT_IN16
     - NPU_QUANT_SHIFT_IN17
@@ -147,9 +155,6 @@ X1Y0:
     - NPU_QUANT_SHIFT_IN27
     - NPU_QUANT_SHIFT_IN28
     - NPU_QUANT_SHIFT_IN29
-    - NPU_QUANT_SHIFT_EN
-    - NPU_ARRAY_EN
-    - NPU_PSUM_SYSTOLIC_EN
     - NPU_PSUM_LUT_EN
     - NPU_SWAP_WEIGHTS
     - NPU_PSUM_SKEW_EN
