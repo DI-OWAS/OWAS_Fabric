@@ -141,6 +141,35 @@ X0Y0:
     - Tile_X0Y0_FrameData\[\d+\]
     reverse_result: false
     sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - AXIL_S_SOC_WDATA16
+    - AXIL_S_SOC_WDATA17
+    - AXIL_S_SOC_WDATA18
+    - AXIL_S_SOC_WDATA19
+    - AXIL_S_SOC_WDATA20
+    - AXIL_S_SOC_WDATA21
+    - AXIL_S_SOC_WDATA22
+    - AXIL_S_SOC_WDATA23
+    - AXIL_S_SOC_WDATA24
+    - AXIL_S_SOC_WDATA25
+    - AXIL_S_SOC_WDATA26
+    - AXIL_S_SOC_WDATA27
+    - AXIL_S_SOC_WDATA28
+    - AXIL_S_SOC_WDATA29
+    - AXIL_S_SOC_WDATA30
+    - AXIL_S_SOC_WDATA31
+    - AXIL_S_SOC_RDATA24
+    - AXIL_S_SOC_RDATA25
+    - AXIL_S_SOC_RDATA26
+    - AXIL_S_SOC_RDATA27
+    - AXIL_S_SOC_RDATA28
+    - AXIL_S_SOC_RDATA29
+    - AXIL_S_SOC_RDATA30
+    - AXIL_S_SOC_RDATA31
+    reverse_result: false
+    sort_mode: bus_major
 X0Y1:
   EAST:
   - max_distance: null
@@ -228,6 +257,35 @@ X0Y1:
     min_distance: null
     pins:
     - Tile_X0Y1_FrameData\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - AXIL_S_SOC_WDATA0
+    - AXIL_S_SOC_WDATA1
+    - AXIL_S_SOC_WDATA2
+    - AXIL_S_SOC_WDATA3
+    - AXIL_S_SOC_WDATA4
+    - AXIL_S_SOC_WDATA5
+    - AXIL_S_SOC_WDATA6
+    - AXIL_S_SOC_WDATA7
+    - AXIL_S_SOC_WDATA8
+    - AXIL_S_SOC_WDATA9
+    - AXIL_S_SOC_WDATA10
+    - AXIL_S_SOC_WDATA11
+    - AXIL_S_SOC_WDATA12
+    - AXIL_S_SOC_WDATA13
+    - AXIL_S_SOC_WDATA14
+    - AXIL_S_SOC_WDATA15
+    - AXIL_S_SOC_RDATA16
+    - AXIL_S_SOC_RDATA17
+    - AXIL_S_SOC_RDATA18
+    - AXIL_S_SOC_RDATA19
+    - AXIL_S_SOC_RDATA20
+    - AXIL_S_SOC_RDATA21
+    - AXIL_S_SOC_RDATA22
+    - AXIL_S_SOC_RDATA23
     reverse_result: false
     sort_mode: bus_major
 X0Y2:
@@ -319,6 +377,33 @@ X0Y2:
     - Tile_X0Y2_FrameData\[\d+\]
     reverse_result: false
     sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - AXIL_S_SOC_AWADDR0
+    - AXIL_S_SOC_AWADDR1
+    - AXIL_S_SOC_AWADDR2
+    - AXIL_S_SOC_AWADDR3
+    - AXIL_S_SOC_AWADDR4
+    - AXIL_S_SOC_AWADDR5
+    - AXIL_S_SOC_AWADDR6
+    - AXIL_S_SOC_AWADDR7
+    - AXIL_S_SOC_AWADDR8
+    - AXIL_S_SOC_AWADDR9
+    - AXIL_S_SOC_AWPROT0
+    - AXIL_S_SOC_AWPROT1
+    - AXIL_S_SOC_AWPROT2
+    - AXIL_S_SOC_AWVALID
+    - AXIL_S_SOC_RDATA8
+    - AXIL_S_SOC_RDATA9
+    - AXIL_S_SOC_RDATA10
+    - AXIL_S_SOC_RDATA11
+    - AXIL_S_SOC_RDATA12
+    - AXIL_S_SOC_RDATA13
+    - AXIL_S_SOC_RDATA14
+    - AXIL_S_SOC_RDATA15
+    reverse_result: false
+    sort_mode: bus_major
 X0Y3:
   EAST:
   - max_distance: null
@@ -408,6 +493,29 @@ X0Y3:
     - Tile_X0Y3_FrameData\[\d+\]
     reverse_result: false
     sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - AXIL_S_SOC_ARADDR0
+    - AXIL_S_SOC_ARADDR1
+    - AXIL_S_SOC_ARADDR2
+    - AXIL_S_SOC_ARADDR3
+    - AXIL_S_SOC_ARADDR4
+    - AXIL_S_SOC_ARADDR5
+    - AXIL_S_SOC_ARADDR6
+    - AXIL_S_SOC_ARADDR7
+    - AXIL_S_SOC_ARADDR8
+    - AXIL_S_SOC_ARADDR9
+    - AXIL_S_SOC_RDATA0
+    - AXIL_S_SOC_RDATA1
+    - AXIL_S_SOC_RDATA2
+    - AXIL_S_SOC_RDATA3
+    - AXIL_S_SOC_RDATA4
+    - AXIL_S_SOC_RDATA5
+    - AXIL_S_SOC_RDATA6
+    - AXIL_S_SOC_RDATA7
+    reverse_result: false
+    sort_mode: bus_major
 X0Y4:
   EAST:
   - max_distance: null
@@ -495,6 +603,22 @@ X0Y4:
     min_distance: null
     pins:
     - Tile_X0Y4_FrameData\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - AXIL_S_SOC_WSTRB0
+    - AXIL_S_SOC_WSTRB1
+    - AXIL_S_SOC_WSTRB2
+    - AXIL_S_SOC_WSTRB3
+    - AXIL_S_SOC_WVALID
+    - AXIL_S_SOC_BREADY
+    - AXIL_S_SOC_AWREADY
+    - AXIL_S_SOC_WREADY
+    - AXIL_S_SOC_BRESP0
+    - AXIL_S_SOC_BRESP1
+    - AXIL_S_SOC_BVALID
     reverse_result: false
     sort_mode: bus_major
 X0Y5:
@@ -643,111 +767,12 @@ X0Y5:
   - max_distance: null
     min_distance: null
     pins:
-    - AXIL_S_SOC_AWADDR0
-    - AXIL_S_SOC_AWADDR1
-    - AXIL_S_SOC_AWADDR2
-    - AXIL_S_SOC_AWADDR3
-    - AXIL_S_SOC_AWADDR4
-    - AXIL_S_SOC_AWADDR5
-    - AXIL_S_SOC_AWADDR6
-    - AXIL_S_SOC_AWADDR7
-    - AXIL_S_SOC_AWADDR8
-    - AXIL_S_SOC_AWADDR9
-    - AXIL_S_SOC_AWPROT0
-    - AXIL_S_SOC_AWPROT1
-    - AXIL_S_SOC_AWPROT2
-    - AXIL_S_SOC_AWVALID
-    - AXIL_S_SOC_WDATA0
-    - AXIL_S_SOC_WDATA1
-    - AXIL_S_SOC_WDATA2
-    - AXIL_S_SOC_WDATA3
-    - AXIL_S_SOC_WDATA4
-    - AXIL_S_SOC_WDATA5
-    - AXIL_S_SOC_WDATA6
-    - AXIL_S_SOC_WDATA7
-    - AXIL_S_SOC_WDATA8
-    - AXIL_S_SOC_WDATA9
-    - AXIL_S_SOC_WDATA10
-    - AXIL_S_SOC_WDATA11
-    - AXIL_S_SOC_WDATA12
-    - AXIL_S_SOC_WDATA13
-    - AXIL_S_SOC_WDATA14
-    - AXIL_S_SOC_WDATA15
-    - AXIL_S_SOC_WDATA16
-    - AXIL_S_SOC_WDATA17
-    - AXIL_S_SOC_WDATA18
-    - AXIL_S_SOC_WDATA19
-    - AXIL_S_SOC_WDATA20
-    - AXIL_S_SOC_WDATA21
-    - AXIL_S_SOC_WDATA22
-    - AXIL_S_SOC_WDATA23
-    - AXIL_S_SOC_WDATA24
-    - AXIL_S_SOC_WDATA25
-    - AXIL_S_SOC_WDATA26
-    - AXIL_S_SOC_WDATA27
-    - AXIL_S_SOC_WDATA28
-    - AXIL_S_SOC_WDATA29
-    - AXIL_S_SOC_WDATA30
-    - AXIL_S_SOC_WDATA31
-    - AXIL_S_SOC_WSTRB0
-    - AXIL_S_SOC_WSTRB1
-    - AXIL_S_SOC_WSTRB2
-    - AXIL_S_SOC_WSTRB3
-    - AXIL_S_SOC_WVALID
-    - AXIL_S_SOC_BREADY
-    - AXIL_S_SOC_ARADDR0
-    - AXIL_S_SOC_ARADDR1
-    - AXIL_S_SOC_ARADDR2
-    - AXIL_S_SOC_ARADDR3
-    - AXIL_S_SOC_ARADDR4
-    - AXIL_S_SOC_ARADDR5
-    - AXIL_S_SOC_ARADDR6
-    - AXIL_S_SOC_ARADDR7
-    - AXIL_S_SOC_ARADDR8
-    - AXIL_S_SOC_ARADDR9
     - AXIL_S_SOC_ARPROT0
     - AXIL_S_SOC_ARPROT1
     - AXIL_S_SOC_ARPROT2
     - AXIL_S_SOC_ARVALID
     - AXIL_S_SOC_RREADY
-    - AXIL_S_SOC_AWREADY
-    - AXIL_S_SOC_WREADY
-    - AXIL_S_SOC_BRESP0
-    - AXIL_S_SOC_BRESP1
-    - AXIL_S_SOC_BVALID
     - AXIL_S_SOC_ARREADY
-    - AXIL_S_SOC_RDATA0
-    - AXIL_S_SOC_RDATA1
-    - AXIL_S_SOC_RDATA2
-    - AXIL_S_SOC_RDATA3
-    - AXIL_S_SOC_RDATA4
-    - AXIL_S_SOC_RDATA5
-    - AXIL_S_SOC_RDATA6
-    - AXIL_S_SOC_RDATA7
-    - AXIL_S_SOC_RDATA8
-    - AXIL_S_SOC_RDATA9
-    - AXIL_S_SOC_RDATA10
-    - AXIL_S_SOC_RDATA11
-    - AXIL_S_SOC_RDATA12
-    - AXIL_S_SOC_RDATA13
-    - AXIL_S_SOC_RDATA14
-    - AXIL_S_SOC_RDATA15
-    - AXIL_S_SOC_RDATA16
-    - AXIL_S_SOC_RDATA17
-    - AXIL_S_SOC_RDATA18
-    - AXIL_S_SOC_RDATA19
-    - AXIL_S_SOC_RDATA20
-    - AXIL_S_SOC_RDATA21
-    - AXIL_S_SOC_RDATA22
-    - AXIL_S_SOC_RDATA23
-    - AXIL_S_SOC_RDATA24
-    - AXIL_S_SOC_RDATA25
-    - AXIL_S_SOC_RDATA26
-    - AXIL_S_SOC_RDATA27
-    - AXIL_S_SOC_RDATA28
-    - AXIL_S_SOC_RDATA29
-    - AXIL_S_SOC_RDATA30
-    - AXIL_S_SOC_RDATA31
     - AXIL_S_SOC_RRESP0
     - AXIL_S_SOC_RRESP1
     - AXIL_S_SOC_RVALID
