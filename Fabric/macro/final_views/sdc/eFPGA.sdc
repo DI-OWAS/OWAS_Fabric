@@ -6,7 +6,7 @@ current_design eFPGA
 # Timing Constraints
 ###############################################################################
 create_clock -name __VIRTUAL_CLK__ -period 10.0000 
-set_clock_uncertainty 0.2500 __VIRTUAL_CLK__
+set_clock_uncertainty 0.1000 __VIRTUAL_CLK__
 set_input_delay 2.0000 -clock [get_clocks {__VIRTUAL_CLK__}] -add_delay [get_ports {FrameData[0]}]
 set_input_delay 2.0000 -clock [get_clocks {__VIRTUAL_CLK__}] -add_delay [get_ports {FrameData[100]}]
 set_input_delay 2.0000 -clock [get_clocks {__VIRTUAL_CLK__}] -add_delay [get_ports {FrameData[101]}]
@@ -3554,9 +3554,8 @@ set_driving_cell -lib_cell sg13cmos5l_buf_4 -pin {X} -input_transition_rise 0.00
 set_driving_cell -lib_cell sg13cmos5l_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {FrameStrobe[2]}]
 set_driving_cell -lib_cell sg13cmos5l_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {FrameStrobe[1]}]
 set_driving_cell -lib_cell sg13cmos5l_buf_4 -pin {X} -input_transition_rise 0.0000 -input_transition_fall 0.0000 [get_ports {FrameStrobe[0]}]
-set_timing_derate -early 0.9500
-set_timing_derate -late 1.0500
 ###############################################################################
 # Design Rules
 ###############################################################################
-set_max_fanout 10.0000 [current_design]
+set_max_transition 0.8000 [current_design]
+set_max_fanout 16.0000 [current_design]
