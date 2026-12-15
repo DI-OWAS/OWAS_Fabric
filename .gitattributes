@@ -6,3 +6,32 @@ Fabric/eFPGA.v linguist-generated=true
 Fabric/eFPGA_top.v linguist-generated=true
 Tile/*/*_switch_matrix.v linguist-generated=true
 Tile/*/*_ConfigMem.v linguist-generated=true
+
+# Set default behavior to automatically normalize line endings to LF in the repo
+* text=auto
+
+# Explicitly declare text files to ensure normalization
+*.js text
+*.ts text
+*.py text
+*.json text
+*.md text
+*.html text
+*.css text
+
+# Force LF for shell scripts and Linux-bound files (prevents Windows CRLF from breaking them)
+*.sh text eol=lf
+Dockerfile text eol=lf
+Makefile text eol=lf
+
+# Force CRLF for Windows-specific scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Denote binary files so Git never modifies their bytes
+*.png binary
+*.jpg binary
+*.pdf binary
+*.woff2 binary
+*.zip binary
