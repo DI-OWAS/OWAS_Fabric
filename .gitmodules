@@ -4,5 +4,5 @@
 	branch = main
 [submodule "Tile/FLUT51PSDM"]
 	path = Tile/FLUT51PSDM
-	url = https://github.com/hausdinge/FABulous-FLUT51PSDM-LIB.git
-	branch = OWAS_IHP
+	url = https://github.com/IAmMarcelJung/FABulous-FLUT51PSDM-LIB.git
+	branch = dev-marcel
