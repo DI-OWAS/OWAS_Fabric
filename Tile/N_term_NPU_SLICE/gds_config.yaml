@@ -1,4 +1,32 @@
-DIE_AREA: [0, 0, 89.28, 75]
+DIE_AREA: [0, 0, 89.28, 47.46]
 
 pdk::gf180mcuD:
   DIE_AREA: [0, 0, 320, 250]
+pdk::ihp-sg13cmos5l:
+  RT_MAX_LAYER: TopMetal1
+  FABULOUS_PORT_DIODE_PORTS: in
+  RUN_CTS: false
+  FABULOUS_LOOP_SUBSTITUTE_STEPS:
+    FABulous.DiodesOnPorts: FABulous.PortDiodesAtPins
+    +FABulous.PortDiodesAtPins: FABulous.ClockNetDiode
+    OpenROAD.CTS: null
+    +Odb.ApplyDEFTemplate: FABulous.ClockPinLayer
+    +FABulous.ClockPinLayer: FABulous.ClockPassThrough
+    -OpenROAD.GlobalRouting: FABulous.ClockFirstRouting
+    +FABulous.DetailedRoutingTimed: FABulous.ClockStripCheck
+    +OpenROAD.Floorplan: FABulous.CoreRows
+  FABULOUS_CLOCK_PINS:
+  - UserCLK
+  FABULOUS_CLOCK_PASS_PATTERNS:
+  - '*.clk_pass_buf'
+  RT_CLOCK_MIN_LAYER: Metal4
+  RT_CLOCK_MAX_LAYER: TopMetal1
+  FABULOUS_DRT_REPAIR_ROUTING_LAYERS: true
+  MAGIC_EXT_SHORT_RESISTOR: true
+  TECH_LEFS:
+    '*': dir::../../../include/cmos5l/antenna/sg13cmos5l_tech_ant085.lef
+  FABULOUS_CORE_AREA:
+  - 1.44
+  - 0.96
+  - 87.84
+  - 46.32

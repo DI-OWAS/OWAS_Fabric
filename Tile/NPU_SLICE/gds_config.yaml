@@ -5,3 +5,43 @@ pdk::ihp-sg13cmos5l:
   CLOCK_PORT: [Tile_X0Y0_UserCLK, Tile_X0Y1_UserCLK]
   PNR_SDC_FILE: dir::../../../include/supertile_clk.sdc
   SIGNOFF_SDC_FILE: dir::../../../include/supertile_clk.sdc
+  RT_MAX_LAYER: TopMetal1
+  RUN_CTS: false
+  FABULOUS_LOOP_SUBSTITUTE_STEPS:
+    OpenROAD.CTS: null
+    FABulous.DiodesOnPorts: FABulous.PortDiodesAtPins
+    +Odb.ApplyDEFTemplate: FABulous.ClockPinLayer
+    +FABulous.ClockPinLayer: FABulous.ClockPassThrough
+    +FABulous.PortDiodesAtPins: FABulous.ClockNetDiode
+    +Odb.ManualGlobalPlacement: FABulous.ClockBufferRow
+    -OpenROAD.GlobalRouting: FABulous.ClockFirstRouting
+    +FABulous.ClockFirstRouting: FABulous.ClockNDR
+    +FABulous.DetailedRoutingTimed: FABulous.ClockStripCheck
+  FABULOUS_PORT_DIODE_PORTS: in
+  FABULOUS_CLOCK_PINS:
+  - Tile_X0Y0_UserCLK
+  - Tile_X0Y1_UserCLK
+  FABULOUS_CLOCK_PIN_ROW_PITCH: 230.16
+  FABULOUS_CLOCK_BUFFER_PATTERNS:
+  - '*.clk_leaf_buf'
+  - '*.clk_pass_buf'
+  - CLOCK_DIODE_*
+  FABULOUS_CLOCK_PASS_PATTERNS:
+  - '*.clk_pass_buf'
+  FABULOUS_CLOCK_PASS_CELL: sg13cmos5l_buf_1
+  FABULOUS_CLOCK_BUFFER_ROW_OFFSETS:
+  - 0
+  - -2
+  - 2
+  - -4
+  FABULOUS_CLOCK_BUFFER_AT_SINK_CENTROID: true
+  RT_CLOCK_MIN_LAYER: Metal4
+  RT_CLOCK_MAX_LAYER: TopMetal1
+  FABULOUS_DRT_REPAIR_ROUTING_LAYERS: true
+  MAGIC_EXT_SHORT_RESISTOR: true
+  FABULOUS_CLOCK_NDR_SCOPE: leaf
+  FABULOUS_CLOCK_NDR_LAYERS:
+  - Metal3
+  - Metal4
+  TECH_LEFS:
+    '*': dir::../../../include/cmos5l/antenna/sg13cmos5l_tech_ant085.lef

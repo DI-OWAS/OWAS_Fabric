@@ -62,6 +62,10 @@ pdk::ihp-sg13cmos5l:
   DRT_ASSIGN_NDR:
     "^UserCLK$": clk_spine
 
+  RCX_RULESETS:
+    nom_*: pdk_dir::libs.tech/librelane/sg13cmos5l.TYP.rules
+  MAGIC_EXT_SHORT_RESISTOR: true
+  FABULOUS_CLOCK_TRUNK_WIDTH: 8
 pdk::ihp-sg13g2:
   PDN_VERTICAL_LAYER: TopMetal1
   PDN_HORIZONTAL_LAYER: TopMetal2
@@ -83,3 +87,6 @@ pdk::ihp-sg13g2:
 pdk::gf180mcuD:
   # Routing
   RT_MAX_LAYER: Metal4
+meta:
+  substituting_steps:
+    +OpenROAD.DetailedRouting: FABulous.ClockTrunkStrap

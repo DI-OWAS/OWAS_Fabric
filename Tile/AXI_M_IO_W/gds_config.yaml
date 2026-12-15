@@ -1,4 +1,4 @@
-DIE_AREA: [0, 0, 110.4, 2301.6]
+DIE_AREA: [0, 0, 91.2, 2301.6]
 
 pdk::gf180mcuD:
   DIE_AREA: [0, 0, 320, 320]
@@ -6,4 +6,31 @@ pdk::gf180mcuD:
 pdk::ihp-sg13cmos5l:
   PL_TARGET_DENSITY_PCT: 70
   GPL_CELL_PADDING: 2
-  DPL_CELL_PADDING: 2
+  DPL_CELL_PADDING: 0
+  RT_MAX_LAYER: TopMetal1
+  FABULOUS_PORT_DIODE_PORTS: in
+  FABULOUS_LOOP_SUBSTITUTE_STEPS:
+    FABulous.DiodesOnPorts: FABulous.PortDiodesAtPins
+    +FABulous.PortDiodesAtPins: FABulous.ClockNetDiode
+    +Odb.ApplyDEFTemplate: FABulous.ClockPinLayer
+    +Odb.ManualGlobalPlacement: FABulous.ClockBufferRow
+    +FABulous.ClockBufferRow: FABulous.LoadCells
+  FABULOUS_LOAD_CELLS:
+  - Tile_X0Y9_FrameStrobe[8]|*/GATE|sg13cmos5l_inv_16|sink
+  FABULOUS_CLOCK_PINS:
+  - Tile_X0Y0_UserCLKo
+  - Tile_X0Y1_UserCLKo
+  - Tile_X0Y2_UserCLKo
+  - Tile_X0Y3_UserCLKo
+  - Tile_X0Y4_UserCLKo
+  - Tile_X0Y5_UserCLKo
+  - Tile_X0Y6_UserCLKo
+  - Tile_X0Y7_UserCLKo
+  - Tile_X0Y8_UserCLKo
+  - Tile_X0Y9_UserCLKo
+  FABULOUS_CLOCK_BUFFER_PATTERNS:
+  - '*.clk_pass_buf'
+  FABULOUS_CLOCK_BUFFER_AT_OUTPUT_PIN: true
+  TECH_LEFS:
+    '*': dir::../../../include/cmos5l/antenna/sg13cmos5l_tech_ant085.lef
+  FABULOUS_CLOCK_PIN_ROW_PITCH: 230.16

@@ -1,8 +1,47 @@
-DIE_AREA: [0, 0, 1351.2, 75]
+DIE_AREA: [0, 0, 1228.8, 47.46]
 
 # Supertiles have no plain UserCLK port, so the clock ports are listed explicitly.
 pdk::ihp-sg13cmos5l:
   CLOCK_PORT: [Tile_X0Y0_UserCLK]
   PNR_SDC_FILE: dir::../../../include/supertile_clk.sdc
   SIGNOFF_SDC_FILE: dir::../../../include/supertile_clk.sdc
-  GRT_ANTENNA_REPAIR_ITERS: 3
+  GRT_ANTENNA_REPAIR_ITERS: 0
+  RT_MAX_LAYER: TopMetal1
+  RUN_CTS: false
+  DRT_ANTENNA_REPAIR_ITERS: 20
+  FABULOUS_LOOP_SUBSTITUTE_STEPS:
+    OpenROAD.CTS: null
+    FABulous.DiodesOnPorts: FABulous.PortDiodesAtPins
+    +Odb.ApplyDEFTemplate: FABulous.ClockPinLayer
+    +FABulous.ClockPinLayer: FABulous.ClockPassThrough
+    +FABulous.PortDiodesAtPins: FABulous.ClockNetDiode
+    +Odb.ManualGlobalPlacement: FABulous.ClockBufferRow
+    -OpenROAD.GlobalRouting: FABulous.ClockFirstRouting
+    +FABulous.ClockFirstRouting: FABulous.ClockNDR
+    +FABulous.DetailedRoutingTimed: FABulous.ClockStripCheck
+    +OpenROAD.Floorplan: FABulous.CoreRows
+  FABULOUS_PORT_DIODE_PORTS: in
+  FABULOUS_CLOCK_PINS:
+  - Tile_X0Y0_UserCLK
+  - Tile_X4Y0_UserCLKo
+  FABULOUS_CLOCK_PASS_PATTERNS:
+  - '*.clk_pass_buf'
+  FABULOUS_CLOCK_BUFFER_PATTERNS:
+  - '*.clk_leaf_buf'
+  - CLOCK_DIODE_*
+  FABULOUS_CLOCK_BUFFER_AT_SINK_CENTROID: true
+  RT_CLOCK_MIN_LAYER: Metal4
+  RT_CLOCK_MAX_LAYER: TopMetal1
+  FABULOUS_DRT_REPAIR_ROUTING_LAYERS: true
+  MAGIC_EXT_SHORT_RESISTOR: true
+  FABULOUS_CLOCK_NDR_SCOPE: leaf
+  FABULOUS_CLOCK_NDR_LAYERS:
+  - Metal3
+  - Metal4
+  TECH_LEFS:
+    '*': dir::../../../include/cmos5l/antenna/sg13cmos5l_tech_ant085.lef
+  FABULOUS_CORE_AREA:
+  - 1.44
+  - 0.96
+  - 1227.36
+  - 46.32
