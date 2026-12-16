@@ -70,7 +70,7 @@ module full_io_tb;
     wire [0:0] NPU_COMPUTE_BANK_SWAP;
     wire [0:0] NPU_ACT_UNSIGNED;
     wire [0:0] NPU_WEIGHT_UNSIGNED;
-    wire [0:0] NPU_ACT_INT_EN;
+    wire [0:0] NPU_ACT_INT_FOUR_EN;
     wire [1:0] NPU_PSUM_IN_SHIFT;
     wire [1:0] NPU_PSUM_RDATA_MODE;
     // SOC_DEBUG
@@ -163,7 +163,7 @@ module full_io_tb;
         .NPU_COMPUTE_BANK_SWAP(NPU_COMPUTE_BANK_SWAP),
         .NPU_ACT_UNSIGNED(NPU_ACT_UNSIGNED),
         .NPU_WEIGHT_UNSIGNED(NPU_WEIGHT_UNSIGNED),
-        .NPU_ACT_INT_EN(NPU_ACT_INT_EN),
+        .NPU_ACT_INT_FOUR_EN(NPU_ACT_INT_FOUR_EN),
         .NPU_PSUM_IN_SHIFT(NPU_PSUM_IN_SHIFT),
         .NPU_PSUM_RDATA_MODE(NPU_PSUM_RDATA_MODE),
         .DEBUG_OUT(DEBUG_OUT),
@@ -299,7 +299,7 @@ module full_io_tb;
     // ---- NPU_CTRL_CFG
     // Model (combinational, BYPASS_OUT_REG); forced outputs from the config bits:
     // every override on: skew 1, QUANT_SHIFT_EN 0, static modes, no output register
-    wire [43:0] nc_got = {NPU_PSUM_RDATA_MODE, NPU_PSUM_IN_SHIFT, NPU_ACT_INT_EN, NPU_WEIGHT_UNSIGNED, NPU_ACT_UNSIGNED, NPU_COMPUTE_BANK_SWAP, NPU_PSUM_SKEW_EN, NPU_SWAP_WEIGHTS, NPU_PSUM_LUT_EN, NPU_PSUM_SYSTOLIC_EN, NPU_ARRAY_EN, NPU_QUANT_SHIFT_EN, NPU_QUANT_SHIFT_IN};
+    wire [43:0] nc_got = {NPU_PSUM_RDATA_MODE, NPU_PSUM_IN_SHIFT, NPU_ACT_INT_FOUR_EN, NPU_WEIGHT_UNSIGNED, NPU_ACT_UNSIGNED, NPU_COMPUTE_BANK_SWAP, NPU_PSUM_SKEW_EN, NPU_SWAP_WEIGHTS, NPU_PSUM_LUT_EN, NPU_PSUM_SYSTOLIC_EN, NPU_ARRAY_EN, NPU_QUANT_SHIFT_EN, NPU_QUANT_SHIFT_IN};
     wire [43:0] nc_exp;
     assign nc_exp[0] = o[0] ^ (o[44] & o[5]);
     assign nc_exp[1] = o[1] ^ (o[45] & o[6]);

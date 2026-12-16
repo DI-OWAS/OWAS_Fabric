@@ -29,7 +29,7 @@ module npu_ctrl_skew_on_tb;
     wire [0:0] NPU_COMPUTE_BANK_SWAP;
     wire [0:0] NPU_ACT_UNSIGNED;
     wire [0:0] NPU_WEIGHT_UNSIGNED;
-    wire [0:0] NPU_ACT_INT_EN;
+    wire [0:0] NPU_ACT_INT_FOUR_EN;
     wire [1:0] NPU_PSUM_IN_SHIFT;
     wire [1:0] NPU_PSUM_RDATA_MODE;
 
@@ -60,7 +60,7 @@ module npu_ctrl_skew_on_tb;
         .NPU_COMPUTE_BANK_SWAP(NPU_COMPUTE_BANK_SWAP),
         .NPU_ACT_UNSIGNED(NPU_ACT_UNSIGNED),
         .NPU_WEIGHT_UNSIGNED(NPU_WEIGHT_UNSIGNED),
-        .NPU_ACT_INT_EN(NPU_ACT_INT_EN),
+        .NPU_ACT_INT_FOUR_EN(NPU_ACT_INT_FOUR_EN),
         .NPU_PSUM_IN_SHIFT(NPU_PSUM_IN_SHIFT),
         .NPU_PSUM_RDATA_MODE(NPU_PSUM_RDATA_MODE),
         .CLK            (CLK),
@@ -77,7 +77,7 @@ module npu_ctrl_skew_on_tb;
     wire [66:0] o = {RREADY, ARVALID, ARPROT, ARADDR, BREADY, WVALID, WSTRB, WDATA, AWVALID, AWPROT, AWADDR};
     // Model (combinational, BYPASS_OUT_REG); forced outputs from the config bits:
     // every override on: skew 1, QUANT_SHIFT_EN 0, static modes, no output register
-    wire [43:0] got = {NPU_PSUM_RDATA_MODE, NPU_PSUM_IN_SHIFT, NPU_ACT_INT_EN, NPU_WEIGHT_UNSIGNED, NPU_ACT_UNSIGNED, NPU_COMPUTE_BANK_SWAP, NPU_PSUM_SKEW_EN, NPU_SWAP_WEIGHTS, NPU_PSUM_LUT_EN, NPU_PSUM_SYSTOLIC_EN, NPU_ARRAY_EN, NPU_QUANT_SHIFT_EN, NPU_QUANT_SHIFT_IN};
+    wire [43:0] got = {NPU_PSUM_RDATA_MODE, NPU_PSUM_IN_SHIFT, NPU_ACT_INT_FOUR_EN, NPU_WEIGHT_UNSIGNED, NPU_ACT_UNSIGNED, NPU_COMPUTE_BANK_SWAP, NPU_PSUM_SKEW_EN, NPU_SWAP_WEIGHTS, NPU_PSUM_LUT_EN, NPU_PSUM_SYSTOLIC_EN, NPU_ARRAY_EN, NPU_QUANT_SHIFT_EN, NPU_QUANT_SHIFT_IN};
     wire [43:0] exp;
     assign exp[0] = o[0] ^ (o[44] & o[5]);
     assign exp[1] = o[1] ^ (o[45] & o[6]);
@@ -207,7 +207,7 @@ module npu_ctrl_skew_on_tb;
                     if (got[36] !== want[36]) $display("  NPU_COMPUTE_BANK_SWAP: got %b expected %b", got[36], want[36]);
                     if (got[37] !== want[37]) $display("  NPU_ACT_UNSIGNED: got %b expected %b", got[37], want[37]);
                     if (got[38] !== want[38]) $display("  NPU_WEIGHT_UNSIGNED: got %b expected %b", got[38], want[38]);
-                    if (got[39] !== want[39]) $display("  NPU_ACT_INT_EN: got %b expected %b", got[39], want[39]);
+                    if (got[39] !== want[39]) $display("  NPU_ACT_INT_FOUR_EN: got %b expected %b", got[39], want[39]);
                     if (got[40] !== want[40]) $display("  NPU_PSUM_IN_SHIFT[0]: got %b expected %b", got[40], want[40]);
                     if (got[41] !== want[41]) $display("  NPU_PSUM_IN_SHIFT[1]: got %b expected %b", got[41], want[41]);
                     if (got[42] !== want[42]) $display("  NPU_PSUM_RDATA_MODE[0]: got %b expected %b", got[42], want[42]);

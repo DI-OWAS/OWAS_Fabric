@@ -86,7 +86,7 @@ module NPU_CTRL_CFG_switch_matrix
         output  FAB_COMPUTE_BANK_SWAP,
         output  FAB_ACT_UNSIGNED,
         output  FAB_WEIGHT_UNSIGNED,
-        output  FAB_ACT_INT4_EN,
+        output  FAB_ACT_INT_FOUR_EN,
         output  FAB_PSUM_IN_SHIFT0,
         output  FAB_PSUM_IN_SHIFT1,
         output  FAB_PSUM_RDATA_MODE0,
@@ -162,8 +162,8 @@ assign FAB_ACT_UNSIGNED = NPU_CTRL_CFG_0_BASE_TO_TOP18;
  //switch matrix multiplexer FAB_WEIGHT_UNSIGNED MUX-1
 assign FAB_WEIGHT_UNSIGNED = NPU_CTRL_CFG_0_BASE_TO_TOP19;
 
- //switch matrix multiplexer FAB_ACT_INT4_EN MUX-1
-assign FAB_ACT_INT4_EN = NPU_CTRL_CFG_0_BASE_TO_TOP20;
+ //switch matrix multiplexer FAB_ACT_INT_FOUR_EN MUX-1
+assign FAB_ACT_INT_FOUR_EN = NPU_CTRL_CFG_0_BASE_TO_TOP20;
 
  //switch matrix multiplexer FAB_PSUM_IN_SHIFT0 MUX-1
 assign FAB_PSUM_IN_SHIFT0 = NPU_CTRL_CFG_0_BASE_TO_TOP21;

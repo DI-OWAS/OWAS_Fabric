@@ -119,7 +119,7 @@ module npu_ctrl_skew_off_top;
         .FAB_COMPUTE_BANK_SWAP(i[36]),
         .FAB_ACT_UNSIGNED(i[37]),
         .FAB_WEIGHT_UNSIGNED(i[38]),
-        .FAB_ACT_INT4_EN(i[39]),
+        .FAB_ACT_INT_FOUR_EN(i[39]),
         .FAB_PSUM_IN_SHIFT0(i[40]),
         .FAB_PSUM_IN_SHIFT1(i[41]),
         .FAB_PSUM_RDATA_MODE0(i[42]),

@@ -474,7 +474,7 @@ module npu_ctrl_skew_on_top (input wire [66:0] o_in);
 
     npu_ctrl_skew_on logic_i (.o(o), .i(i));
 
-    (* keep, BEL="X4Y0.A" *) NPU_CTRL_CFG_BEL #(.TIE_OFF_SKEW_EN(1), .QUANT_LOCK(1), .STATIC_MODE_EN(1), .STATIC_ACT_UNSIGNED(1), .STATIC_WEIGHT_UNSIGNED(0), .STATIC_ACT_INT4_EN(1), .STATIC_PSUM_IN_SHIFT(2'b10), .STATIC_RDATA_MODE_EN(1), .STATIC_RDATA_MODE(2'b01), .BYPASS_OUT_REG(1)) npu_ctrl_i (
+    (* keep, BEL="X4Y0.A" *) NPU_CTRL_CFG_BEL #(.TIE_OFF_SKEW_EN(1), .QUANT_LOCK(1), .STATIC_MODE_EN(1), .STATIC_ACT_UNSIGNED(1), .STATIC_WEIGHT_UNSIGNED(0), .STATIC_ACT_INT_FOUR_EN(1), .STATIC_PSUM_IN_SHIFT(2'b10), .STATIC_RDATA_MODE_EN(1), .STATIC_RDATA_MODE(2'b01), .BYPASS_OUT_REG(1)) npu_ctrl_i (
         .FAB_QUANT_SHIFT_IN0(i[0]),
         .FAB_QUANT_SHIFT_IN1(i[1]),
         .FAB_QUANT_SHIFT_IN2(i[2]),
@@ -514,7 +514,7 @@ module npu_ctrl_skew_on_top (input wire [66:0] o_in);
         .FAB_COMPUTE_BANK_SWAP(i[36]),
         .FAB_ACT_UNSIGNED(i[37]),
         .FAB_WEIGHT_UNSIGNED(i[38]),
-        .FAB_ACT_INT4_EN(i[39]),
+        .FAB_ACT_INT_FOUR_EN(i[39]),
         .FAB_PSUM_IN_SHIFT0(i[40]),
         .FAB_PSUM_IN_SHIFT1(i[41]),
         .FAB_PSUM_RDATA_MODE0(i[42]),

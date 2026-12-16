@@ -6,7 +6,7 @@
     STATIC_MODE_EN       = 2,
     STATIC_ACT_UNSIGNED  = 3,
     STATIC_WEIGHT_UNSIGNED = 4,
-    STATIC_ACT_INT4_EN   = 5,
+    STATIC_ACT_INT_FOUR_EN   = 5,
     STATIC_PSUM_IN_SHIFT = 6,
     STATIC_PSUM_IN_SHIFT_1 = 7,
     STATIC_RDATA_MODE_EN = 8,
@@ -30,7 +30,7 @@ module NPU_CTRL_CFG_BEL #(
     (* FABulous, EXTERNAL *) output wire        NPU_COMPUTE_BANK_SWAP,
     (* FABulous, EXTERNAL *) output wire        NPU_ACT_UNSIGNED,
     (* FABulous, EXTERNAL *) output wire        NPU_WEIGHT_UNSIGNED,
-    (* FABulous, EXTERNAL *) output wire        NPU_ACT_INT4_EN,
+    (* FABulous, EXTERNAL *) output wire        NPU_ACT_INT_FOUR_EN,
     (* FABulous, EXTERNAL *) output wire [1:0]  NPU_PSUM_IN_SHIFT,
     (* FABulous, EXTERNAL *) output wire [1:0]  NPU_PSUM_RDATA_MODE,
 
@@ -47,7 +47,7 @@ module NPU_CTRL_CFG_BEL #(
     input  wire        FAB_COMPUTE_BANK_SWAP,
     input  wire        FAB_ACT_UNSIGNED,
     input  wire        FAB_WEIGHT_UNSIGNED,
-    input  wire        FAB_ACT_INT4_EN,
+    input  wire        FAB_ACT_INT_FOUR_EN,
     input  wire [1:0]  FAB_PSUM_IN_SHIFT,
     input  wire [1:0]  FAB_PSUM_RDATA_MODE,
 
@@ -68,7 +68,7 @@ module NPU_CTRL_CFG_BEL #(
     // Bit 2:     STATIC_MODE_EN       -> Overrides precision/radix signals with STATIC_* (0 = dynamic)
     // Bit 3:     STATIC_ACT_UNSIGNED
     // Bit 4:     STATIC_WEIGHT_UNSIGNED
-    // Bit 5:     STATIC_ACT_INT4_EN
+    // Bit 5:     STATIC_ACT_INT_FOUR_EN
     // Bits 7:6:  STATIC_PSUM_IN_SHIFT[1:0]
     // Bit 8:     STATIC_RDATA_MODE_EN -> Overrides NPU_PSUM_RDATA_MODE with STATIC_RDATA_MODE (0 = dynamic)
     // Bits 10:9: STATIC_RDATA_MODE[1:0]
@@ -79,7 +79,7 @@ module NPU_CTRL_CFG_BEL #(
     wire       STATIC_MODE_EN         = ConfigBits[2];
     wire       STATIC_ACT_UNSIGNED    = ConfigBits[3];
     wire       STATIC_WEIGHT_UNSIGNED = ConfigBits[4];
-    wire       STATIC_ACT_INT4_EN     = ConfigBits[5];
+    wire       STATIC_ACT_INT_FOUR_EN     = ConfigBits[5];
     wire [1:0] STATIC_PSUM_IN_SHIFT   = ConfigBits[7:6];
     wire       STATIC_RDATA_MODE_EN   = ConfigBits[8];
     wire [1:0] STATIC_RDATA_MODE      = ConfigBits[10:9];
@@ -89,7 +89,7 @@ module NPU_CTRL_CFG_BEL #(
     wire        active_skew_en        = TIE_OFF_SKEW_EN      ? 1'b1                   : FAB_PSUM_SKEW_EN;
     wire        active_act_unsigned   = STATIC_MODE_EN       ? STATIC_ACT_UNSIGNED    : FAB_ACT_UNSIGNED;
     wire        active_wgt_unsigned   = STATIC_MODE_EN       ? STATIC_WEIGHT_UNSIGNED : FAB_WEIGHT_UNSIGNED;
-    wire        active_act_int4_en    = STATIC_MODE_EN       ? STATIC_ACT_INT4_EN     : FAB_ACT_INT4_EN;
+    wire        active_act_int_four_en    = STATIC_MODE_EN       ? STATIC_ACT_INT_FOUR_EN     : FAB_ACT_INT_FOUR_EN;
     wire [1:0]  active_psum_in_shift  = STATIC_MODE_EN       ? STATIC_PSUM_IN_SHIFT   : FAB_PSUM_IN_SHIFT;
     wire [1:0]  active_rdata_mode     = STATIC_RDATA_MODE_EN ? STATIC_RDATA_MODE      : FAB_PSUM_RDATA_MODE;
 
@@ -103,7 +103,7 @@ module NPU_CTRL_CFG_BEL #(
     reg        reg_compute_bank_swap;
     reg        reg_act_unsigned;
     reg        reg_wgt_unsigned;
-    reg        reg_act_int4_en;
+    reg        reg_act_int_four_en;
     reg [1:0]  reg_psum_in_shift;
     reg [1:0]  reg_psum_rdata_mode;
 
@@ -121,7 +121,7 @@ module NPU_CTRL_CFG_BEL #(
         reg_compute_bank_swap <= FAB_COMPUTE_BANK_SWAP;
         reg_act_unsigned      <= active_act_unsigned;
         reg_wgt_unsigned      <= active_wgt_unsigned;
-        reg_act_int4_en       <= active_act_int4_en;
+        reg_act_int_four_en       <= active_act_int_four_en;
         reg_psum_in_shift     <= active_psum_in_shift;
         reg_psum_rdata_mode   <= active_rdata_mode;
     end
@@ -136,7 +136,7 @@ module NPU_CTRL_CFG_BEL #(
     assign NPU_COMPUTE_BANK_SWAP = BYPASS_OUT_REG ? FAB_COMPUTE_BANK_SWAP : reg_compute_bank_swap;
     assign NPU_ACT_UNSIGNED      = BYPASS_OUT_REG ? active_act_unsigned   : reg_act_unsigned;
     assign NPU_WEIGHT_UNSIGNED   = BYPASS_OUT_REG ? active_wgt_unsigned   : reg_wgt_unsigned;
-    assign NPU_ACT_INT4_EN       = BYPASS_OUT_REG ? active_act_int4_en    : reg_act_int4_en;
+    assign NPU_ACT_INT_FOUR_EN       = BYPASS_OUT_REG ? active_act_int_four_en    : reg_act_int_four_en;
     assign NPU_PSUM_IN_SHIFT     = BYPASS_OUT_REG ? active_psum_in_shift  : reg_psum_in_shift;
     assign NPU_PSUM_RDATA_MODE   = BYPASS_OUT_REG ? active_rdata_mode     : reg_psum_rdata_mode;
 

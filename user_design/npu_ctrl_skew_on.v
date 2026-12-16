@@ -47,7 +47,7 @@ module npu_ctrl_skew_on (
     assign i[36] = o[36] ^ (o[57] & o[41]);  // FAB_COMPUTE_BANK_SWAP
     assign i[37] = o[37] ^ (o[58] & o[42]);  // FAB_ACT_UNSIGNED
     assign i[38] = o[38] ^ (o[59] & o[43]);  // FAB_WEIGHT_UNSIGNED
-    assign i[39] = o[39] ^ (o[60] & o[0]);  // FAB_ACT_INT4_EN
+    assign i[39] = o[39] ^ (o[60] & o[0]);  // FAB_ACT_INT_FOUR_EN
     assign i[40] = o[40] ^ (o[61] & o[1]);  // FAB_PSUM_IN_SHIFT0
     assign i[41] = o[41] ^ (o[62] & o[2]);  // FAB_PSUM_IN_SHIFT1
     assign i[42] = o[42] ^ (o[63] & o[3]);  // FAB_PSUM_RDATA_MODE0

@@ -30,8 +30,8 @@ AXIL_PINS = (
 AXIL_SOC = "{RREADY, ARVALID, ARPROT, ARADDR, BREADY, WVALID, WSTRB, WDATA, AWVALID, AWPROT, AWADDR}"
 N_O = len(AXIL_PINS)
 
-# (BEL pin base name, width, eFPGA_top port). NPU_ACT_INT4_EN comes out of
-# FABulous' top wrapper as NPU_ACT_INT_EN: the 4 after '_' is read as an index.
+# (BEL pin base name, width, eFPGA_top port). Pin names carry no digit after
+# an '_': FABulous' top wrapper would read it as a bus index and drop it.
 NPU_PINS = [
     ("QUANT_SHIFT_IN", 30, "NPU_QUANT_SHIFT_IN"),
     ("QUANT_SHIFT_EN", 1, "NPU_QUANT_SHIFT_EN"),
@@ -43,7 +43,7 @@ NPU_PINS = [
     ("COMPUTE_BANK_SWAP", 1, "NPU_COMPUTE_BANK_SWAP"),
     ("ACT_UNSIGNED", 1, "NPU_ACT_UNSIGNED"),
     ("WEIGHT_UNSIGNED", 1, "NPU_WEIGHT_UNSIGNED"),
-    ("ACT_INT4_EN", 1, "NPU_ACT_INT_EN"),
+    ("ACT_INT_FOUR_EN", 1, "NPU_ACT_INT_FOUR_EN"),
     ("PSUM_IN_SHIFT", 2, "NPU_PSUM_IN_SHIFT"),
     ("PSUM_RDATA_MODE", 2, "NPU_PSUM_RDATA_MODE"),
 ]
@@ -91,7 +91,7 @@ VARIANTS = {
             ("STATIC_MODE_EN", "1"),
             ("STATIC_ACT_UNSIGNED", "1"),
             ("STATIC_WEIGHT_UNSIGNED", "0"),
-            ("STATIC_ACT_INT4_EN", "1"),
+            ("STATIC_ACT_INT_FOUR_EN", "1"),
             ("STATIC_PSUM_IN_SHIFT", "2'b10"),
             ("STATIC_RDATA_MODE_EN", "1"),
             ("STATIC_RDATA_MODE", "2'b01"),
@@ -104,7 +104,7 @@ VARIANTS = {
             bit_index("QUANT_SHIFT_EN"): 0,
             bit_index("ACT_UNSIGNED"): 1,
             bit_index("WEIGHT_UNSIGNED"): 0,
-            bit_index("ACT_INT4_EN"): 1,
+            bit_index("ACT_INT_FOUR_EN"): 1,
             bit_index("PSUM_IN_SHIFT", 0): 0,
             bit_index("PSUM_IN_SHIFT", 1): 1,
             bit_index("PSUM_RDATA_MODE", 0): 1,
