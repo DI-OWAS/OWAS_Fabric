@@ -5,7 +5,7 @@ module SOC_DEBUG_IO
 `endif
         parameter MaxFramesPerCol=20,
         parameter FrameBitsPerRow=32,
-        parameter NoConfigBits=118
+        parameter NoConfigBits=120
     )
     (
  //N
@@ -635,7 +635,7 @@ SOC_DEBUG_CTRL_BEL Inst_SOC_DEBUG_CTRL_BEL (
     .USR_IRQ(USR_IRQ),
     .SLOT_SOFT_RST_N(SLOT_SOFT_RST_N),
     .UserCLK(UserCLK),
-    .ConfigBits(ConfigBits[4-1:0])
+    .ConfigBits(ConfigBits[6-1:0])
 );
 
 SOC_DEBUG_IO_switch_matrix Inst_SOC_DEBUG_IO_switch_matrix (
@@ -762,8 +762,8 @@ SOC_DEBUG_IO_switch_matrix Inst_SOC_DEBUG_IO_switch_matrix (
     .FAB_DEBUG_IN6(FAB_DEBUG_IN6),
     .FAB_DEBUG_IN7(FAB_DEBUG_IN7),
     .FAB_USR_IRQ(FAB_USR_IRQ),
-    .ConfigBits(ConfigBits[118-1:4]),
-    .ConfigBits_N(ConfigBits_N[118-1:4])
+    .ConfigBits(ConfigBits[120-1:6]),
+    .ConfigBits_N(ConfigBits_N[120-1:6])
 );
 
 endmodule

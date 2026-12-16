@@ -65,8 +65,9 @@ module soc_debug_loopback_tb;
         m_rst1     <= raw_rst1;
         m_irq1     <= raw_irq1;
     end
-    // instance 2: BYPASS_RST, BYPASS_IRQ
-    reg  [7:0] m_fab_out2, m_dbg_in2;
+    // instance 2: BYPASS_RST, BYPASS_IRQ, BYPASS_IN_REG
+    reg  [7:0] m_dbg_in2;
+    wire [7:0] m_fab_out2 = DEBUG_OUT[23:16];
     reg        m_rst2, m_irq2;
     wire       raw_rst2 = SLOT_SOFT_RST_N[2];
     wire       fab_rst2 = raw_rst2;
@@ -75,23 +76,21 @@ module soc_debug_loopback_tb;
     wire [7:0] exp_dbg_in2 = m_dbg_in2;
     wire       exp_irq2 = raw_irq2;
     always @(posedge CLK) begin
-        m_fab_out2 <= DEBUG_OUT[23:16];
         m_dbg_in2  <= {m_fab_out2[4:0], m_fab_out2[7:5]} ^ 8'h0F;
         m_rst2     <= raw_rst2;
         m_irq2     <= raw_irq2;
     end
-    // instance 3: INV_RESET, INV_IRQ, BYPASS_RST, BYPASS_IRQ
-    reg  [7:0] m_fab_out3, m_dbg_in3;
+    // instance 3: INV_RESET, INV_IRQ, BYPASS_RST, BYPASS_IRQ, BYPASS_OUT_REG
+    reg  [7:0] m_fab_out3;
     reg        m_rst3, m_irq3;
     wire       raw_rst3 = ~SLOT_SOFT_RST_N[3];
     wire       fab_rst3 = raw_rst3;
     wire       fab_irq3 = fab_rst3 ^ m_fab_out3[6];
     wire       raw_irq3 = ~fab_irq3;
-    wire [7:0] exp_dbg_in3 = m_dbg_in3;
+    wire [7:0] exp_dbg_in3 = {m_fab_out3[3:0], m_fab_out3[7:4]} ^ 8'hF0;
     wire       exp_irq3 = raw_irq3;
     always @(posedge CLK) begin
         m_fab_out3 <= DEBUG_OUT[31:24];
-        m_dbg_in3  <= {m_fab_out3[3:0], m_fab_out3[7:4]} ^ 8'hF0;
         m_rst3     <= raw_rst3;
         m_irq3     <= raw_irq3;
     end

@@ -379,7 +379,7 @@ module soc_debug_loopback_top;
         .FAB_USR_IRQ(fab_irq[1])
     );
 
-    (* keep, BEL="X3Y17.A" *) SOC_DEBUG_CTRL_BEL #(.BYPASS_RST(1), .BYPASS_IRQ(1)) dbg2_i (
+    (* keep, BEL="X3Y17.A" *) SOC_DEBUG_CTRL_BEL #(.BYPASS_RST(1), .BYPASS_IRQ(1), .BYPASS_IN_REG(1)) dbg2_i (
         .FAB_DEBUG_OUT0(fab_dbg_out[16]),
         .FAB_DEBUG_OUT1(fab_dbg_out[17]),
         .FAB_DEBUG_OUT2(fab_dbg_out[18]),
@@ -400,7 +400,7 @@ module soc_debug_loopback_top;
         .FAB_USR_IRQ(fab_irq[2])
     );
 
-    (* keep, BEL="X4Y17.A" *) SOC_DEBUG_CTRL_BEL #(.INV_RESET(1), .INV_IRQ(1), .BYPASS_RST(1), .BYPASS_IRQ(1)) dbg3_i (
+    (* keep, BEL="X4Y17.A" *) SOC_DEBUG_CTRL_BEL #(.INV_RESET(1), .INV_IRQ(1), .BYPASS_RST(1), .BYPASS_IRQ(1), .BYPASS_OUT_REG(1)) dbg3_i (
         .FAB_DEBUG_OUT0(fab_dbg_out[24]),
         .FAB_DEBUG_OUT1(fab_dbg_out[25]),
         .FAB_DEBUG_OUT2(fab_dbg_out[26]),
@@ -433,7 +433,7 @@ module ext_pmod_bypass_top;
 
     ext_pmod_bypass logic_i (.fab_i(fab_i), .wdata(wdata), .fab_o(fab_o), .fab_oe(fab_oe));
 
-    (* keep, BEL="X2Y0.A" *) EXT_PMOD_BEL #(.BYPASS_IN_REG(1), .BYPASS_OUT_REG(1), .TIE_OFF_OE(1), .STATIC_OE(8'hA6), .OPEN_DRAIN_EN(1)) pmod_i (
+    (* keep, BEL="X2Y0.A" *) EXT_PMOD_BEL #(.BYPASS_IN_REG(1), .BYPASS_OUT_REG(1), .STATIC_OE(8'hA6), .OPEN_DRAIN_EN(1)) pmod_i (
         .FAB_PMOD_I0(fab_i[0]),
         .FAB_PMOD_I1(fab_i[1]),
         .FAB_PMOD_I2(fab_i[2]),

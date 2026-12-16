@@ -8,7 +8,7 @@ module ext_pmod_bypass_top;
 
     ext_pmod_bypass logic_i (.fab_i(fab_i), .wdata(wdata), .fab_o(fab_o), .fab_oe(fab_oe));
 
-    (* keep, BEL="X2Y0.A" *) EXT_PMOD_BEL #(.BYPASS_IN_REG(1), .BYPASS_OUT_REG(1), .TIE_OFF_OE(1), .STATIC_OE(8'hA6), .OPEN_DRAIN_EN(1)) pmod_i (
+    (* keep, BEL="X2Y0.A" *) EXT_PMOD_BEL #(.BYPASS_IN_REG(1), .BYPASS_OUT_REG(1), .STATIC_OE(8'hA6), .OPEN_DRAIN_EN(1)) pmod_i (
         .FAB_PMOD_I0(fab_i[0]),
         .FAB_PMOD_I1(fab_i[1]),
         .FAB_PMOD_I2(fab_i[2]),

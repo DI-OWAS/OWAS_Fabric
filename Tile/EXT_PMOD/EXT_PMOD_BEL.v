@@ -3,7 +3,7 @@
 (* FABulous, BelMap,
     BYPASS_IN_REG  = 0,
     BYPASS_OUT_REG = 1,
-    TIE_OFF_OE     = 2,
+    DYNAMIC_OE_EN  = 2,
     STATIC_OE      = 3,
     STATIC_OE_1    = 4,
     STATIC_OE_2    = 5,
@@ -44,16 +44,17 @@ module EXT_PMOD_BEL #(
 );
 
     // -------------------------------------------------------------------------
-    // Bit 0:    BYPASS_IN_REG  -> Combinatorial pad -> fabric bypass
-    // Bit 1:    BYPASS_OUT_REG -> Combinatorial fabric -> pad bypass
-    // Bit 2:    TIE_OFF_OE     -> Select static OE vector vs dynamic fabric OE
+    // Bit 0:    BYPASS_IN_REG  -> Combinatorial pad -> fabric bypass (0 = reg)
+    // Bit 1:    BYPASS_OUT_REG -> Combinatorial fabric -> pad bypass (0 = reg)
+    // Bit 2:    DYNAMIC_OE_EN  -> 0 = STATIC_OE (default 8'h00 = all inputs),
+    //                             1 = dynamic fabric FAB_PMOD_OE
     // Bits 10:3 STATIC_OE[7:0] -> 8-bit static pad direction (1=output, 0=input)
     // Bit 11:   OPEN_DRAIN_EN  -> Open-drain mode (drives 0 to GND, 1 to High-Z)
     // Bit 12:   LOOPBACK_EN    -> Internal BIST loopback (FAB_O -> FAB_I)
     // -------------------------------------------------------------------------
     wire       BYPASS_IN_REG  = ConfigBits[0];
     wire       BYPASS_OUT_REG = ConfigBits[1];
-    wire       TIE_OFF_OE     = ConfigBits[2];
+    wire       DYNAMIC_OE_EN  = ConfigBits[2];
     wire [7:0] STATIC_OE      = ConfigBits[10:3];
     wire       OPEN_DRAIN_EN  = ConfigBits[11];
     wire       LOOPBACK_EN    = ConfigBits[12];
@@ -63,7 +64,7 @@ module EXT_PMOD_BEL #(
     reg  [7:0] reg_fab_i;
 
     wire [7:0] effective_fab_o  = FAB_PMOD_O;
-    wire [7:0] effective_fab_oe = TIE_OFF_OE ? STATIC_OE : FAB_PMOD_OE;
+    wire [7:0] effective_fab_oe = DYNAMIC_OE_EN ? FAB_PMOD_OE : STATIC_OE;
 
     always @(posedge UserCLK) begin
         reg_pmod_o  <= effective_fab_o;
