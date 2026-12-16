@@ -17,8 +17,8 @@ pdk::ihp-sg13cmos5l:
     +OpenROAD.Floorplan: FABulous.CoreRows
   FABULOUS_CLOCK_PINS:
   - UserCLK
-  FABULOUS_CLOCK_PASS_PATTERNS:
-  - '*.clk_pass_buf'
+  FABULOUS_CLOCK_PASS_OUTPUTS:
+  - '*UserCLKo'
   RT_CLOCK_MIN_LAYER: Metal4
   RT_CLOCK_MAX_LAYER: TopMetal1
   FABULOUS_DRT_REPAIR_ROUTING_LAYERS: true

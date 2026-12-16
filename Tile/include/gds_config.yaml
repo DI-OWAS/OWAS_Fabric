@@ -157,4 +157,5 @@ pdk::ihp-sg13cmos5l:
     nom_*: pdk_dir::libs.tech/librelane/sg13cmos5l.TYP.rules
   FABULOUS_TM1_BAND_MARGIN: 0.3
   FABULOUS_CLOCK_STRIP_FENCE: 1
+  FABULOUS_CLOCK_LEAF_CELL: sg13cmos5l_buf_4
 RSZ_DONT_TOUCH_RX: .*clk_pass_buf.*|.*clk_leaf_buf.*|.*Frame(Data|Strobe).*

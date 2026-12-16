@@ -485,23 +485,6 @@ def synthesize(
         )
         exit(1)
 
-    # The models pack keeps the generic clk_buf/clk_leaf_buf models (simulation,
-    # FPGA synthesis); for this ASIC synthesis the sg13cmos5l versions in
-    # fabric_cells.v replace them.
-    if len(inputs) or config.get("VERILOG_FILES"):
-        if not len(inputs) and config["USE_SLANG"]:
-            ys.log_error("The PDK fabric cells need read_verilog, not slang.")
-            exit(1)
-        d.run_pass(
-            "read_verilog",
-            "-defer",
-            "-overwrite",
-            "-noautowire",
-            "-sv",
-            *[f"-D{define}" for define in defines],
-            str(RECIPE_DIR / "fabric_cells.v"),
-        )
-
     d.run_pass(
         "hierarchy",
         "-check",

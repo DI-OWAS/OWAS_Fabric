@@ -13,6 +13,7 @@ pdk::ihp-sg13cmos5l:
     FABulous.DiodesOnPorts: FABulous.PortDiodesAtPins
     +FABulous.PortDiodesAtPins: FABulous.ClockNetDiode
     +Odb.ApplyDEFTemplate: FABulous.ClockPinLayer
+    +FABulous.ClockPinLayer: FABulous.ClockPassThrough
     +Odb.ManualGlobalPlacement: FABulous.ClockBufferRow
     +FABulous.ClockBufferRow: FABulous.LoadCells
   FABULOUS_LOAD_CELLS:
@@ -31,6 +32,9 @@ pdk::ihp-sg13cmos5l:
   FABULOUS_CLOCK_BUFFER_PATTERNS:
   - '*.clk_pass_buf'
   FABULOUS_CLOCK_BUFFER_AT_OUTPUT_PIN: true
+  FABULOUS_CLOCK_PASS_CELL: sg13cmos5l_buf_16
+  FABULOUS_CLOCK_PASS_OUTPUTS:
+  - '*UserCLKo'
   TECH_LEFS:
     '*': dir::../../../include/cmos5l/antenna/sg13cmos5l_tech_ant085.lef
   FABULOUS_CLOCK_PIN_ROW_PITCH: 230.16
