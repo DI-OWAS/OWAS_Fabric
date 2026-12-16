@@ -5,7 +5,7 @@ module NPU_ACCUM_N_4
 `endif
         parameter MaxFramesPerCol=20,
         parameter FrameBitsPerRow=32,
-        parameter NoConfigBits=6
+        parameter NoConfigBits=8
     )
     (
  //S
@@ -21,7 +21,7 @@ module NPU_ACCUM_N_4
         output  [15:0] SS4BEG,        //TilePort({S} OUTPUT SS4BEG[3:0])
         input  [0:0] Ci,        //TilePort({S} INPUT Ci[0:0])
     //SJUMP ports (supertile BEL interface)
-        output  [3-1:0] BASE_TO_TOP,
+        output  [4-1:0] BASE_TO_TOP,
     //Tile IO ports from BELs
         input  UserCLK,
         output  UserCLKo,
@@ -698,8 +698,9 @@ NPU_ACCUM_N_4_switch_matrix Inst_NPU_ACCUM_N_4_switch_matrix (
     .BASE_TO_TOP0(BASE_TO_TOP[0]),
     .BASE_TO_TOP1(BASE_TO_TOP[1]),
     .BASE_TO_TOP2(BASE_TO_TOP[2]),
-    .ConfigBits(ConfigBits[6-1:0]),
-    .ConfigBits_N(ConfigBits_N[6-1:0])
+    .BASE_TO_TOP3(BASE_TO_TOP[3]),
+    .ConfigBits(ConfigBits[8-1:0]),
+    .ConfigBits_N(ConfigBits_N[8-1:0])
 );
 
 endmodule

@@ -20,7 +20,7 @@ switch-matrix config bits and the BEL config bits, not just the BEL RTL.
 | `ext_pmod_loop` | EXT_PMOD (+ AXIL_S as stimulus) | loopback | as above, pads must be ignored |
 | `npu_ctrl_skew_off` | NPU_CTRL_CFG (north, cols 3..4) (+ AXIL_S) | none | all 44 NPU outputs, one cycle later |
 | `npu_ctrl_skew_on` | NPU_CTRL_CFG (+ AXIL_S) | all: `TIE_OFF_SKEW_EN`, `QUANT_LOCK`, `STATIC_MODE_EN` + values, `STATIC_RDATA_MODE_EN` + value, `BYPASS_OUT_REG` | as above, combinational, overridden outputs fixed |
-| `npu_accum_loopback` | NPU_ACCUM banks A and B (north/south, cols 5..9) | bank B `WRITE_LOCK=8'h5A` | `NPU_ADDR/WE/WDATA/READ_BANK_SEL`, two register stages |
+| `npu_accum_loopback` | NPU_ACCUM banks A and B (north/south, cols 5..9) | bank A none; bank B `WRITE_LOCK=8'h5A`, both bypasses, static `RE=1` | `NPU_ADDR/WE/RE/WDATA/READ_BANK_SEL`; bank A through two register stages, bank B combinational |
 | `npu_slice_loopback` | NPU_SLICE x8 (east, rows 1..16) | a different combination per slice | all slice outputs, two register stages |
 | `full_io` | all 18 IO BELs at once | EXT_PMOD bypass, NPU_CTRL `skew_on`, the rest as above | every IO output of `eFPGA_top`; routing with all IO pins in use |
 
@@ -122,8 +122,9 @@ the same pattern:
   input a *distinct* function of the outputs (rotations, XORs, `a ^ (b & c)`).
   A swapped or misrouted pin therefore changes some result. Design and
   testbench use the same mapping, so keep them in sync when changing one.
-  The NPU_CTRL_CFG tests and their part of `full_io` are written by
-  `gen_npu_ctrl_tests.py`; change the generator and rerun it instead.
+  The NPU_CTRL_CFG and NPU_ACCUM tests and their parts of `full_io` are
+  written by `gen_npu_ctrl_tests.py` and `gen_npu_accum_tests.py`; change
+  the generator and rerun it instead.
 - **BEL placement and config.** The top wrapper (`<DESIGN>_top.v`) pins each
   BEL with `(* keep, BEL="X<x>Y<y>.A" *)` at its master tile and sets the
   config bits under test as BEL parameters.

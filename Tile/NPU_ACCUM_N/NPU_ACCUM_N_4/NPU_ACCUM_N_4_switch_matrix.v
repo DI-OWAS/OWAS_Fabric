@@ -1,7 +1,7 @@
- // NumberOfConfigBits: 6
+ // NumberOfConfigBits: 8
 module NPU_ACCUM_N_4_switch_matrix
     #(
-        parameter NoConfigBits=6
+        parameter NoConfigBits=8
     )
     (
         input  N1END0,
@@ -112,6 +112,7 @@ module NPU_ACCUM_N_4_switch_matrix
         output  BASE_TO_TOP0,
         output  BASE_TO_TOP1,
         output  BASE_TO_TOP2,
+        output  BASE_TO_TOP3,
  //global
         input  [NoConfigBits-1:0] ConfigBits,
         input  [NoConfigBits-1:0] ConfigBits_N
@@ -126,6 +127,7 @@ parameter VDD = 1'b1;
 wire[4-1:0] BASE_TO_TOP0_input;
 wire[4-1:0] BASE_TO_TOP1_input;
 wire[4-1:0] BASE_TO_TOP2_input;
+wire[4-1:0] BASE_TO_TOP3_input;
  //The configuration bits (if any) are just a long shift register
  //This shift register is padded to an even number of flops/latches
  //switch matrix multiplexer S1BEG0 MUX-1
@@ -324,6 +326,20 @@ cus_mux41 inst_cus_mux41_BASE_TO_TOP2 (
     .S1(ConfigBits[4+1]),
     .S1N(ConfigBits_N[4+1]),
     .X(BASE_TO_TOP2)
+);
+
+ //switch matrix multiplexer BASE_TO_TOP3 MUX-4
+assign BASE_TO_TOP3_input = {N2END4,N2MID4,N2MID3,N1END3};
+cus_mux41 inst_cus_mux41_BASE_TO_TOP3 (
+    .A0(BASE_TO_TOP3_input[0]),
+    .A1(BASE_TO_TOP3_input[1]),
+    .A2(BASE_TO_TOP3_input[2]),
+    .A3(BASE_TO_TOP3_input[3]),
+    .S0(ConfigBits[6+0]),
+    .S0N(ConfigBits_N[6+0]),
+    .S1(ConfigBits[6+1]),
+    .S1N(ConfigBits_N[6+1]),
+    .X(BASE_TO_TOP3)
 );
 
 endmodule

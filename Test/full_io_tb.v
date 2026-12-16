@@ -83,7 +83,9 @@ module full_io_tb;
     wire [7:0]  PAD_O, PAD_OE;
     // NPU_ACCUM
     reg  [63:0] NPU_RDATA = 0;
-    wire [15:0] NPU_ADDR, NPU_WE;
+    wire [17:0] NPU_ADDR;
+    wire [15:0] NPU_WE;
+    wire [1:0]  NPU_RE;
     wire [63:0] NPU_WDATA;
     wire [5:0]  NPU_READ_BANK_SEL;
     // NPU_SLICE
@@ -170,6 +172,7 @@ module full_io_tb;
         .NPU_RDATA(NPU_RDATA),
         .NPU_ADDR(NPU_ADDR),
         .NPU_WE(NPU_WE),
+        .NPU_RE(NPU_RE),
         .NPU_WDATA(NPU_WDATA),
         .NPU_READ_BANK_SEL(NPU_READ_BANK_SEL),
         .NPU_ACT_RDATA(NPU_ACT_RDATA),
@@ -424,9 +427,9 @@ module full_io_tb;
     wire [7:0] exp_oe = OPEN_DRAIN_EN ? (act_oe & ~act_o) : act_oe;
 
     // ---- NPU_ACCUM
-    // bank A (slice 1, WRITE_LOCK=8'h00)
+    // bank A: north, no config bits: registered RDATA and outputs, RE from the fabric
     reg  [31:0] m_ra;
-    reg  [50:0] m_ia;
+    reg  [52:0] m_ia;
     always @(posedge CLK) begin
         m_ra <= NPU_RDATA[63:32];
         m_ia[0] <= m_ra[0] ^ (m_ra[1] & m_ra[2]);
@@ -461,91 +464,94 @@ module full_io_tb;
         m_ia[29] <= m_ra[29] ^ (m_ra[24] & m_ra[19]);
         m_ia[30] <= m_ra[30] ^ (m_ra[27] & m_ra[24]);
         m_ia[31] <= m_ra[31] ^ (m_ra[30] & m_ra[29]);
-        m_ia[32] <= m_ra[0] ^ (m_ra[1] & m_ra[2]);
-        m_ia[33] <= m_ra[1] ^ (m_ra[4] & m_ra[7]);
-        m_ia[34] <= m_ra[2] ^ (m_ra[7] & m_ra[12]);
-        m_ia[35] <= m_ra[3] ^ (m_ra[10] & m_ra[17]);
-        m_ia[36] <= m_ra[4] ^ (m_ra[13] & m_ra[22]);
-        m_ia[37] <= m_ra[5] ^ (m_ra[16] & m_ra[27]);
-        m_ia[38] <= m_ra[6] ^ (m_ra[19] & m_ra[0]);
-        m_ia[39] <= m_ra[7] ^ (m_ra[22] & m_ra[5]);
-        m_ia[40] <= m_ra[8] ^ (m_ra[25] & m_ra[10]);
-        m_ia[41] <= m_ra[9] ^ (m_ra[28] & m_ra[15]);
-        m_ia[42] <= m_ra[10] ^ (m_ra[31] & m_ra[20]);
-        m_ia[43] <= m_ra[11] ^ (m_ra[2] & m_ra[25]);
-        m_ia[44] <= m_ra[12] ^ (m_ra[5] & m_ra[30]);
-        m_ia[45] <= m_ra[13] ^ (m_ra[8] & m_ra[3]);
-        m_ia[46] <= m_ra[14] ^ (m_ra[11] & m_ra[8]);
-        m_ia[47] <= m_ra[15] ^ (m_ra[14] & m_ra[13]);
-        m_ia[48] <= m_ra[16] ^ (m_ra[17] & m_ra[18]);
-        m_ia[49] <= m_ra[17] ^ (m_ra[20] & m_ra[23]);
-        m_ia[50] <= m_ra[18] ^ (m_ra[23] & m_ra[28]);
+        m_ia[32] <= m_ra[0] ^ (m_ra[6] & m_ra[2]);
+        m_ia[33] <= m_ra[1] ^ (m_ra[9] & m_ra[7]);
+        m_ia[34] <= m_ra[2] ^ (m_ra[12] & m_ra[13]);
+        m_ia[35] <= m_ra[3] ^ (m_ra[15] & m_ra[17]);
+        m_ia[36] <= m_ra[4] ^ (m_ra[18] & m_ra[22]);
+        m_ia[37] <= m_ra[5] ^ (m_ra[21] & m_ra[27]);
+        m_ia[38] <= m_ra[6] ^ (m_ra[24] & m_ra[0]);
+        m_ia[39] <= m_ra[7] ^ (m_ra[27] & m_ra[5]);
+        m_ia[40] <= m_ra[8] ^ (m_ra[30] & m_ra[10]);
+        m_ia[41] <= m_ra[9] ^ (m_ra[1] & m_ra[15]);
+        m_ia[42] <= m_ra[10] ^ (m_ra[4] & m_ra[20]);
+        m_ia[43] <= m_ra[11] ^ (m_ra[7] & m_ra[25]);
+        m_ia[44] <= m_ra[12] ^ (m_ra[10] & m_ra[30]);
+        m_ia[45] <= m_ra[13] ^ (m_ra[14] & m_ra[3]);
+        m_ia[46] <= m_ra[14] ^ (m_ra[16] & m_ra[8]);
+        m_ia[47] <= m_ra[15] ^ (m_ra[19] & m_ra[13]);
+        m_ia[48] <= m_ra[16] ^ (m_ra[22] & m_ra[18]);
+        m_ia[49] <= m_ra[17] ^ (m_ra[25] & m_ra[23]);
+        m_ia[50] <= m_ra[18] ^ (m_ra[28] & m_ra[29]);
+        m_ia[51] <= m_ra[19] ^ (m_ra[31] & m_ra[1]);
+        m_ia[52] <= m_ra[20] ^ (m_ra[2] & m_ra[6]);
     end
-    wire [7:0]  exp_addr_a  = m_ia[7:0];
-    wire [7:0]  exp_we_a    = m_ia[15:8] & ~8'h00;
-    wire [31:0] exp_wdata_a = m_ia[47:16];
-    wire [2:0]  exp_rbs_a   = m_ia[50:48];
-    // bank B (slice 0, WRITE_LOCK=8'h5A)
-    reg  [31:0] m_rb;
-    reg  [50:0] m_ib;
-    always @(posedge CLK) begin
-        m_rb <= NPU_RDATA[31:0];
-        m_ib[0] <= m_rb[0] ^ (m_rb[3] & m_rb[5]);
-        m_ib[1] <= m_rb[1] ^ (m_rb[10] & m_rb[16]);
-        m_ib[2] <= m_rb[2] ^ (m_rb[17] & m_rb[27]);
-        m_ib[3] <= m_rb[3] ^ (m_rb[24] & m_rb[6]);
-        m_ib[4] <= m_rb[4] ^ (m_rb[31] & m_rb[17]);
-        m_ib[5] <= m_rb[5] ^ (m_rb[6] & m_rb[28]);
-        m_ib[6] <= m_rb[6] ^ (m_rb[13] & m_rb[7]);
-        m_ib[7] <= m_rb[7] ^ (m_rb[20] & m_rb[18]);
-        m_ib[8] <= m_rb[8] ^ (m_rb[27] & m_rb[29]);
-        m_ib[9] <= m_rb[9] ^ (m_rb[2] & m_rb[8]);
-        m_ib[10] <= m_rb[10] ^ (m_rb[9] & m_rb[19]);
-        m_ib[11] <= m_rb[11] ^ (m_rb[16] & m_rb[30]);
-        m_ib[12] <= m_rb[12] ^ (m_rb[23] & m_rb[9]);
-        m_ib[13] <= m_rb[13] ^ (m_rb[30] & m_rb[20]);
-        m_ib[14] <= m_rb[14] ^ (m_rb[5] & m_rb[31]);
-        m_ib[15] <= m_rb[15] ^ (m_rb[12] & m_rb[10]);
-        m_ib[16] <= m_rb[16] ^ (m_rb[19] & m_rb[21]);
-        m_ib[17] <= m_rb[17] ^ (m_rb[26] & m_rb[0]);
-        m_ib[18] <= m_rb[18] ^ (m_rb[1] & m_rb[11]);
-        m_ib[19] <= m_rb[19] ^ (m_rb[8] & m_rb[22]);
-        m_ib[20] <= m_rb[20] ^ (m_rb[15] & m_rb[1]);
-        m_ib[21] <= m_rb[21] ^ (m_rb[22] & m_rb[12]);
-        m_ib[22] <= m_rb[22] ^ (m_rb[29] & m_rb[23]);
-        m_ib[23] <= m_rb[23] ^ (m_rb[4] & m_rb[2]);
-        m_ib[24] <= m_rb[24] ^ (m_rb[11] & m_rb[13]);
-        m_ib[25] <= m_rb[25] ^ (m_rb[18] & m_rb[24]);
-        m_ib[26] <= m_rb[26] ^ (m_rb[25] & m_rb[3]);
-        m_ib[27] <= m_rb[27] ^ (m_rb[0] & m_rb[14]);
-        m_ib[28] <= m_rb[28] ^ (m_rb[7] & m_rb[25]);
-        m_ib[29] <= m_rb[29] ^ (m_rb[14] & m_rb[4]);
-        m_ib[30] <= m_rb[30] ^ (m_rb[21] & m_rb[15]);
-        m_ib[31] <= m_rb[31] ^ (m_rb[28] & m_rb[26]);
-        m_ib[32] <= m_rb[0] ^ (m_rb[3] & m_rb[5]);
-        m_ib[33] <= m_rb[1] ^ (m_rb[10] & m_rb[16]);
-        m_ib[34] <= m_rb[2] ^ (m_rb[17] & m_rb[27]);
-        m_ib[35] <= m_rb[3] ^ (m_rb[24] & m_rb[6]);
-        m_ib[36] <= m_rb[4] ^ (m_rb[31] & m_rb[17]);
-        m_ib[37] <= m_rb[5] ^ (m_rb[6] & m_rb[28]);
-        m_ib[38] <= m_rb[6] ^ (m_rb[13] & m_rb[7]);
-        m_ib[39] <= m_rb[7] ^ (m_rb[20] & m_rb[18]);
-        m_ib[40] <= m_rb[8] ^ (m_rb[27] & m_rb[29]);
-        m_ib[41] <= m_rb[9] ^ (m_rb[2] & m_rb[8]);
-        m_ib[42] <= m_rb[10] ^ (m_rb[9] & m_rb[19]);
-        m_ib[43] <= m_rb[11] ^ (m_rb[16] & m_rb[30]);
-        m_ib[44] <= m_rb[12] ^ (m_rb[23] & m_rb[9]);
-        m_ib[45] <= m_rb[13] ^ (m_rb[30] & m_rb[20]);
-        m_ib[46] <= m_rb[14] ^ (m_rb[5] & m_rb[31]);
-        m_ib[47] <= m_rb[15] ^ (m_rb[12] & m_rb[10]);
-        m_ib[48] <= m_rb[16] ^ (m_rb[19] & m_rb[21]);
-        m_ib[49] <= m_rb[17] ^ (m_rb[26] & m_rb[0]);
-        m_ib[50] <= m_rb[18] ^ (m_rb[1] & m_rb[11]);
-    end
-    wire [7:0]  exp_addr_b  = m_ib[7:0];
-    wire [7:0]  exp_we_b    = m_ib[15:8] & ~8'h5A;
-    wire [31:0] exp_wdata_b = m_ib[47:16];
-    wire [2:0]  exp_rbs_b   = m_ib[50:48];
+    wire [8:0] exp_addr_a = m_ia[8:0];
+    wire [7:0] exp_we_a = m_ia[16:9] & ~8'h00;
+    wire [0:0] exp_re_a = m_ia[17];
+    wire [31:0] exp_wdata_a = m_ia[49:18];
+    wire [2:0] exp_rbs_a = m_ia[52:50];
+    // bank B: south, WRITE_LOCK=8'h5A, both bypasses, static RE=1: combinational
+    wire [31:0] m_rb = NPU_RDATA[31:0];
+    wire [52:0] m_ib;
+    assign m_ib[0] = m_rb[0] ^ (m_rb[3] & m_rb[5]);
+    assign m_ib[1] = m_rb[1] ^ (m_rb[10] & m_rb[16]);
+    assign m_ib[2] = m_rb[2] ^ (m_rb[17] & m_rb[27]);
+    assign m_ib[3] = m_rb[3] ^ (m_rb[24] & m_rb[6]);
+    assign m_ib[4] = m_rb[4] ^ (m_rb[31] & m_rb[17]);
+    assign m_ib[5] = m_rb[5] ^ (m_rb[6] & m_rb[28]);
+    assign m_ib[6] = m_rb[6] ^ (m_rb[13] & m_rb[7]);
+    assign m_ib[7] = m_rb[7] ^ (m_rb[20] & m_rb[18]);
+    assign m_ib[8] = m_rb[8] ^ (m_rb[27] & m_rb[29]);
+    assign m_ib[9] = m_rb[9] ^ (m_rb[2] & m_rb[8]);
+    assign m_ib[10] = m_rb[10] ^ (m_rb[9] & m_rb[19]);
+    assign m_ib[11] = m_rb[11] ^ (m_rb[16] & m_rb[30]);
+    assign m_ib[12] = m_rb[12] ^ (m_rb[23] & m_rb[9]);
+    assign m_ib[13] = m_rb[13] ^ (m_rb[30] & m_rb[20]);
+    assign m_ib[14] = m_rb[14] ^ (m_rb[5] & m_rb[31]);
+    assign m_ib[15] = m_rb[15] ^ (m_rb[12] & m_rb[10]);
+    assign m_ib[16] = m_rb[16] ^ (m_rb[19] & m_rb[21]);
+    assign m_ib[17] = m_rb[17] ^ (m_rb[26] & m_rb[0]);
+    assign m_ib[18] = m_rb[18] ^ (m_rb[1] & m_rb[11]);
+    assign m_ib[19] = m_rb[19] ^ (m_rb[8] & m_rb[22]);
+    assign m_ib[20] = m_rb[20] ^ (m_rb[15] & m_rb[1]);
+    assign m_ib[21] = m_rb[21] ^ (m_rb[22] & m_rb[12]);
+    assign m_ib[22] = m_rb[22] ^ (m_rb[29] & m_rb[23]);
+    assign m_ib[23] = m_rb[23] ^ (m_rb[4] & m_rb[2]);
+    assign m_ib[24] = m_rb[24] ^ (m_rb[11] & m_rb[13]);
+    assign m_ib[25] = m_rb[25] ^ (m_rb[18] & m_rb[24]);
+    assign m_ib[26] = m_rb[26] ^ (m_rb[25] & m_rb[3]);
+    assign m_ib[27] = m_rb[27] ^ (m_rb[0] & m_rb[14]);
+    assign m_ib[28] = m_rb[28] ^ (m_rb[7] & m_rb[25]);
+    assign m_ib[29] = m_rb[29] ^ (m_rb[14] & m_rb[4]);
+    assign m_ib[30] = m_rb[30] ^ (m_rb[21] & m_rb[15]);
+    assign m_ib[31] = m_rb[31] ^ (m_rb[28] & m_rb[26]);
+    assign m_ib[32] = m_rb[0] ^ (m_rb[8] & m_rb[5]);
+    assign m_ib[33] = m_rb[1] ^ (m_rb[15] & m_rb[16]);
+    assign m_ib[34] = m_rb[2] ^ (m_rb[22] & m_rb[27]);
+    assign m_ib[35] = m_rb[3] ^ (m_rb[29] & m_rb[6]);
+    assign m_ib[36] = m_rb[4] ^ (m_rb[5] & m_rb[17]);
+    assign m_ib[37] = m_rb[5] ^ (m_rb[11] & m_rb[28]);
+    assign m_ib[38] = m_rb[6] ^ (m_rb[18] & m_rb[7]);
+    assign m_ib[39] = m_rb[7] ^ (m_rb[25] & m_rb[18]);
+    assign m_ib[40] = m_rb[8] ^ (m_rb[0] & m_rb[29]);
+    assign m_ib[41] = m_rb[9] ^ (m_rb[7] & m_rb[8]);
+    assign m_ib[42] = m_rb[10] ^ (m_rb[14] & m_rb[19]);
+    assign m_ib[43] = m_rb[11] ^ (m_rb[21] & m_rb[30]);
+    assign m_ib[44] = m_rb[12] ^ (m_rb[28] & m_rb[9]);
+    assign m_ib[45] = m_rb[13] ^ (m_rb[3] & m_rb[20]);
+    assign m_ib[46] = m_rb[14] ^ (m_rb[10] & m_rb[31]);
+    assign m_ib[47] = m_rb[15] ^ (m_rb[17] & m_rb[10]);
+    assign m_ib[48] = m_rb[16] ^ (m_rb[24] & m_rb[21]);
+    assign m_ib[49] = m_rb[17] ^ (m_rb[31] & m_rb[0]);
+    assign m_ib[50] = m_rb[18] ^ (m_rb[6] & m_rb[11]);
+    assign m_ib[51] = m_rb[19] ^ (m_rb[13] & m_rb[22]);
+    assign m_ib[52] = m_rb[20] ^ (m_rb[21] & m_rb[1]);
+    wire [8:0] exp_addr_b = m_ib[8:0];
+    wire [7:0] exp_we_b = m_ib[16:9] & ~8'h5A;
+    wire [0:0] exp_re_b = 1'b1;
+    wire [31:0] exp_wdata_b = m_ib[49:18];
+    wire [2:0] exp_rbs_b = m_ib[52:50];
 
     // ---- NPU_SLICE
     // slice 0 (bus slice 7): FORCE_ZERO_XBAR=0 STATIC_XBAR_EN=0 STATIC_XBAR_VAL=3'b000 WRITE_LOCK=0
@@ -973,6 +979,7 @@ module full_io_tb;
             check("EXT_PMOD OE", {PAD_OE}, {exp_oe});
             check("NPU_ACCUM ADDR", {NPU_ADDR}, {{exp_addr_a, exp_addr_b}});
             check("NPU_ACCUM WE", {NPU_WE}, {{exp_we_a, exp_we_b}});
+            check("NPU_ACCUM RE", {NPU_RE}, {{exp_re_a, exp_re_b}});
             check("NPU_ACCUM WDATA", {NPU_WDATA}, {{exp_wdata_a, exp_wdata_b}});
             check("NPU_ACCUM RBS", {NPU_READ_BANK_SEL}, {{exp_rbs_a, exp_rbs_b}});
             check("NPU_SLICE ADDR", {NPU_ACT_ADDR}, {{e_addr0, e_addr1, e_addr2, e_addr3, e_addr4, e_addr5, e_addr6, e_addr7}});
@@ -1038,6 +1045,7 @@ module full_io_tb;
             check("EXT_PMOD OE", {PAD_OE}, {exp_oe});
             check("NPU_ACCUM ADDR", {NPU_ADDR}, {{exp_addr_a, exp_addr_b}});
             check("NPU_ACCUM WE", {NPU_WE}, {{exp_we_a, exp_we_b}});
+            check("NPU_ACCUM RE", {NPU_RE}, {{exp_re_a, exp_re_b}});
             check("NPU_ACCUM WDATA", {NPU_WDATA}, {{exp_wdata_a, exp_wdata_b}});
             check("NPU_ACCUM RBS", {NPU_READ_BANK_SEL}, {{exp_rbs_a, exp_rbs_b}});
             check("NPU_SLICE ADDR", {NPU_ACT_ADDR}, {{e_addr0, e_addr1, e_addr2, e_addr3, e_addr4, e_addr5, e_addr6, e_addr7}});

@@ -5,7 +5,7 @@ module NPU_ACCUM_S_2
 `endif
         parameter MaxFramesPerCol=20,
         parameter FrameBitsPerRow=32,
-        parameter NoConfigBits=96
+        parameter NoConfigBits=98
     )
     (
  //N
@@ -21,7 +21,7 @@ module NPU_ACCUM_S_2
         input  [15:0] SS4END,        //TilePort({N} INPUT SS4END[3:0])
         output  [0:0] Co,        //TilePort({N} OUTPUT Co[0:0])
     //SJUMP ports (supertile BEL interface)
-        output  [8-1:0] BASE_TO_TOP,
+        output  [9-1:0] BASE_TO_TOP,
         input  [8-1:0] TOP_TO_BASE,
     //Tile IO ports from BELs
         input  UserCLK,
@@ -704,6 +704,7 @@ NPU_ACCUM_S_2_switch_matrix Inst_NPU_ACCUM_S_2_switch_matrix (
     .BASE_TO_TOP5(BASE_TO_TOP[5]),
     .BASE_TO_TOP6(BASE_TO_TOP[6]),
     .BASE_TO_TOP7(BASE_TO_TOP[7]),
+    .BASE_TO_TOP8(BASE_TO_TOP[8]),
     .TOP_TO_BASE0(TOP_TO_BASE[0]),
     .TOP_TO_BASE1(TOP_TO_BASE[1]),
     .TOP_TO_BASE2(TOP_TO_BASE[2]),
@@ -712,8 +713,8 @@ NPU_ACCUM_S_2_switch_matrix Inst_NPU_ACCUM_S_2_switch_matrix (
     .TOP_TO_BASE5(TOP_TO_BASE[5]),
     .TOP_TO_BASE6(TOP_TO_BASE[6]),
     .TOP_TO_BASE7(TOP_TO_BASE[7]),
-    .ConfigBits(ConfigBits[96-1:0]),
-    .ConfigBits_N(ConfigBits_N[96-1:0])
+    .ConfigBits(ConfigBits[98-1:0]),
+    .ConfigBits_N(ConfigBits_N[98-1:0])
 );
 
 endmodule

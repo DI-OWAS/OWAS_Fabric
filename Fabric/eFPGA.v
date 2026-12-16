@@ -476,6 +476,7 @@ module eFPGA
         output  Tile_X5Y0_NPU_ADDR5, //EXTERNAL
         output  Tile_X5Y0_NPU_ADDR6, //EXTERNAL
         output  Tile_X5Y0_NPU_ADDR7, //EXTERNAL
+        output  Tile_X5Y0_NPU_ADDR8, //EXTERNAL
         output  Tile_X5Y0_NPU_WE0, //EXTERNAL
         output  Tile_X5Y0_NPU_WE1, //EXTERNAL
         output  Tile_X5Y0_NPU_WE2, //EXTERNAL
@@ -484,6 +485,7 @@ module eFPGA
         output  Tile_X5Y0_NPU_WE5, //EXTERNAL
         output  Tile_X5Y0_NPU_WE6, //EXTERNAL
         output  Tile_X5Y0_NPU_WE7, //EXTERNAL
+        output  Tile_X5Y0_NPU_RE, //EXTERNAL
         output  Tile_X5Y0_NPU_WDATA0, //EXTERNAL
         output  Tile_X5Y0_NPU_WDATA1, //EXTERNAL
         output  Tile_X5Y0_NPU_WDATA2, //EXTERNAL
@@ -559,6 +561,7 @@ module eFPGA
         output  Tile_X5Y17_NPU_ADDR5, //EXTERNAL
         output  Tile_X5Y17_NPU_ADDR6, //EXTERNAL
         output  Tile_X5Y17_NPU_ADDR7, //EXTERNAL
+        output  Tile_X5Y17_NPU_ADDR8, //EXTERNAL
         output  Tile_X5Y17_NPU_WE0, //EXTERNAL
         output  Tile_X5Y17_NPU_WE1, //EXTERNAL
         output  Tile_X5Y17_NPU_WE2, //EXTERNAL
@@ -567,6 +570,7 @@ module eFPGA
         output  Tile_X5Y17_NPU_WE5, //EXTERNAL
         output  Tile_X5Y17_NPU_WE6, //EXTERNAL
         output  Tile_X5Y17_NPU_WE7, //EXTERNAL
+        output  Tile_X5Y17_NPU_RE, //EXTERNAL
         output  Tile_X5Y17_NPU_WDATA0, //EXTERNAL
         output  Tile_X5Y17_NPU_WDATA1, //EXTERNAL
         output  Tile_X5Y17_NPU_WDATA2, //EXTERNAL
@@ -5504,6 +5508,7 @@ assign Column_X10_FrameStrobe = FrameStrobe[MaxFramesPerCol*(10+1)-1:MaxFramesPe
     .NPU_ADDR5(Tile_X5Y0_NPU_ADDR5),
     .NPU_ADDR6(Tile_X5Y0_NPU_ADDR6),
     .NPU_ADDR7(Tile_X5Y0_NPU_ADDR7),
+    .NPU_ADDR8(Tile_X5Y0_NPU_ADDR8),
     .NPU_WE0(Tile_X5Y0_NPU_WE0),
     .NPU_WE1(Tile_X5Y0_NPU_WE1),
     .NPU_WE2(Tile_X5Y0_NPU_WE2),
@@ -5512,6 +5517,7 @@ assign Column_X10_FrameStrobe = FrameStrobe[MaxFramesPerCol*(10+1)-1:MaxFramesPe
     .NPU_WE5(Tile_X5Y0_NPU_WE5),
     .NPU_WE6(Tile_X5Y0_NPU_WE6),
     .NPU_WE7(Tile_X5Y0_NPU_WE7),
+    .NPU_RE(Tile_X5Y0_NPU_RE),
     .NPU_WDATA0(Tile_X5Y0_NPU_WDATA0),
     .NPU_WDATA1(Tile_X5Y0_NPU_WDATA1),
     .NPU_WDATA2(Tile_X5Y0_NPU_WDATA2),
@@ -15998,6 +16004,7 @@ assign Column_X10_FrameStrobe = FrameStrobe[MaxFramesPerCol*(10+1)-1:MaxFramesPe
     .NPU_ADDR5(Tile_X5Y17_NPU_ADDR5),
     .NPU_ADDR6(Tile_X5Y17_NPU_ADDR6),
     .NPU_ADDR7(Tile_X5Y17_NPU_ADDR7),
+    .NPU_ADDR8(Tile_X5Y17_NPU_ADDR8),
     .NPU_WE0(Tile_X5Y17_NPU_WE0),
     .NPU_WE1(Tile_X5Y17_NPU_WE1),
     .NPU_WE2(Tile_X5Y17_NPU_WE2),
@@ -16006,6 +16013,7 @@ assign Column_X10_FrameStrobe = FrameStrobe[MaxFramesPerCol*(10+1)-1:MaxFramesPe
     .NPU_WE5(Tile_X5Y17_NPU_WE5),
     .NPU_WE6(Tile_X5Y17_NPU_WE6),
     .NPU_WE7(Tile_X5Y17_NPU_WE7),
+    .NPU_RE(Tile_X5Y17_NPU_RE),
     .NPU_WDATA0(Tile_X5Y17_NPU_WDATA0),
     .NPU_WDATA1(Tile_X5Y17_NPU_WDATA1),
     .NPU_WDATA2(Tile_X5Y17_NPU_WDATA2),
