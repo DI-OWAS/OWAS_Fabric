@@ -5,7 +5,7 @@ module NPU_SLICE_ConfigMem
 `endif
         parameter MaxFramesPerCol=20,
         parameter FrameBitsPerRow=32,
-        parameter NoConfigBits=6
+        parameter NoConfigBits=11
     )
     (
         input  [FrameBitsPerRow - 1:0] FrameData,
@@ -15,55 +15,95 @@ module NPU_SLICE_ConfigMem
     );
 
 `ifdef EMULATION
-assign ConfigBits[0] = Emulate_Bitstream[287];
-assign ConfigBits[1] = Emulate_Bitstream[286];
-assign ConfigBits[2] = Emulate_Bitstream[285];
-assign ConfigBits[3] = Emulate_Bitstream[284];
-assign ConfigBits[4] = Emulate_Bitstream[283];
-assign ConfigBits[5] = Emulate_Bitstream[282];
+assign ConfigBits[0] = Emulate_Bitstream[275];
+assign ConfigBits[1] = Emulate_Bitstream[274];
+assign ConfigBits[2] = Emulate_Bitstream[273];
+assign ConfigBits[3] = Emulate_Bitstream[272];
+assign ConfigBits[4] = Emulate_Bitstream[271];
+assign ConfigBits[5] = Emulate_Bitstream[270];
+assign ConfigBits[6] = Emulate_Bitstream[269];
+assign ConfigBits[7] = Emulate_Bitstream[268];
+assign ConfigBits[8] = Emulate_Bitstream[267];
+assign ConfigBits[9] = Emulate_Bitstream[266];
+assign ConfigBits[10] = Emulate_Bitstream[265];
 `else
 
  //instantiate frame latches
-config_latch Inst_frame8_bit31 (
-    .D(FrameData[31]),
+config_latch Inst_frame8_bit19 (
+    .D(FrameData[19]),
     .E(FrameStrobe[8]),
     .Q(ConfigBits[0]),
     .QN(ConfigBits_N[0])
 );
 
-config_latch Inst_frame8_bit30 (
-    .D(FrameData[30]),
+config_latch Inst_frame8_bit18 (
+    .D(FrameData[18]),
     .E(FrameStrobe[8]),
     .Q(ConfigBits[1]),
     .QN(ConfigBits_N[1])
 );
 
-config_latch Inst_frame8_bit29 (
-    .D(FrameData[29]),
+config_latch Inst_frame8_bit17 (
+    .D(FrameData[17]),
     .E(FrameStrobe[8]),
     .Q(ConfigBits[2]),
     .QN(ConfigBits_N[2])
 );
 
-config_latch Inst_frame8_bit28 (
-    .D(FrameData[28]),
+config_latch Inst_frame8_bit16 (
+    .D(FrameData[16]),
     .E(FrameStrobe[8]),
     .Q(ConfigBits[3]),
     .QN(ConfigBits_N[3])
 );
 
-config_latch Inst_frame8_bit27 (
-    .D(FrameData[27]),
+config_latch Inst_frame8_bit15 (
+    .D(FrameData[15]),
     .E(FrameStrobe[8]),
     .Q(ConfigBits[4]),
     .QN(ConfigBits_N[4])
 );
 
-config_latch Inst_frame8_bit26 (
-    .D(FrameData[26]),
+config_latch Inst_frame8_bit14 (
+    .D(FrameData[14]),
     .E(FrameStrobe[8]),
     .Q(ConfigBits[5]),
     .QN(ConfigBits_N[5])
+);
+
+config_latch Inst_frame8_bit13 (
+    .D(FrameData[13]),
+    .E(FrameStrobe[8]),
+    .Q(ConfigBits[6]),
+    .QN(ConfigBits_N[6])
+);
+
+config_latch Inst_frame8_bit12 (
+    .D(FrameData[12]),
+    .E(FrameStrobe[8]),
+    .Q(ConfigBits[7]),
+    .QN(ConfigBits_N[7])
+);
+
+config_latch Inst_frame8_bit11 (
+    .D(FrameData[11]),
+    .E(FrameStrobe[8]),
+    .Q(ConfigBits[8]),
+    .QN(ConfigBits_N[8])
+);
+
+config_latch Inst_frame8_bit10 (
+    .D(FrameData[10]),
+    .E(FrameStrobe[8]),
+    .Q(ConfigBits[9]),
+    .QN(ConfigBits_N[9])
+);
+
+config_latch Inst_frame8_bit9 (
+    .D(FrameData[9]),
+    .E(FrameStrobe[8]),
+    .Q(ConfigBits[10]),
+    .QN(ConfigBits_N[10])
 );
 
 `endif
