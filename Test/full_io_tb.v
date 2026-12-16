@@ -68,6 +68,11 @@ module full_io_tb;
     wire [0:0] NPU_SWAP_WEIGHTS;
     wire [0:0] NPU_PSUM_SKEW_EN;
     wire [0:0] NPU_COMPUTE_BANK_SWAP;
+    wire [0:0] NPU_ACT_UNSIGNED;
+    wire [0:0] NPU_WEIGHT_UNSIGNED;
+    wire [0:0] NPU_ACT_INT_EN;
+    wire [1:0] NPU_PSUM_IN_SHIFT;
+    wire [1:0] NPU_PSUM_RDATA_MODE;
     // SOC_DEBUG
     reg  [31:0] DEBUG_OUT = 0;
     reg  [3:0]  SLOT_SOFT_RST_N = 0;
@@ -150,6 +155,11 @@ module full_io_tb;
         .NPU_SWAP_WEIGHTS(NPU_SWAP_WEIGHTS),
         .NPU_PSUM_SKEW_EN(NPU_PSUM_SKEW_EN),
         .NPU_COMPUTE_BANK_SWAP(NPU_COMPUTE_BANK_SWAP),
+        .NPU_ACT_UNSIGNED(NPU_ACT_UNSIGNED),
+        .NPU_WEIGHT_UNSIGNED(NPU_WEIGHT_UNSIGNED),
+        .NPU_ACT_INT_EN(NPU_ACT_INT_EN),
+        .NPU_PSUM_IN_SHIFT(NPU_PSUM_IN_SHIFT),
+        .NPU_PSUM_RDATA_MODE(NPU_PSUM_RDATA_MODE),
         .DEBUG_OUT(DEBUG_OUT),
         .SLOT_SOFT_RST_N(SLOT_SOFT_RST_N),
         .DEBUG_IN(DEBUG_IN),
@@ -279,50 +289,55 @@ module full_io_tb;
     assign al_exp[40] = o[40] ^ (o[55] & o[6]);
 
     // ---- NPU_CTRL_CFG
-    // Model: the BEL registers every input once; TIE_OFF_SKEW_EN clamps
-    // PSUM_SKEW_EN to 1.
-    wire [36:0] nc_got = {NPU_COMPUTE_BANK_SWAP, NPU_PSUM_SKEW_EN, NPU_SWAP_WEIGHTS, NPU_PSUM_LUT_EN, NPU_PSUM_SYSTOLIC_EN, NPU_ARRAY_EN, NPU_QUANT_SHIFT_EN, NPU_QUANT_SHIFT_IN};
-    reg  [36:0] nc_exp;
-    wire [36:0] nc_want = nc_exp | (37'b1 << 35);
-    always @(posedge CLK) begin
-            nc_exp[0] <= o[0] ^ (o[37] & o[5]);
-            nc_exp[1] <= o[1] ^ (o[38] & o[6]);
-            nc_exp[2] <= o[2] ^ (o[39] & o[7]);
-            nc_exp[3] <= o[3] ^ (o[40] & o[8]);
-            nc_exp[4] <= o[4] ^ (o[41] & o[9]);
-            nc_exp[5] <= o[5] ^ (o[42] & o[10]);
-            nc_exp[6] <= o[6] ^ (o[43] & o[11]);
-            nc_exp[7] <= o[7] ^ (o[44] & o[12]);
-            nc_exp[8] <= o[8] ^ (o[45] & o[13]);
-            nc_exp[9] <= o[9] ^ (o[46] & o[14]);
-            nc_exp[10] <= o[10] ^ (o[47] & o[15]);
-            nc_exp[11] <= o[11] ^ (o[48] & o[16]);
-            nc_exp[12] <= o[12] ^ (o[49] & o[17]);
-            nc_exp[13] <= o[13] ^ (o[50] & o[18]);
-            nc_exp[14] <= o[14] ^ (o[51] & o[19]);
-            nc_exp[15] <= o[15] ^ (o[52] & o[20]);
-            nc_exp[16] <= o[16] ^ (o[53] & o[21]);
-            nc_exp[17] <= o[17] ^ (o[54] & o[22]);
-            nc_exp[18] <= o[18] ^ (o[55] & o[23]);
-            nc_exp[19] <= o[19] ^ (o[56] & o[24]);
-            nc_exp[20] <= o[20] ^ (o[57] & o[25]);
-            nc_exp[21] <= o[21] ^ (o[58] & o[26]);
-            nc_exp[22] <= o[22] ^ (o[59] & o[27]);
-            nc_exp[23] <= o[23] ^ (o[60] & o[28]);
-            nc_exp[24] <= o[24] ^ (o[61] & o[29]);
-            nc_exp[25] <= o[25] ^ (o[62] & o[30]);
-            nc_exp[26] <= o[26] ^ (o[63] & o[31]);
-            nc_exp[27] <= o[27] ^ (o[64] & o[32]);
-            nc_exp[28] <= o[28] ^ (o[65] & o[33]);
-            nc_exp[29] <= o[29] ^ (o[66] & o[34]);
-            nc_exp[30] <= o[30] ^ (o[37] & o[35]);
-            nc_exp[31] <= o[31] ^ (o[38] & o[36]);
-            nc_exp[32] <= o[32] ^ (o[39] & o[0]);
-            nc_exp[33] <= o[33] ^ (o[40] & o[1]);
-            nc_exp[34] <= o[34] ^ (o[41] & o[2]);
-            nc_exp[35] <= o[35] ^ (o[42] & o[3]);
-            nc_exp[36] <= o[36] ^ (o[43] & o[4]);
-    end
+    // Model (combinational, BYPASS_OUT_REG); forced outputs from the config bits:
+    // every override on: skew 1, QUANT_SHIFT_EN 0, static modes, no output register
+    wire [43:0] nc_got = {NPU_PSUM_RDATA_MODE, NPU_PSUM_IN_SHIFT, NPU_ACT_INT_EN, NPU_WEIGHT_UNSIGNED, NPU_ACT_UNSIGNED, NPU_COMPUTE_BANK_SWAP, NPU_PSUM_SKEW_EN, NPU_SWAP_WEIGHTS, NPU_PSUM_LUT_EN, NPU_PSUM_SYSTOLIC_EN, NPU_ARRAY_EN, NPU_QUANT_SHIFT_EN, NPU_QUANT_SHIFT_IN};
+    wire [43:0] nc_exp;
+    assign nc_exp[0] = o[0] ^ (o[44] & o[5]);
+    assign nc_exp[1] = o[1] ^ (o[45] & o[6]);
+    assign nc_exp[2] = o[2] ^ (o[46] & o[7]);
+    assign nc_exp[3] = o[3] ^ (o[47] & o[8]);
+    assign nc_exp[4] = o[4] ^ (o[48] & o[9]);
+    assign nc_exp[5] = o[5] ^ (o[49] & o[10]);
+    assign nc_exp[6] = o[6] ^ (o[50] & o[11]);
+    assign nc_exp[7] = o[7] ^ (o[51] & o[12]);
+    assign nc_exp[8] = o[8] ^ (o[52] & o[13]);
+    assign nc_exp[9] = o[9] ^ (o[53] & o[14]);
+    assign nc_exp[10] = o[10] ^ (o[54] & o[15]);
+    assign nc_exp[11] = o[11] ^ (o[55] & o[16]);
+    assign nc_exp[12] = o[12] ^ (o[56] & o[17]);
+    assign nc_exp[13] = o[13] ^ (o[57] & o[18]);
+    assign nc_exp[14] = o[14] ^ (o[58] & o[19]);
+    assign nc_exp[15] = o[15] ^ (o[59] & o[20]);
+    assign nc_exp[16] = o[16] ^ (o[60] & o[21]);
+    assign nc_exp[17] = o[17] ^ (o[61] & o[22]);
+    assign nc_exp[18] = o[18] ^ (o[62] & o[23]);
+    assign nc_exp[19] = o[19] ^ (o[63] & o[24]);
+    assign nc_exp[20] = o[20] ^ (o[64] & o[25]);
+    assign nc_exp[21] = o[21] ^ (o[65] & o[26]);
+    assign nc_exp[22] = o[22] ^ (o[66] & o[27]);
+    assign nc_exp[23] = o[23] ^ (o[44] & o[28]);
+    assign nc_exp[24] = o[24] ^ (o[45] & o[29]);
+    assign nc_exp[25] = o[25] ^ (o[46] & o[30]);
+    assign nc_exp[26] = o[26] ^ (o[47] & o[31]);
+    assign nc_exp[27] = o[27] ^ (o[48] & o[32]);
+    assign nc_exp[28] = o[28] ^ (o[49] & o[33]);
+    assign nc_exp[29] = o[29] ^ (o[50] & o[34]);
+    assign nc_exp[30] = o[30] ^ (o[51] & o[35]);
+    assign nc_exp[31] = o[31] ^ (o[52] & o[36]);
+    assign nc_exp[32] = o[32] ^ (o[53] & o[37]);
+    assign nc_exp[33] = o[33] ^ (o[54] & o[38]);
+    assign nc_exp[34] = o[34] ^ (o[55] & o[39]);
+    assign nc_exp[35] = o[35] ^ (o[56] & o[40]);
+    assign nc_exp[36] = o[36] ^ (o[57] & o[41]);
+    assign nc_exp[37] = o[37] ^ (o[58] & o[42]);
+    assign nc_exp[38] = o[38] ^ (o[59] & o[43]);
+    assign nc_exp[39] = o[39] ^ (o[60] & o[0]);
+    assign nc_exp[40] = o[40] ^ (o[61] & o[1]);
+    assign nc_exp[41] = o[41] ^ (o[62] & o[2]);
+    assign nc_exp[42] = o[42] ^ (o[63] & o[3]);
+    assign nc_exp[43] = o[43] ^ (o[64] & o[4]);
+    wire [43:0] nc_want = (nc_exp & ~44'hfe840000000) | 44'h6a800000000;
 
     // ---- SOC_DEBUG
     // instance 0: no config bits

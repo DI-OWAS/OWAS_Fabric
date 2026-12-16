@@ -1,7 +1,7 @@
- // NumberOfConfigBits: 38
+ // NumberOfConfigBits: 44
 module NPU_CTRL_CFG_1_switch_matrix
     #(
-        parameter NoConfigBits=38
+        parameter NoConfigBits=44
     )
     (
         input  N1END0,
@@ -128,6 +128,9 @@ module NPU_CTRL_CFG_1_switch_matrix
         output  BASE_TO_TOP16,
         output  BASE_TO_TOP17,
         output  BASE_TO_TOP18,
+        output  BASE_TO_TOP19,
+        output  BASE_TO_TOP20,
+        output  BASE_TO_TOP21,
  //global
         input  [NoConfigBits-1:0] ConfigBits,
         input  [NoConfigBits-1:0] ConfigBits_N
@@ -158,6 +161,9 @@ wire[4-1:0] BASE_TO_TOP15_input;
 wire[4-1:0] BASE_TO_TOP16_input;
 wire[4-1:0] BASE_TO_TOP17_input;
 wire[4-1:0] BASE_TO_TOP18_input;
+wire[4-1:0] BASE_TO_TOP19_input;
+wire[4-1:0] BASE_TO_TOP20_input;
+wire[4-1:0] BASE_TO_TOP21_input;
  //The configuration bits (if any) are just a long shift register
  //This shift register is padded to an even number of flops/latches
  //switch matrix multiplexer S1BEG0 MUX-1
@@ -580,6 +586,48 @@ cus_mux41 inst_cus_mux41_BASE_TO_TOP18 (
     .S1(ConfigBits[36+1]),
     .S1N(ConfigBits_N[36+1]),
     .X(BASE_TO_TOP18)
+);
+
+ //switch matrix multiplexer BASE_TO_TOP19 MUX-4
+assign BASE_TO_TOP19_input = {N2END3,N2MID4,N2MID3,N1END0};
+cus_mux41 inst_cus_mux41_BASE_TO_TOP19 (
+    .A0(BASE_TO_TOP19_input[0]),
+    .A1(BASE_TO_TOP19_input[1]),
+    .A2(BASE_TO_TOP19_input[2]),
+    .A3(BASE_TO_TOP19_input[3]),
+    .S0(ConfigBits[38+0]),
+    .S0N(ConfigBits_N[38+0]),
+    .S1(ConfigBits[38+1]),
+    .S1N(ConfigBits_N[38+1]),
+    .X(BASE_TO_TOP19)
+);
+
+ //switch matrix multiplexer BASE_TO_TOP20 MUX-4
+assign BASE_TO_TOP20_input = {N2END2,N2MID5,N2MID2,N1END1};
+cus_mux41 inst_cus_mux41_BASE_TO_TOP20 (
+    .A0(BASE_TO_TOP20_input[0]),
+    .A1(BASE_TO_TOP20_input[1]),
+    .A2(BASE_TO_TOP20_input[2]),
+    .A3(BASE_TO_TOP20_input[3]),
+    .S0(ConfigBits[40+0]),
+    .S0N(ConfigBits_N[40+0]),
+    .S1(ConfigBits[40+1]),
+    .S1N(ConfigBits_N[40+1]),
+    .X(BASE_TO_TOP20)
+);
+
+ //switch matrix multiplexer BASE_TO_TOP21 MUX-4
+assign BASE_TO_TOP21_input = {N2END1,N2MID6,N2MID1,N1END2};
+cus_mux41 inst_cus_mux41_BASE_TO_TOP21 (
+    .A0(BASE_TO_TOP21_input[0]),
+    .A1(BASE_TO_TOP21_input[1]),
+    .A2(BASE_TO_TOP21_input[2]),
+    .A3(BASE_TO_TOP21_input[3]),
+    .S0(ConfigBits[42+0]),
+    .S0N(ConfigBits_N[42+0]),
+    .S1(ConfigBits[42+1]),
+    .S1N(ConfigBits_N[42+1]),
+    .X(BASE_TO_TOP21)
 );
 
 endmodule

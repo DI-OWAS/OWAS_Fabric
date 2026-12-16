@@ -5,7 +5,7 @@ module NPU_CTRL_CFG_1
 `endif
         parameter MaxFramesPerCol=20,
         parameter FrameBitsPerRow=32,
-        parameter NoConfigBits=38
+        parameter NoConfigBits=44
     )
     (
  //S
@@ -21,7 +21,7 @@ module NPU_CTRL_CFG_1
         output  [15:0] SS4BEG,        //TilePort({S} OUTPUT SS4BEG[3:0])
         input  [0:0] Ci,        //TilePort({S} INPUT Ci[0:0])
     //SJUMP ports (supertile BEL interface)
-        output  [19-1:0] BASE_TO_TOP,
+        output  [22-1:0] BASE_TO_TOP,
     //Tile IO ports from BELs
         input  UserCLK,
         output  UserCLKo,
@@ -714,8 +714,11 @@ NPU_CTRL_CFG_1_switch_matrix Inst_NPU_CTRL_CFG_1_switch_matrix (
     .BASE_TO_TOP16(BASE_TO_TOP[16]),
     .BASE_TO_TOP17(BASE_TO_TOP[17]),
     .BASE_TO_TOP18(BASE_TO_TOP[18]),
-    .ConfigBits(ConfigBits[38-1:0]),
-    .ConfigBits_N(ConfigBits_N[38-1:0])
+    .BASE_TO_TOP19(BASE_TO_TOP[19]),
+    .BASE_TO_TOP20(BASE_TO_TOP[20]),
+    .BASE_TO_TOP21(BASE_TO_TOP[21]),
+    .ConfigBits(ConfigBits[44-1:0]),
+    .ConfigBits_N(ConfigBits_N[44-1:0])
 );
 
 endmodule
