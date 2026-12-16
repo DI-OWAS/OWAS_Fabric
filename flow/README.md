@@ -51,6 +51,7 @@ About 30 min. Results: `Fabric/macro/final_views`.
 ## Bitstream
 
 The FLUT tile is `Tile/FLUT51PSDM/`: its tile csv and flow config point into the FLUT library at
-`Tile/FLUT51PSDM-LIB/`, and FABulous writes the FLUT RTL there. The frame-bit order is
+`Tile/FLUT51PSDM-LIB/` for the BEL sources, and FABulous writes the generated tile RTL (tile,
+switch matrix, ConfigMem) into `Tile/FLUT51PSDM/`. The frame-bit order is
 `Tile/FLUT51PSDM/FLUT51PSDM_ConfigMem.csv`. `.FABulous/bitStreamSpec.*` were generated from it (`run_fab`).
 Regenerate them after any change to that file.

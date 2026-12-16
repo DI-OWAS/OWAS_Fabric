@@ -58,6 +58,7 @@ pdk::ihp-sg13cmos5l:
   FABULOUS_CLOCK_NDR_LAYERS:
   - Metal3
   - Metal4
+  # = DIE_AREA height: one clock pin row per tile row, change both together
   FABULOUS_CLOCK_PIN_ROW_PITCH: 230.16
   FABULOUS_CORE_AREA:
   - 0
