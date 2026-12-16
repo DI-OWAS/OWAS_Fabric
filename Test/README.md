@@ -40,34 +40,45 @@ Prerequisites:
   has config bits). Without that, FABulous still reports success but the top
   wrapper has no frame registers for the border rows, so their tiles cannot
   be configured and every test fails.
+- The generated FLUT51PSDM tile RTL. The FLUT51PSDM submodule gitignores it,
+  so generate it once per checkout (this changes no committed file):
+  `FABulous .. -p "load_fabric; gen_tile FLUT51PSDM"`. `copy-files` stops with
+  this hint when it is missing.
+
+The fabric has no plain LUT4 BEL, so `run-yosys` maps every LUT of up to four
+inputs onto one FLUT51PSDM in LUT4 mode (`flut_map.v`). That is enough for the
+combinational loopback logic of these tests; it does no FF, carry or LUT5
+packing, so use FAB-mapper for real designs.
 
 All commands run in this directory. `build-test-design` synthesizes, places
 and routes the design and writes the bitstream to `build/<DESIGN>.bin`/`.hex`;
 `run-simulation` loads the bitstream into the fabric RTL and runs the
 testbench; `clean` removes `build/`.
 
-### The combined test (default)
+### The baseline test (default)
 
-`full_io` is the Taskfile default:
+`ext_pmod_reg` is the Taskfile default and the quick baseline: one IO BEL,
+combinational fabric logic, the full flow from synthesis to simulation.
 
 ```sh
 task build-test-design run-simulation
 task clean
 ```
 
-which is the same as `DESIGN=full_io TOP_WRAPPER=full_io_top`. `task` on its
-own (alias of `fab-sim`) additionally regenerates the fabric first (see the
-note on border-row config bits above) and cleans up afterwards. A pass ends with
+which is the same as `DESIGN=ext_pmod_reg TOP_WRAPPER=ext_pmod_reg_top`. `task`
+on its own (alias of `fab-sim`) additionally regenerates the fabric first (see
+the note on border-row config bits above) and cleans up afterwards. A pass ends
+with
 
 ```
-296 cycles x 36 output groups checked twice, 0 failing cycles, 0 mismatches
+297 cycles checked, 0 mismatches
 TEST PASSED
 ```
 
-and exit code 0. A failure prints up to 30 lines of the form
-`MISMATCH cycle N: <group> got <value> expected <value> (diff <xor>)`, then
-stops with `$fatal` and a non-zero exit code; the group names the BEL and pin
-(e.g. `NPU_SLICE XBAR_SEL`) and the diff shows which bits are wrong.
+and exit code 0. A failure prints the mismatching cycles, then stops with
+`$fatal` and a non-zero exit code. `full_io` covers all IO BELs at once and
+prints per-group mismatches (`MISMATCH cycle N: <group> got <value> expected
+<value> (diff <xor>)`).
 
 ### A single test
 
@@ -80,7 +91,7 @@ task clean
 ```
 
 Without `DESIGN`/`TOP_WRAPPER`, `task` (alias of `fab-sim`) builds the fabric and runs
-`full_io`.
+`ext_pmod_reg`.
 
 `build-test-design` synthesizes, places and routes the design and writes the
 bitstream to `build/<DESIGN>.bin`/`.hex`; `run-simulation` compiles the fabric
@@ -139,8 +150,8 @@ those bits with a non-zero exit. Do the same after changing a test.
   slice 0 and bank A slice 1; NPU_SLICE slice 0 of the bus is the bottom
   instance, so README slice `[s]` is bus slice `7-s`. SOC_DEBUG instance `k`
   (column `k+1`) is slice `k`.
-- **`MAX_BITBYTES`.** The bitstream is about 18 KB because the border rows
-  carry configuration frames. `MAX_BITBYTES` (32768) must be the same in
+- **`MAX_BITBYTES`.** The bitstream is about 39 KB because the border rows
+  carry configuration frames. `MAX_BITBYTES` (65536) must be the same in
   `Taskfile.yml` and every testbench's `localparam`; `makehex.py`
   aborts with an `AssertionError` when the bitstream outgrows it.
 - **Two files per design.** The Taskfile's synthesis reads both
