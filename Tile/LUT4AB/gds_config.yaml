@@ -1,0 +1,15 @@
+# Geometry for this tile, shared recipe is in Tile/include. Same die area as
+# the FLUT51PSDM tile it replaced, so the fabric grid stays unchanged.
+
+pdk::ihp-sg13cmos5l:
+  DIE_AREA:
+  - 0
+  - 0
+  - 270.24
+  - 230.16
+  DIODE_ON_PORTS: "out"
+  RT_MAX_LAYER: TopMetal1
+  # No CTS, also not inside the TileAreaOptimisation loop.
+  RUN_CTS: false
+  FABULOUS_LOOP_SUBSTITUTE_STEPS:
+    OpenROAD.CTS: null

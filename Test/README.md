@@ -40,15 +40,16 @@ Prerequisites:
   has config bits). Without that, FABulous still reports success but the top
   wrapper has no frame registers for the border rows, so their tiles cannot
   be configured and every test fails.
-- The generated FLUT51PSDM tile RTL. The FLUT51PSDM submodule gitignores it,
-  so generate it once per checkout (this changes no committed file):
-  `FABulous .. -p "load_fabric; gen_tile FLUT51PSDM"`. `copy-files` stops with
-  this hint when it is missing.
 
-The fabric has no plain LUT4 BEL, so `run-yosys` maps every LUT of up to four
-inputs onto one FLUT51PSDM in LUT4 mode (`flut_map.v`). That is enough for the
-combinational loopback logic of these tests; it does no FF, carry or LUT5
-packing, so use FAB-mapper for real designs.
+Yosys no longer ships the FABulous primitives and techmaps, so `run-yosys`
+passes the project's copy in `../yosys` (taken from the demo project) to
+`synth_fabulous`. The demo's RegFile and IO pad maps are left out: this fabric
+has neither tile, and its IO goes through the IO BELs (`-noiopad`).
+
+The FLUT51PSDM tile (`../Tile/FLUT51PSDM`) is kept for later but not placed
+in the fabric. To go back to it, swap it in for LUT4AB in `fabric.csv`, map the
+LUTs with `flut_map.v` (LUT4 mode, combinational only) and drop it from the
+`copy-files` prune.
 
 All commands run in this directory. `build-test-design` synthesizes, places
 and routes the design and writes the bitstream to `build/<DESIGN>.bin`/`.hex`;
