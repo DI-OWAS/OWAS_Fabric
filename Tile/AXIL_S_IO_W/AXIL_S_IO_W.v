@@ -25,68 +25,68 @@ module AXIL_S_IO_W
         output  [3:0] Tile_X0Y0_E1BEG, //TilePort({E} OUTPUT E1BEG[3:0])
         output  [7:0] Tile_X0Y0_E2BEG, //TilePort({E} OUTPUT E2BEG[7:0])
         output  [7:0] Tile_X0Y0_E2BEGb, //TilePort({E} OUTPUT E2BEGb[7:0])
-        output  [15:0] Tile_X0Y0_EE4BEG, //TilePort({E} OUTPUT EE4BEG[3:0])
         output  [11:0] Tile_X0Y0_E6BEG, //TilePort({E} OUTPUT E6BEG[1:0])
+        output  [15:0] Tile_X0Y0_EE4BEG, //TilePort({E} OUTPUT EE4BEG[3:0])
         input  [3:0] Tile_X0Y0_W1END, //TilePort({E} INPUT W1END[3:0])
         input  [7:0] Tile_X0Y0_W2MID, //TilePort({E} INPUT W2MID[7:0])
         input  [7:0] Tile_X0Y0_W2END, //TilePort({E} INPUT W2END[7:0])
-        input  [15:0] Tile_X0Y0_WW4END, //TilePort({E} INPUT WW4END[3:0])
         input  [11:0] Tile_X0Y0_W6END, //TilePort({E} INPUT W6END[1:0])
+        input  [15:0] Tile_X0Y0_WW4END, //TilePort({E} INPUT WW4END[3:0])
     //Tile_X0Y1_Direction.EAST
         output  [3:0] Tile_X0Y1_E1BEG, //TilePort({E} OUTPUT E1BEG[3:0])
         output  [7:0] Tile_X0Y1_E2BEG, //TilePort({E} OUTPUT E2BEG[7:0])
         output  [7:0] Tile_X0Y1_E2BEGb, //TilePort({E} OUTPUT E2BEGb[7:0])
-        output  [15:0] Tile_X0Y1_EE4BEG, //TilePort({E} OUTPUT EE4BEG[3:0])
         output  [11:0] Tile_X0Y1_E6BEG, //TilePort({E} OUTPUT E6BEG[1:0])
+        output  [15:0] Tile_X0Y1_EE4BEG, //TilePort({E} OUTPUT EE4BEG[3:0])
         input  [3:0] Tile_X0Y1_W1END, //TilePort({E} INPUT W1END[3:0])
         input  [7:0] Tile_X0Y1_W2MID, //TilePort({E} INPUT W2MID[7:0])
         input  [7:0] Tile_X0Y1_W2END, //TilePort({E} INPUT W2END[7:0])
-        input  [15:0] Tile_X0Y1_WW4END, //TilePort({E} INPUT WW4END[3:0])
         input  [11:0] Tile_X0Y1_W6END, //TilePort({E} INPUT W6END[1:0])
+        input  [15:0] Tile_X0Y1_WW4END, //TilePort({E} INPUT WW4END[3:0])
     //Tile_X0Y2_Direction.EAST
         output  [3:0] Tile_X0Y2_E1BEG, //TilePort({E} OUTPUT E1BEG[3:0])
         output  [7:0] Tile_X0Y2_E2BEG, //TilePort({E} OUTPUT E2BEG[7:0])
         output  [7:0] Tile_X0Y2_E2BEGb, //TilePort({E} OUTPUT E2BEGb[7:0])
-        output  [15:0] Tile_X0Y2_EE4BEG, //TilePort({E} OUTPUT EE4BEG[3:0])
         output  [11:0] Tile_X0Y2_E6BEG, //TilePort({E} OUTPUT E6BEG[1:0])
+        output  [15:0] Tile_X0Y2_EE4BEG, //TilePort({E} OUTPUT EE4BEG[3:0])
         input  [3:0] Tile_X0Y2_W1END, //TilePort({E} INPUT W1END[3:0])
         input  [7:0] Tile_X0Y2_W2MID, //TilePort({E} INPUT W2MID[7:0])
         input  [7:0] Tile_X0Y2_W2END, //TilePort({E} INPUT W2END[7:0])
-        input  [15:0] Tile_X0Y2_WW4END, //TilePort({E} INPUT WW4END[3:0])
         input  [11:0] Tile_X0Y2_W6END, //TilePort({E} INPUT W6END[1:0])
+        input  [15:0] Tile_X0Y2_WW4END, //TilePort({E} INPUT WW4END[3:0])
     //Tile_X0Y3_Direction.EAST
         output  [3:0] Tile_X0Y3_E1BEG, //TilePort({E} OUTPUT E1BEG[3:0])
         output  [7:0] Tile_X0Y3_E2BEG, //TilePort({E} OUTPUT E2BEG[7:0])
         output  [7:0] Tile_X0Y3_E2BEGb, //TilePort({E} OUTPUT E2BEGb[7:0])
-        output  [15:0] Tile_X0Y3_EE4BEG, //TilePort({E} OUTPUT EE4BEG[3:0])
         output  [11:0] Tile_X0Y3_E6BEG, //TilePort({E} OUTPUT E6BEG[1:0])
+        output  [15:0] Tile_X0Y3_EE4BEG, //TilePort({E} OUTPUT EE4BEG[3:0])
         input  [3:0] Tile_X0Y3_W1END, //TilePort({E} INPUT W1END[3:0])
         input  [7:0] Tile_X0Y3_W2MID, //TilePort({E} INPUT W2MID[7:0])
         input  [7:0] Tile_X0Y3_W2END, //TilePort({E} INPUT W2END[7:0])
-        input  [15:0] Tile_X0Y3_WW4END, //TilePort({E} INPUT WW4END[3:0])
         input  [11:0] Tile_X0Y3_W6END, //TilePort({E} INPUT W6END[1:0])
+        input  [15:0] Tile_X0Y3_WW4END, //TilePort({E} INPUT WW4END[3:0])
     //Tile_X0Y4_Direction.EAST
         output  [3:0] Tile_X0Y4_E1BEG, //TilePort({E} OUTPUT E1BEG[3:0])
         output  [7:0] Tile_X0Y4_E2BEG, //TilePort({E} OUTPUT E2BEG[7:0])
         output  [7:0] Tile_X0Y4_E2BEGb, //TilePort({E} OUTPUT E2BEGb[7:0])
-        output  [15:0] Tile_X0Y4_EE4BEG, //TilePort({E} OUTPUT EE4BEG[3:0])
         output  [11:0] Tile_X0Y4_E6BEG, //TilePort({E} OUTPUT E6BEG[1:0])
+        output  [15:0] Tile_X0Y4_EE4BEG, //TilePort({E} OUTPUT EE4BEG[3:0])
         input  [3:0] Tile_X0Y4_W1END, //TilePort({E} INPUT W1END[3:0])
         input  [7:0] Tile_X0Y4_W2MID, //TilePort({E} INPUT W2MID[7:0])
         input  [7:0] Tile_X0Y4_W2END, //TilePort({E} INPUT W2END[7:0])
-        input  [15:0] Tile_X0Y4_WW4END, //TilePort({E} INPUT WW4END[3:0])
         input  [11:0] Tile_X0Y4_W6END, //TilePort({E} INPUT W6END[1:0])
+        input  [15:0] Tile_X0Y4_WW4END, //TilePort({E} INPUT WW4END[3:0])
     //Tile_X0Y5_Direction.EAST
         output  [3:0] Tile_X0Y5_E1BEG, //TilePort({E} OUTPUT E1BEG[3:0])
         output  [7:0] Tile_X0Y5_E2BEG, //TilePort({E} OUTPUT E2BEG[7:0])
         output  [7:0] Tile_X0Y5_E2BEGb, //TilePort({E} OUTPUT E2BEGb[7:0])
-        output  [15:0] Tile_X0Y5_EE4BEG, //TilePort({E} OUTPUT EE4BEG[3:0])
         output  [11:0] Tile_X0Y5_E6BEG, //TilePort({E} OUTPUT E6BEG[1:0])
+        output  [15:0] Tile_X0Y5_EE4BEG, //TilePort({E} OUTPUT EE4BEG[3:0])
         input  [3:0] Tile_X0Y5_W1END, //TilePort({E} INPUT W1END[3:0])
         input  [7:0] Tile_X0Y5_W2MID, //TilePort({E} INPUT W2MID[7:0])
         input  [7:0] Tile_X0Y5_W2END, //TilePort({E} INPUT W2END[7:0])
-        input  [15:0] Tile_X0Y5_WW4END, //TilePort({E} INPUT WW4END[3:0])
         input  [11:0] Tile_X0Y5_W6END, //TilePort({E} INPUT W6END[1:0])
+        input  [15:0] Tile_X0Y5_WW4END, //TilePort({E} INPUT WW4END[3:0])
     //Tile_X0Y5_Direction.NORTH
         input  [3:0] Tile_X0Y5_N1END, //TilePort({S} INPUT N1END[3:0])
         input  [7:0] Tile_X0Y5_N2MID, //TilePort({S} INPUT N2MID[7:0])
@@ -433,8 +433,8 @@ AXIL_S_IO_W_5
     .W1END(Tile_X0Y0_W1END),
     .W2MID(Tile_X0Y0_W2MID),
     .W2END(Tile_X0Y0_W2END),
-    .WW4END(Tile_X0Y0_WW4END),
     .W6END(Tile_X0Y0_W6END),
+    .WW4END(Tile_X0Y0_WW4END),
     .N1BEG(Tile_X0Y0_N1BEG),
     .N2BEG(Tile_X0Y0_N2BEG),
     .N2BEGb(Tile_X0Y0_N2BEGb),
@@ -442,8 +442,8 @@ AXIL_S_IO_W_5
     .E1BEG(Tile_X0Y0_E1BEG),
     .E2BEG(Tile_X0Y0_E2BEG),
     .E2BEGb(Tile_X0Y0_E2BEGb),
-    .EE4BEG(Tile_X0Y0_EE4BEG),
     .E6BEG(Tile_X0Y0_E6BEG),
+    .EE4BEG(Tile_X0Y0_EE4BEG),
     .S1BEG(Tile_X0Y0_S1BEG),
     .S2BEG(Tile_X0Y0_S2BEG),
     .S2BEGb(Tile_X0Y0_S2BEGb),
@@ -477,8 +477,8 @@ AXIL_S_IO_W_4
     .W1END(Tile_X0Y1_W1END),
     .W2MID(Tile_X0Y1_W2MID),
     .W2END(Tile_X0Y1_W2END),
-    .WW4END(Tile_X0Y1_WW4END),
     .W6END(Tile_X0Y1_W6END),
+    .WW4END(Tile_X0Y1_WW4END),
     .N1BEG(Tile_X0Y1_N1BEG),
     .N2BEG(Tile_X0Y1_N2BEG),
     .N2BEGb(Tile_X0Y1_N2BEGb),
@@ -486,8 +486,8 @@ AXIL_S_IO_W_4
     .E1BEG(Tile_X0Y1_E1BEG),
     .E2BEG(Tile_X0Y1_E2BEG),
     .E2BEGb(Tile_X0Y1_E2BEGb),
-    .EE4BEG(Tile_X0Y1_EE4BEG),
     .E6BEG(Tile_X0Y1_E6BEG),
+    .EE4BEG(Tile_X0Y1_EE4BEG),
     .S1BEG(Tile_X0Y1_S1BEG),
     .S2BEG(Tile_X0Y1_S2BEG),
     .S2BEGb(Tile_X0Y1_S2BEGb),
@@ -521,8 +521,8 @@ AXIL_S_IO_W_3
     .W1END(Tile_X0Y2_W1END),
     .W2MID(Tile_X0Y2_W2MID),
     .W2END(Tile_X0Y2_W2END),
-    .WW4END(Tile_X0Y2_WW4END),
     .W6END(Tile_X0Y2_W6END),
+    .WW4END(Tile_X0Y2_WW4END),
     .N1BEG(Tile_X0Y2_N1BEG),
     .N2BEG(Tile_X0Y2_N2BEG),
     .N2BEGb(Tile_X0Y2_N2BEGb),
@@ -530,8 +530,8 @@ AXIL_S_IO_W_3
     .E1BEG(Tile_X0Y2_E1BEG),
     .E2BEG(Tile_X0Y2_E2BEG),
     .E2BEGb(Tile_X0Y2_E2BEGb),
-    .EE4BEG(Tile_X0Y2_EE4BEG),
     .E6BEG(Tile_X0Y2_E6BEG),
+    .EE4BEG(Tile_X0Y2_EE4BEG),
     .S1BEG(Tile_X0Y2_S1BEG),
     .S2BEG(Tile_X0Y2_S2BEG),
     .S2BEGb(Tile_X0Y2_S2BEGb),
@@ -565,8 +565,8 @@ AXIL_S_IO_W_2
     .W1END(Tile_X0Y3_W1END),
     .W2MID(Tile_X0Y3_W2MID),
     .W2END(Tile_X0Y3_W2END),
-    .WW4END(Tile_X0Y3_WW4END),
     .W6END(Tile_X0Y3_W6END),
+    .WW4END(Tile_X0Y3_WW4END),
     .N1BEG(Tile_X0Y3_N1BEG),
     .N2BEG(Tile_X0Y3_N2BEG),
     .N2BEGb(Tile_X0Y3_N2BEGb),
@@ -574,8 +574,8 @@ AXIL_S_IO_W_2
     .E1BEG(Tile_X0Y3_E1BEG),
     .E2BEG(Tile_X0Y3_E2BEG),
     .E2BEGb(Tile_X0Y3_E2BEGb),
-    .EE4BEG(Tile_X0Y3_EE4BEG),
     .E6BEG(Tile_X0Y3_E6BEG),
+    .EE4BEG(Tile_X0Y3_EE4BEG),
     .S1BEG(Tile_X0Y3_S1BEG),
     .S2BEG(Tile_X0Y3_S2BEG),
     .S2BEGb(Tile_X0Y3_S2BEGb),
@@ -609,8 +609,8 @@ AXIL_S_IO_W_1
     .W1END(Tile_X0Y4_W1END),
     .W2MID(Tile_X0Y4_W2MID),
     .W2END(Tile_X0Y4_W2END),
-    .WW4END(Tile_X0Y4_WW4END),
     .W6END(Tile_X0Y4_W6END),
+    .WW4END(Tile_X0Y4_WW4END),
     .N1BEG(Tile_X0Y4_N1BEG),
     .N2BEG(Tile_X0Y4_N2BEG),
     .N2BEGb(Tile_X0Y4_N2BEGb),
@@ -618,8 +618,8 @@ AXIL_S_IO_W_1
     .E1BEG(Tile_X0Y4_E1BEG),
     .E2BEG(Tile_X0Y4_E2BEG),
     .E2BEGb(Tile_X0Y4_E2BEGb),
-    .EE4BEG(Tile_X0Y4_EE4BEG),
     .E6BEG(Tile_X0Y4_E6BEG),
+    .EE4BEG(Tile_X0Y4_EE4BEG),
     .S1BEG(Tile_X0Y4_S1BEG),
     .S2BEG(Tile_X0Y4_S2BEG),
     .S2BEGb(Tile_X0Y4_S2BEGb),
@@ -653,8 +653,8 @@ AXIL_S_IO_W_0
     .W1END(Tile_X0Y5_W1END),
     .W2MID(Tile_X0Y5_W2MID),
     .W2END(Tile_X0Y5_W2END),
-    .WW4END(Tile_X0Y5_WW4END),
     .W6END(Tile_X0Y5_W6END),
+    .WW4END(Tile_X0Y5_WW4END),
     .N1BEG(Tile_X0Y5_N1BEG),
     .N2BEG(Tile_X0Y5_N2BEG),
     .N2BEGb(Tile_X0Y5_N2BEGb),
@@ -662,8 +662,8 @@ AXIL_S_IO_W_0
     .E1BEG(Tile_X0Y5_E1BEG),
     .E2BEG(Tile_X0Y5_E2BEG),
     .E2BEGb(Tile_X0Y5_E2BEGb),
-    .EE4BEG(Tile_X0Y5_EE4BEG),
     .E6BEG(Tile_X0Y5_E6BEG),
+    .EE4BEG(Tile_X0Y5_EE4BEG),
     .S1BEG(Tile_X0Y5_S1BEG),
     .S2BEG(Tile_X0Y5_S2BEG),
     .S2BEGb(Tile_X0Y5_S2BEGb),

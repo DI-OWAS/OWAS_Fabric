@@ -1,4 +1,4 @@
-# NPU_CTRL_CFG subtile: 19 BEL inputs (BASE_TO_TOP), 0 BEL outputs (TOP_TO_BASE).
+# NPU_CTRL_CFG subtile: 22 BEL inputs (BASE_TO_TOP), 0 BEL outputs (TOP_TO_BASE).
 
 # BEL inputs: QUANT_SHIFT_IN on the quads by depth (lowest bit 4 rows deep),
 # control bits on ends launched 1-2 rows below.
@@ -21,6 +21,9 @@
 {4}BASE_TO_TOP16,[N1END1|N2MID1|N2END6|N2MID6]
 {4}BASE_TO_TOP17,[N1END2|N2MID2|N2END5|N2MID5]
 {4}BASE_TO_TOP18,[N1END3|N2MID3|N2END4|N2MID4]
+{4}BASE_TO_TOP19,[N1END0|N2MID4|N2END3|N2MID3]
+{4}BASE_TO_TOP20,[N1END1|N2MID5|N2END2|N2MID2]
+{4}BASE_TO_TOP21,[N1END2|N2MID6|N2END1|N2MID1]
 
 # No BEL outputs: every south wire is plain turnaround.
 S4BEG[0|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15],N4END[15|14|13|12|11|10|9|8|7|6|5|4|3|2|1|0]

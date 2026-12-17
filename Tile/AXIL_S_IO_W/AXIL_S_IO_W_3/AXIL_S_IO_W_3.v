@@ -21,13 +21,13 @@ module AXIL_S_IO_W_3
         output  [3:0] E1BEG,        //TilePort({E} OUTPUT E1BEG[3:0])
         output  [7:0] E2BEG,        //TilePort({E} OUTPUT E2BEG[7:0])
         output  [7:0] E2BEGb,        //TilePort({E} OUTPUT E2BEGb[7:0])
-        output  [15:0] EE4BEG,        //TilePort({E} OUTPUT EE4BEG[3:0])
         output  [11:0] E6BEG,        //TilePort({E} OUTPUT E6BEG[1:0])
+        output  [15:0] EE4BEG,        //TilePort({E} OUTPUT EE4BEG[3:0])
         input  [3:0] W1END,        //TilePort({E} INPUT W1END[3:0])
         input  [7:0] W2MID,        //TilePort({E} INPUT W2MID[7:0])
         input  [7:0] W2END,        //TilePort({E} INPUT W2END[7:0])
-        input  [15:0] WW4END,        //TilePort({E} INPUT WW4END[3:0])
         input  [11:0] W6END,        //TilePort({E} INPUT W6END[1:0])
+        input  [15:0] WW4END,        //TilePort({E} INPUT WW4END[3:0])
  //S
         input  [3:0] N1END,        //TilePort({S} INPUT N1END[3:0])
         input  [7:0] N2MID,        //TilePort({S} INPUT N2MID[7:0])
@@ -52,9 +52,9 @@ module AXIL_S_IO_W_3
  //signal declarations
  //BEL ports (e.g., slices)
  //Jump wires
-wire[16-1:0] J_NS4_BEG;
-wire[8-1:0] J_NS2_BEG;
 wire[4-1:0] J_NS1_BEG;
+wire[8-1:0] J_NS2_BEG;
+wire[16-1:0] J_NS4_BEG;
  //internal configuration data signal to daisy-chain all BELs (if any and in the order they are listed in the fabric.csv)
 wire[NoConfigBits-1:0] ConfigBits;
 wire[NoConfigBits-1:0] ConfigBits_N;
@@ -927,6 +927,18 @@ AXIL_S_IO_W_3_switch_matrix Inst_AXIL_S_IO_W_3_switch_matrix (
     .W2END5(W2END[5]),
     .W2END6(W2END[6]),
     .W2END7(W2END[7]),
+    .W6END0(W6END[0]),
+    .W6END1(W6END[1]),
+    .W6END2(W6END[2]),
+    .W6END3(W6END[3]),
+    .W6END4(W6END[4]),
+    .W6END5(W6END[5]),
+    .W6END6(W6END[6]),
+    .W6END7(W6END[7]),
+    .W6END8(W6END[8]),
+    .W6END9(W6END[9]),
+    .W6END10(W6END[10]),
+    .W6END11(W6END[11]),
     .WW4END0(WW4END[0]),
     .WW4END1(WW4END[1]),
     .WW4END2(WW4END[2]),
@@ -943,18 +955,18 @@ AXIL_S_IO_W_3_switch_matrix Inst_AXIL_S_IO_W_3_switch_matrix (
     .WW4END13(WW4END[13]),
     .WW4END14(WW4END[14]),
     .WW4END15(WW4END[15]),
-    .W6END0(W6END[0]),
-    .W6END1(W6END[1]),
-    .W6END2(W6END[2]),
-    .W6END3(W6END[3]),
-    .W6END4(W6END[4]),
-    .W6END5(W6END[5]),
-    .W6END6(W6END[6]),
-    .W6END7(W6END[7]),
-    .W6END8(W6END[8]),
-    .W6END9(W6END[9]),
-    .W6END10(W6END[10]),
-    .W6END11(W6END[11]),
+    .J_NS1_END0(J_NS1_BEG[0]),
+    .J_NS1_END1(J_NS1_BEG[1]),
+    .J_NS1_END2(J_NS1_BEG[2]),
+    .J_NS1_END3(J_NS1_BEG[3]),
+    .J_NS2_END0(J_NS2_BEG[0]),
+    .J_NS2_END1(J_NS2_BEG[1]),
+    .J_NS2_END2(J_NS2_BEG[2]),
+    .J_NS2_END3(J_NS2_BEG[3]),
+    .J_NS2_END4(J_NS2_BEG[4]),
+    .J_NS2_END5(J_NS2_BEG[5]),
+    .J_NS2_END6(J_NS2_BEG[6]),
+    .J_NS2_END7(J_NS2_BEG[7]),
     .J_NS4_END0(J_NS4_BEG[0]),
     .J_NS4_END1(J_NS4_BEG[1]),
     .J_NS4_END2(J_NS4_BEG[2]),
@@ -971,18 +983,6 @@ AXIL_S_IO_W_3_switch_matrix Inst_AXIL_S_IO_W_3_switch_matrix (
     .J_NS4_END13(J_NS4_BEG[13]),
     .J_NS4_END14(J_NS4_BEG[14]),
     .J_NS4_END15(J_NS4_BEG[15]),
-    .J_NS2_END0(J_NS2_BEG[0]),
-    .J_NS2_END1(J_NS2_BEG[1]),
-    .J_NS2_END2(J_NS2_BEG[2]),
-    .J_NS2_END3(J_NS2_BEG[3]),
-    .J_NS2_END4(J_NS2_BEG[4]),
-    .J_NS2_END5(J_NS2_BEG[5]),
-    .J_NS2_END6(J_NS2_BEG[6]),
-    .J_NS2_END7(J_NS2_BEG[7]),
-    .J_NS1_END0(J_NS1_BEG[0]),
-    .J_NS1_END1(J_NS1_BEG[1]),
-    .J_NS1_END2(J_NS1_BEG[2]),
-    .J_NS1_END3(J_NS1_BEG[3]),
     .N1BEG0(N1BEG[0]),
     .N1BEG1(N1BEG[1]),
     .N1BEG2(N1BEG[2]),
@@ -1027,6 +1027,18 @@ AXIL_S_IO_W_3_switch_matrix Inst_AXIL_S_IO_W_3_switch_matrix (
     .E2BEGb5(E2BEGb[5]),
     .E2BEGb6(E2BEGb[6]),
     .E2BEGb7(E2BEGb[7]),
+    .E6BEG0(E6BEG[0]),
+    .E6BEG1(E6BEG[1]),
+    .E6BEG2(E6BEG[2]),
+    .E6BEG3(E6BEG[3]),
+    .E6BEG4(E6BEG[4]),
+    .E6BEG5(E6BEG[5]),
+    .E6BEG6(E6BEG[6]),
+    .E6BEG7(E6BEG[7]),
+    .E6BEG8(E6BEG[8]),
+    .E6BEG9(E6BEG[9]),
+    .E6BEG10(E6BEG[10]),
+    .E6BEG11(E6BEG[11]),
     .EE4BEG0(EE4BEG[0]),
     .EE4BEG1(EE4BEG[1]),
     .EE4BEG2(EE4BEG[2]),
@@ -1043,18 +1055,6 @@ AXIL_S_IO_W_3_switch_matrix Inst_AXIL_S_IO_W_3_switch_matrix (
     .EE4BEG13(EE4BEG[13]),
     .EE4BEG14(EE4BEG[14]),
     .EE4BEG15(EE4BEG[15]),
-    .E6BEG0(E6BEG[0]),
-    .E6BEG1(E6BEG[1]),
-    .E6BEG2(E6BEG[2]),
-    .E6BEG3(E6BEG[3]),
-    .E6BEG4(E6BEG[4]),
-    .E6BEG5(E6BEG[5]),
-    .E6BEG6(E6BEG[6]),
-    .E6BEG7(E6BEG[7]),
-    .E6BEG8(E6BEG[8]),
-    .E6BEG9(E6BEG[9]),
-    .E6BEG10(E6BEG[10]),
-    .E6BEG11(E6BEG[11]),
     .S1BEG0(S1BEG[0]),
     .S1BEG1(S1BEG[1]),
     .S1BEG2(S1BEG[2]),
@@ -1079,6 +1079,18 @@ AXIL_S_IO_W_3_switch_matrix Inst_AXIL_S_IO_W_3_switch_matrix (
     .S4BEG1(S4BEG[13]),
     .S4BEG2(S4BEG[14]),
     .S4BEG3(S4BEG[15]),
+    .J_NS1_BEG0(J_NS1_BEG[0]),
+    .J_NS1_BEG1(J_NS1_BEG[1]),
+    .J_NS1_BEG2(J_NS1_BEG[2]),
+    .J_NS1_BEG3(J_NS1_BEG[3]),
+    .J_NS2_BEG0(J_NS2_BEG[0]),
+    .J_NS2_BEG1(J_NS2_BEG[1]),
+    .J_NS2_BEG2(J_NS2_BEG[2]),
+    .J_NS2_BEG3(J_NS2_BEG[3]),
+    .J_NS2_BEG4(J_NS2_BEG[4]),
+    .J_NS2_BEG5(J_NS2_BEG[5]),
+    .J_NS2_BEG6(J_NS2_BEG[6]),
+    .J_NS2_BEG7(J_NS2_BEG[7]),
     .J_NS4_BEG0(J_NS4_BEG[0]),
     .J_NS4_BEG1(J_NS4_BEG[1]),
     .J_NS4_BEG2(J_NS4_BEG[2]),
@@ -1095,18 +1107,6 @@ AXIL_S_IO_W_3_switch_matrix Inst_AXIL_S_IO_W_3_switch_matrix (
     .J_NS4_BEG13(J_NS4_BEG[13]),
     .J_NS4_BEG14(J_NS4_BEG[14]),
     .J_NS4_BEG15(J_NS4_BEG[15]),
-    .J_NS2_BEG0(J_NS2_BEG[0]),
-    .J_NS2_BEG1(J_NS2_BEG[1]),
-    .J_NS2_BEG2(J_NS2_BEG[2]),
-    .J_NS2_BEG3(J_NS2_BEG[3]),
-    .J_NS2_BEG4(J_NS2_BEG[4]),
-    .J_NS2_BEG5(J_NS2_BEG[5]),
-    .J_NS2_BEG6(J_NS2_BEG[6]),
-    .J_NS2_BEG7(J_NS2_BEG[7]),
-    .J_NS1_BEG0(J_NS1_BEG[0]),
-    .J_NS1_BEG1(J_NS1_BEG[1]),
-    .J_NS1_BEG2(J_NS1_BEG[2]),
-    .J_NS1_BEG3(J_NS1_BEG[3]),
     .BASE_TO_TOP0(BASE_TO_TOP[0]),
     .BASE_TO_TOP1(BASE_TO_TOP[1]),
     .BASE_TO_TOP2(BASE_TO_TOP[2]),

@@ -20,6 +20,10 @@ module NPU_CTRL_CFG_switch_matrix
         input  NPU_CTRL_CFG_0_BASE_TO_TOP15,
         input  NPU_CTRL_CFG_0_BASE_TO_TOP16,
         input  NPU_CTRL_CFG_0_BASE_TO_TOP17,
+        input  NPU_CTRL_CFG_0_BASE_TO_TOP18,
+        input  NPU_CTRL_CFG_0_BASE_TO_TOP19,
+        input  NPU_CTRL_CFG_0_BASE_TO_TOP20,
+        input  NPU_CTRL_CFG_0_BASE_TO_TOP21,
         input  NPU_CTRL_CFG_1_BASE_TO_TOP0,
         input  NPU_CTRL_CFG_1_BASE_TO_TOP1,
         input  NPU_CTRL_CFG_1_BASE_TO_TOP2,
@@ -39,6 +43,9 @@ module NPU_CTRL_CFG_switch_matrix
         input  NPU_CTRL_CFG_1_BASE_TO_TOP16,
         input  NPU_CTRL_CFG_1_BASE_TO_TOP17,
         input  NPU_CTRL_CFG_1_BASE_TO_TOP18,
+        input  NPU_CTRL_CFG_1_BASE_TO_TOP19,
+        input  NPU_CTRL_CFG_1_BASE_TO_TOP20,
+        input  NPU_CTRL_CFG_1_BASE_TO_TOP21,
  //BEL input ports (SM outputs)
         output  FAB_QUANT_SHIFT_IN0,
         output  FAB_QUANT_SHIFT_IN1,
@@ -76,7 +83,14 @@ module NPU_CTRL_CFG_switch_matrix
         output  FAB_PSUM_LUT_EN,
         output  FAB_SWAP_WEIGHTS,
         output  FAB_PSUM_SKEW_EN,
-        output  FAB_COMPUTE_BANK_SWAP
+        output  FAB_COMPUTE_BANK_SWAP,
+        output  FAB_ACT_UNSIGNED,
+        output  FAB_WEIGHT_UNSIGNED,
+        output  FAB_ACT_INT_FOUR_EN,
+        output  FAB_PSUM_IN_SHIFT0,
+        output  FAB_PSUM_IN_SHIFT1,
+        output  FAB_PSUM_RDATA_MODE0,
+        output  FAB_PSUM_RDATA_MODE1
  //global
 );
 parameter GND0 = 1'b0;
@@ -142,6 +156,18 @@ assign FAB_ARRAY_EN = NPU_CTRL_CFG_0_BASE_TO_TOP16;
  //switch matrix multiplexer FAB_PSUM_SYSTOLIC_EN MUX-1
 assign FAB_PSUM_SYSTOLIC_EN = NPU_CTRL_CFG_0_BASE_TO_TOP17;
 
+ //switch matrix multiplexer FAB_ACT_UNSIGNED MUX-1
+assign FAB_ACT_UNSIGNED = NPU_CTRL_CFG_0_BASE_TO_TOP18;
+
+ //switch matrix multiplexer FAB_WEIGHT_UNSIGNED MUX-1
+assign FAB_WEIGHT_UNSIGNED = NPU_CTRL_CFG_0_BASE_TO_TOP19;
+
+ //switch matrix multiplexer FAB_ACT_INT_FOUR_EN MUX-1
+assign FAB_ACT_INT_FOUR_EN = NPU_CTRL_CFG_0_BASE_TO_TOP20;
+
+ //switch matrix multiplexer FAB_PSUM_IN_SHIFT0 MUX-1
+assign FAB_PSUM_IN_SHIFT0 = NPU_CTRL_CFG_0_BASE_TO_TOP21;
+
  //switch matrix multiplexer FAB_QUANT_SHIFT_IN15 MUX-1
 assign FAB_QUANT_SHIFT_IN15 = NPU_CTRL_CFG_1_BASE_TO_TOP0;
 
@@ -198,5 +224,14 @@ assign FAB_PSUM_SKEW_EN = NPU_CTRL_CFG_1_BASE_TO_TOP17;
 
  //switch matrix multiplexer FAB_COMPUTE_BANK_SWAP MUX-1
 assign FAB_COMPUTE_BANK_SWAP = NPU_CTRL_CFG_1_BASE_TO_TOP18;
+
+ //switch matrix multiplexer FAB_PSUM_IN_SHIFT1 MUX-1
+assign FAB_PSUM_IN_SHIFT1 = NPU_CTRL_CFG_1_BASE_TO_TOP19;
+
+ //switch matrix multiplexer FAB_PSUM_RDATA_MODE0 MUX-1
+assign FAB_PSUM_RDATA_MODE0 = NPU_CTRL_CFG_1_BASE_TO_TOP20;
+
+ //switch matrix multiplexer FAB_PSUM_RDATA_MODE1 MUX-1
+assign FAB_PSUM_RDATA_MODE1 = NPU_CTRL_CFG_1_BASE_TO_TOP21;
 
 endmodule

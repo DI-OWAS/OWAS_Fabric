@@ -5,10 +5,11 @@ module SOC_DEBUG_IO
 `endif
         parameter MaxFramesPerCol=20,
         parameter FrameBitsPerRow=32,
-        parameter NoConfigBits=118
+        parameter NoConfigBits=120
     )
     (
  //N
+        output  [0:0] Co,        //TilePort({N} OUTPUT Co[0:0])
         output  [3:0] N1BEG,        //TilePort({N} OUTPUT N1BEG[3:0])
         output  [7:0] N2BEG,        //TilePort({N} OUTPUT N2BEG[7:0])
         output  [7:0] N2BEGb,        //TilePort({N} OUTPUT N2BEGb[7:0])
@@ -19,7 +20,6 @@ module SOC_DEBUG_IO
         input  [7:0] S2END,        //TilePort({N} INPUT S2END[7:0])
         input  [15:0] S4END,        //TilePort({N} INPUT S4END[3:0])
         input  [15:0] SS4END,        //TilePort({N} INPUT SS4END[3:0])
-        output  [0:0] Co,        //TilePort({N} OUTPUT Co[0:0])
         input  DEBUG_OUT0,
         input  DEBUG_OUT1,
         input  DEBUG_OUT2,
@@ -635,7 +635,7 @@ SOC_DEBUG_CTRL_BEL Inst_SOC_DEBUG_CTRL_BEL (
     .USR_IRQ(USR_IRQ),
     .SLOT_SOFT_RST_N(SLOT_SOFT_RST_N),
     .UserCLK(UserCLK),
-    .ConfigBits(ConfigBits[4-1:0])
+    .ConfigBits(ConfigBits[6-1:0])
 );
 
 SOC_DEBUG_IO_switch_matrix Inst_SOC_DEBUG_IO_switch_matrix (
@@ -700,6 +700,7 @@ SOC_DEBUG_IO_switch_matrix Inst_SOC_DEBUG_IO_switch_matrix (
     .FAB_DEBUG_OUT6(FAB_DEBUG_OUT6),
     .FAB_DEBUG_OUT7(FAB_DEBUG_OUT7),
     .FAB_SLOT_SOFT_RST_N(FAB_SLOT_SOFT_RST_N),
+    .Co0(Co[0]),
     .N1BEG0(N1BEG[0]),
     .N1BEG1(N1BEG[1]),
     .N1BEG2(N1BEG[2]),
@@ -752,7 +753,6 @@ SOC_DEBUG_IO_switch_matrix Inst_SOC_DEBUG_IO_switch_matrix (
     .NN4BEG13(NN4BEG[13]),
     .NN4BEG14(NN4BEG[14]),
     .NN4BEG15(NN4BEG[15]),
-    .Co0(Co[0]),
     .FAB_DEBUG_IN0(FAB_DEBUG_IN0),
     .FAB_DEBUG_IN1(FAB_DEBUG_IN1),
     .FAB_DEBUG_IN2(FAB_DEBUG_IN2),
@@ -762,8 +762,8 @@ SOC_DEBUG_IO_switch_matrix Inst_SOC_DEBUG_IO_switch_matrix (
     .FAB_DEBUG_IN6(FAB_DEBUG_IN6),
     .FAB_DEBUG_IN7(FAB_DEBUG_IN7),
     .FAB_USR_IRQ(FAB_USR_IRQ),
-    .ConfigBits(ConfigBits[118-1:4]),
-    .ConfigBits_N(ConfigBits_N[118-1:4])
+    .ConfigBits(ConfigBits[120-1:6]),
+    .ConfigBits_N(ConfigBits_N[120-1:6])
 );
 
 endmodule

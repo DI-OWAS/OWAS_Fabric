@@ -42,6 +42,7 @@ module NPU_ACCUM_N_switch_matrix
         input  NPU_ACCUM_N_2_BASE_TO_TOP5,
         input  NPU_ACCUM_N_2_BASE_TO_TOP6,
         input  NPU_ACCUM_N_2_BASE_TO_TOP7,
+        input  NPU_ACCUM_N_2_BASE_TO_TOP8,
         input  NPU_ACCUM_N_3_BASE_TO_TOP0,
         input  NPU_ACCUM_N_3_BASE_TO_TOP1,
         input  NPU_ACCUM_N_3_BASE_TO_TOP2,
@@ -53,6 +54,7 @@ module NPU_ACCUM_N_switch_matrix
         input  NPU_ACCUM_N_4_BASE_TO_TOP0,
         input  NPU_ACCUM_N_4_BASE_TO_TOP1,
         input  NPU_ACCUM_N_4_BASE_TO_TOP2,
+        input  NPU_ACCUM_N_4_BASE_TO_TOP3,
  //BEL input ports (SM outputs)
         output  FAB_ADDR0,
         output  FAB_ADDR1,
@@ -62,6 +64,7 @@ module NPU_ACCUM_N_switch_matrix
         output  FAB_ADDR5,
         output  FAB_ADDR6,
         output  FAB_ADDR7,
+        output  FAB_ADDR8,
         output  FAB_WE0,
         output  FAB_WE1,
         output  FAB_WE2,
@@ -70,6 +73,7 @@ module NPU_ACCUM_N_switch_matrix
         output  FAB_WE5,
         output  FAB_WE6,
         output  FAB_WE7,
+        output  FAB_RE,
         output  FAB_WDATA0,
         output  FAB_WDATA1,
         output  FAB_WDATA2,
@@ -350,6 +354,9 @@ assign FAB_ADDR6 = NPU_ACCUM_N_2_BASE_TO_TOP6;
  //switch matrix multiplexer FAB_ADDR7 MUX-1
 assign FAB_ADDR7 = NPU_ACCUM_N_2_BASE_TO_TOP7;
 
+ //switch matrix multiplexer FAB_ADDR8 MUX-1
+assign FAB_ADDR8 = NPU_ACCUM_N_2_BASE_TO_TOP8;
+
  //switch matrix multiplexer NPU_ACCUM_N_2_TOP_TO_BASE0 MUX-1
 assign NPU_ACCUM_N_2_TOP_TO_BASE0 = FAB_RDATA8;
 
@@ -430,5 +437,8 @@ assign FAB_READ_BANK_SEL1 = NPU_ACCUM_N_4_BASE_TO_TOP1;
 
  //switch matrix multiplexer FAB_READ_BANK_SEL2 MUX-1
 assign FAB_READ_BANK_SEL2 = NPU_ACCUM_N_4_BASE_TO_TOP2;
+
+ //switch matrix multiplexer FAB_RE MUX-1
+assign FAB_RE = NPU_ACCUM_N_4_BASE_TO_TOP3;
 
 endmodule
