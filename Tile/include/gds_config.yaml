@@ -153,8 +153,9 @@ pdk::ihp-sg13cmos5l:
   - tri_buff
   - tri_buff_cell
   - sg13cmos5l_dlhq_*
+  # Tracked copy: the PDK default RCX rules are the 7-layer sg13g2 file (TopMetal1 extracted as thin Metal5)
   RCX_RULESETS:
-    nom_*: pdk_dir::libs.tech/librelane/sg13cmos5l.TYP.rules
+    nom_*: dir::../../../include/cmos5l/rcx/sg13cmos5l.TYP.rules
   FABULOUS_TM1_BAND_MARGIN: 0.3
   FABULOUS_CLOCK_STRIP_FENCE: 1
   FABULOUS_CLOCK_LEAF_CELL: sg13cmos5l_buf_4
