@@ -68,10 +68,8 @@ module npu_ctrl_skew_off_tb;
         .SelfWriteStrobe(self_write_strobe),
         .SelfWriteData  (self_write_data),
         .Rx             (1'b1),
-        .ComActive      (),
-        .ReceiveLED     (),
-        .s_clk          (1'b0),
-        .s_data         (1'b0)
+        .AxiCfgClr      (1'b0),
+        .UartCfgClr     (1'b0)
     );
 
     wire [66:0] o = {RREADY, ARVALID, ARPROT, ARADDR, BREADY, WVALID, WSTRB, WDATA, AWVALID, AWPROT, AWADDR};

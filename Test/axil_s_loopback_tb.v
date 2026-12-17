@@ -57,10 +57,8 @@ module axil_s_loopback_tb;
         .SelfWriteStrobe(self_write_strobe),
         .SelfWriteData  (self_write_data),
         .Rx             (1'b1),
-        .ComActive      (),
-        .ReceiveLED     (),
-        .s_clk          (1'b0),
-        .s_data         (1'b0)
+        .AxiCfgClr      (1'b0),
+        .UartCfgClr     (1'b0)
     );
 
     localparam integer MAX_BITBYTES = 65536;  // must match MAX_BITBYTES in Test/Taskfile.yml

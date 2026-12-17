@@ -33,10 +33,8 @@ module npu_accum_loopback_tb;
         .SelfWriteStrobe(self_write_strobe),
         .SelfWriteData  (self_write_data),
         .Rx             (1'b1),
-        .ComActive      (),
-        .ReceiveLED     (),
-        .s_clk          (1'b0),
-        .s_data         (1'b0)
+        .AxiCfgClr      (1'b0),
+        .UartCfgClr     (1'b0)
     );
 
     // bank A: north, no config bits: registered RDATA and outputs, RE from the fabric
