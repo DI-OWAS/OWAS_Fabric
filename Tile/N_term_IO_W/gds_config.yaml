@@ -15,6 +15,7 @@ pdk::ihp-sg13cmos5l:
     OpenROAD.CTS: null
     +OpenROAD.Floorplan: FABulous.CoreRows
     -OpenROAD.GlobalRouting: FABulous.ClockFirstRouting
+    +FABulous.ClockFirstRouting: FABulous.ClockViaArray
   RUN_CTS: false
   FABULOUS_CLOCK_PINS:
   - UserCLKo
@@ -26,6 +27,14 @@ pdk::ihp-sg13cmos5l:
   - UserCLK=UserCLKo
   FABULOUS_CLOCK_FIRST_PORTS:
   - UserCLKo
+  FABULOUS_CLOCK_VIA_ARRAY_PORTS:
+  - UserCLKo
+  FABULOUS_CLOCK_VIA_ARRAY_CUTS: 4
+  FABULOUS_CLOCK_VIA_ARRAY_WIDEN:
+  - Metal4
+  FABULOUS_CLOCK_VIA_ARRAY_SWEEP:
+  - Metal2
+  FABULOUS_DRT_REPAIR_ROUTING_LAYERS: true
   FABULOUS_CLOCK_PASS_CELL: sg13cmos5l_buf_16
   FABULOUS_CLOCK_PASS_OUTPUTS:
   - '*UserCLKo'

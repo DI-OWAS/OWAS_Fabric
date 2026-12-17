@@ -17,6 +17,7 @@ pdk::ihp-sg13cmos5l:
     +Odb.ManualGlobalPlacement: FABulous.ClockBufferRow
     +FABulous.ClockBufferRow: FABulous.LoadCells
     -OpenROAD.GlobalRouting: FABulous.ClockFirstRouting
+    +FABulous.ClockFirstRouting: FABulous.ClockViaArray
   FABULOUS_LOAD_CELLS:
   - Tile_X0Y9_FrameStrobe[8]|*/GATE|sg13cmos5l_inv_16|sink
   FABULOUS_CLOCK_PINS:
@@ -57,6 +58,23 @@ pdk::ihp-sg13cmos5l:
   - Tile_X0Y7_UserCLKo
   - Tile_X0Y8_UserCLKo
   - Tile_X0Y9_UserCLKo
+  FABULOUS_CLOCK_VIA_ARRAY_PORTS:
+  - Tile_X0Y0_UserCLKo
+  - Tile_X0Y1_UserCLKo
+  - Tile_X0Y2_UserCLKo
+  - Tile_X0Y3_UserCLKo
+  - Tile_X0Y4_UserCLKo
+  - Tile_X0Y5_UserCLKo
+  - Tile_X0Y6_UserCLKo
+  - Tile_X0Y7_UserCLKo
+  - Tile_X0Y8_UserCLKo
+  - Tile_X0Y9_UserCLKo
+  FABULOUS_CLOCK_VIA_ARRAY_CUTS: 4
+  FABULOUS_CLOCK_VIA_ARRAY_WIDEN:
+  - Metal4
+  FABULOUS_CLOCK_VIA_ARRAY_SWEEP:
+  - Metal2
+  FABULOUS_DRT_REPAIR_ROUTING_LAYERS: true
   FABULOUS_CLOCK_PASS_CELL: sg13cmos5l_buf_16
   FABULOUS_CLOCK_PASS_OUTPUTS:
   - '*UserCLKo'
