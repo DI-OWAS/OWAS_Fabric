@@ -1,0 +1,26 @@
+# Install both stages: uvx pre-commit install --hook-type pre-commit --hook-type pre-push
+# The ConfigMem check needs nix and the initialized submodules (git submodule update --init).
+default_install_hook_types: [pre-commit, pre-push]
+repos:
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.12.0.1
+    hooks:
+      - id: shellcheck
+        files: ^flow/.*\.sh$
+  - repo: local
+    hooks:
+      # tile csvs, BEL/switch matrix sources and fabric.csv all feed the bitstream spec
+      - id: configmem-consistency
+        name: ConfigMem csv, ConfigMem.v and bitstream spec agree (staged)
+        entry: flow/check_configmem.sh
+        language: script
+        pass_filenames: false
+        files: ^(fabric\.csv|FABulous|Tile/FLUT51PSDM-LIB|\.FABulous/bitStreamSpec\.(bin|csv)|Tile/.*\.(csv|list|v)|Tile/.*/gds_config\.yaml|flow/check_configmem\.sh)$
+        stages: [pre-commit]
+      - id: configmem-consistency-push
+        name: ConfigMem csv, ConfigMem.v and bitstream spec agree (pushed commit)
+        entry: bash -c 'flow/check_configmem.sh "${PRE_COMMIT_TO_REF:?}"'
+        language: system
+        pass_filenames: false
+        files: ^(fabric\.csv|FABulous|Tile/FLUT51PSDM-LIB|\.FABulous/bitStreamSpec\.(bin|csv)|Tile/.*\.(csv|list|v)|Tile/.*/gds_config\.yaml|flow/check_configmem\.sh)$
+        stages: [pre-push]
