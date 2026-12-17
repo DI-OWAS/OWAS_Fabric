@@ -31,9 +31,7 @@ OWAS_Fabric root with the FABulous submodule's tools.
 FABulous -p . run "load_fabric; gen_tile <TILE>; gen_macro tile <TILE>"
 ```
 
-AXIL_S_IO_W, AXI_M_IO_W, EXT_PMOD, NPU_ACCUM_N, NPU_ACCUM_S and NPU_CTRL_CFG keep a fixed pin order: append
-`--io-pin-config Tile/<TILE>/<TILE>_io_pin_order.fixed.yaml` to `gen_macro tile`. Without it FABulous generates a
-new pin order, and the tile pins differ from the committed views.
+`gen_macro tile` generates the pin order (`Tile/<TILE>/io_pin_order.yaml`) for every tile.
 
 Tiles may run in parallel, but start them about 2 minutes apart: `load_fabric` rewrites shared JSON files.
 Longest tiles in our build: FLUT51PSDM about 70 min, NPU_ACCUM_N/S 40 to 95 min.
