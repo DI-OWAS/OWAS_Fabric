@@ -4,7 +4,7 @@ pdk::ihp-sg13cmos5l:
   DIE_AREA:
   - 0
   - 0
-  - 245.76
+  - 250.56
   - 230.16
   DIODE_ON_PORTS: "out"
   RT_MAX_LAYER: TopMetal1
@@ -65,7 +65,7 @@ pdk::ihp-sg13cmos5l:
   FABULOUS_CORE_AREA:
   - 0
   - 1.68
-  - 245.76
+  - 250.56
   - 228.48
   PDN_VOFFSET: 11.44
   # PDK tech LEF with all antenna ratio limits x0.85, so the in-flow antenna repair keeps a margin.

@@ -1,4 +1,4 @@
-DIE_AREA: [0, 0, 1228.8, 47.46]
+DIE_AREA: [0, 0, 1252.8, 47.46]
 PDN_HOFFSET: 20.444
 
 # Supertiles have no plain UserCLK port, so the clock ports are listed explicitly.
@@ -47,5 +47,5 @@ pdk::ihp-sg13cmos5l:
   FABULOUS_CORE_AREA:
   - 1.44
   - 0.96
-  - 1227.36
+  - 1251.36
   - 46.32

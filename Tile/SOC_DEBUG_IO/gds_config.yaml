@@ -1,4 +1,4 @@
-DIE_AREA: [0, 0, 245.76, 47.46]
+DIE_AREA: [0, 0, 250.56, 47.46]
 PDN_HOFFSET: 20.444
 
 pdk::ihp-sg13cmos5l:
@@ -42,5 +42,5 @@ pdk::ihp-sg13cmos5l:
   FABULOUS_CORE_AREA:
   - 1.44
   - 0.96
-  - 244.32
+  - 249.12
   - 46.32
