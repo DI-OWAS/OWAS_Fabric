@@ -52,7 +52,7 @@ module soc_debug_loopback_top;
         .FAB_USR_IRQ(fab_irq[1])
     );
 
-    (* keep, BEL="X3Y17.A" *) SOC_DEBUG_CTRL_BEL #(.BYPASS_RST(1), .BYPASS_IRQ(1)) dbg2_i (
+    (* keep, BEL="X3Y17.A" *) SOC_DEBUG_CTRL_BEL #(.BYPASS_RST(1), .BYPASS_IRQ(1), .BYPASS_IN_REG(1)) dbg2_i (
         .FAB_DEBUG_OUT0(fab_dbg_out[16]),
         .FAB_DEBUG_OUT1(fab_dbg_out[17]),
         .FAB_DEBUG_OUT2(fab_dbg_out[18]),
@@ -73,7 +73,7 @@ module soc_debug_loopback_top;
         .FAB_USR_IRQ(fab_irq[2])
     );
 
-    (* keep, BEL="X4Y17.A" *) SOC_DEBUG_CTRL_BEL #(.INV_RESET(1), .INV_IRQ(1), .BYPASS_RST(1), .BYPASS_IRQ(1)) dbg3_i (
+    (* keep, BEL="X4Y17.A" *) SOC_DEBUG_CTRL_BEL #(.INV_RESET(1), .INV_IRQ(1), .BYPASS_RST(1), .BYPASS_IRQ(1), .BYPASS_OUT_REG(1)) dbg3_i (
         .FAB_DEBUG_OUT0(fab_dbg_out[24]),
         .FAB_DEBUG_OUT1(fab_dbg_out[25]),
         .FAB_DEBUG_OUT2(fab_dbg_out[26]),

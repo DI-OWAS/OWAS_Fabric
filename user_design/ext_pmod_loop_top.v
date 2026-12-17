@@ -8,7 +8,7 @@ module ext_pmod_loop_top;
 
     ext_pmod_loop logic_i (.fab_i(fab_i), .wdata(wdata), .fab_o(fab_o), .fab_oe(fab_oe));
 
-    (* keep, BEL="X2Y0.A" *) EXT_PMOD_BEL #(.LOOPBACK_EN(1)) pmod_i (
+    (* keep, BEL="X2Y0.A" *) EXT_PMOD_BEL #(.DYNAMIC_OE_EN(1), .LOOPBACK_EN(1)) pmod_i (
         .FAB_PMOD_I0(fab_i[0]),
         .FAB_PMOD_I1(fab_i[1]),
         .FAB_PMOD_I2(fab_i[2]),

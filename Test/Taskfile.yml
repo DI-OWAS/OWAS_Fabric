@@ -12,12 +12,12 @@ includes:
     taskfile: "./compile.Taskfile.yml"
 
 vars:
-  MAX_BITBYTES: '{{.MAX_BITBYTES | default "32768"}}'
+  MAX_BITBYTES: '{{.MAX_BITBYTES | default "65536"}}'
   FAB_PROJ_ROOT: '{{.FAB_PROJ_ROOT | default ".."}}'
   BUILD_DIR: '{{.BUILD_DIR | default "build"}}'
-  DESIGN: '{{.DESIGN | default "full_io"}}'
+  DESIGN: '{{.DESIGN | default "ext_pmod_reg"}}'
   TESTBENCH: "{{.DESIGN}}_tb"
-  TOP_WRAPPER: '{{.TOP_WRAPPER | default "full_io_top"}}'
+  TOP_WRAPPER: '{{.TOP_WRAPPER | default "ext_pmod_reg_top"}}'
   USER_DESIGN_DIR: "{{.FAB_PROJ_ROOT}}/user_design"
   WAVEFORM_TYPE: '{{.WAVEFORM_TYPE | default "fst"}}'
   SIMULATOR: '{{.SIMULATOR | default "iverilog"}}'
@@ -31,7 +31,7 @@ vars:
 tasks:
   fab-sim:
     aliases: [default]
-    desc: Build the fabric, build the test design (default full_io), run simulation, then clean up
+    desc: Build the fabric, build the test design (default ext_pmod_reg), run simulation, then clean up
     cmds:
       - task: build-demo-fabric
       - task: build-test-design
@@ -67,7 +67,17 @@ tasks:
       - task: compile:compile-yosys
         vars:
           YOSYS_EXTRA_ARGS: '{{.YOSYS_EXTRA_ARGS | default ""}}'
-          SYNTH_CMD: 'synth_fabulous -top {{.TOP_WRAPPER}} -json {{.RESOLVED_JSON_FILE}} {{.CUSTOM_PRIMS}} {{.SYNTH_EXTRA_ARGS | default ""}}'
+          # Yosys no longer ships the FABulous library, so pass the project's copy
+          # (../yosys, from the demo). No pads: the IO comes through the IO BELs.
+          SYNTH_CMD: >-
+            synth_fabulous -top {{.TOP_WRAPPER}} -json {{.RESOLVED_JSON_FILE}}
+            -extra-plib {{.FAB_PROJ_ROOT}}/yosys/primitives/prims.v
+            -cells-map {{.FAB_PROJ_ROOT}}/yosys/techmap/cells_map.v
+            -arith-map {{.FAB_PROJ_ROOT}}/yosys/techmap/arith_map.v
+            -extra-map {{.FAB_PROJ_ROOT}}/yosys/techmap/ff_map.v
+            -extra-map {{.FAB_PROJ_ROOT}}/yosys/techmap/latches_map.v
+            -ff \$_DFF_P_ 0 -ff \$_DLATCH_?_ x -latches warn -noiopad
+            {{.CUSTOM_PRIMS}} {{.SYNTH_EXTRA_ARGS | default ""}}
           DESIGN_FILES: "{{.RESOLVED_DESIGN_FILES}}"
           TOP_WRAPPER_FILE: "{{.RESOLVED_TOP_WRAPPER_FILE}}"
 
@@ -106,8 +116,12 @@ tasks:
     desc: Copy Verilog fabric files to build directory
     deps: [mkdir-build]
     cmds:
-      - find {{.FAB_PROJ_ROOT}}/Tile/ -name '*.v' -type f -exec cp {} {{.FABRIC_FILES_DIR}}/ \;
-      - find {{.FAB_PROJ_ROOT}}/Fabric/ -name '*.v' -type f -exec cp {} {{.FABRIC_FILES_DIR}}/ \;
+      # Skip the hardened netlists (macro/), the PDK cell views (include/) and
+      # the unused FLUT51PSDM tile, which redefine the RTL modules.
+      - >-
+        find {{.FAB_PROJ_ROOT}}/Tile/ {{.FAB_PROJ_ROOT}}/Fabric/
+        \( -name macro -o -path '*/Tile/include' -o -path '*/Tile/FLUT51PSDM' \) -prune
+        -o -name '*.v' -type f -exec cp {} {{.FABRIC_FILES_DIR}}/ \;
 
   run-simulation:
     desc: Run simulation (SIMULATOR=iverilog, or xvlog for AMD Vivado xsim)
