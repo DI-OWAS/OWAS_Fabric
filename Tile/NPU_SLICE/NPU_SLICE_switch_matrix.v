@@ -17,6 +17,10 @@ module NPU_SLICE_switch_matrix
         input  NPU_SLICE_1_BASE_TO_TOP12,
         input  NPU_SLICE_1_BASE_TO_TOP13,
         input  NPU_SLICE_1_BASE_TO_TOP14,
+        input  NPU_SLICE_1_BASE_TO_TOP15,
+        input  NPU_SLICE_1_BASE_TO_TOP16,
+        input  NPU_SLICE_1_BASE_TO_TOP17,
+        input  NPU_SLICE_1_BASE_TO_TOP18,
         input  NPU_SLICE_0_BASE_TO_TOP0,
         input  NPU_SLICE_0_BASE_TO_TOP1,
         input  NPU_SLICE_0_BASE_TO_TOP2,
@@ -33,6 +37,12 @@ module NPU_SLICE_switch_matrix
         input  NPU_SLICE_0_BASE_TO_TOP13,
         input  NPU_SLICE_0_BASE_TO_TOP14,
         input  NPU_SLICE_0_BASE_TO_TOP15,
+        input  NPU_SLICE_0_BASE_TO_TOP16,
+        input  NPU_SLICE_0_BASE_TO_TOP17,
+        input  NPU_SLICE_0_BASE_TO_TOP18,
+        input  NPU_SLICE_0_BASE_TO_TOP19,
+        input  NPU_SLICE_0_BASE_TO_TOP20,
+        input  NPU_SLICE_0_BASE_TO_TOP21,
  //BEL input ports (SM outputs)
         output  FAB_ACT_ADDR0,
         output  FAB_ACT_ADDR1,
@@ -43,6 +53,15 @@ module NPU_SLICE_switch_matrix
         output  FAB_ACT_ADDR6,
         output  FAB_ACT_ADDR7,
         output  FAB_ACT_ADDR8,
+        output  FAB_ACT_WADDR0,
+        output  FAB_ACT_WADDR1,
+        output  FAB_ACT_WADDR2,
+        output  FAB_ACT_WADDR3,
+        output  FAB_ACT_WADDR4,
+        output  FAB_ACT_WADDR5,
+        output  FAB_ACT_WADDR6,
+        output  FAB_ACT_WADDR7,
+        output  FAB_ACT_WADDR8,
         output  FAB_ACT_WDATA0,
         output  FAB_ACT_WDATA1,
         output  FAB_ACT_WDATA2,
@@ -52,6 +71,7 @@ module NPU_SLICE_switch_matrix
         output  FAB_ACT_WDATA6,
         output  FAB_ACT_WDATA7,
         output  FAB_ACT_WE,
+        output  FAB_ACT_RE,
         output  FAB_WEIGHT_IN0,
         output  FAB_WEIGHT_IN1,
         output  FAB_WEIGHT_IN2,
@@ -74,14 +94,6 @@ module NPU_SLICE_switch_matrix
         input  FAB_ACT_RDATA5,
         input  FAB_ACT_RDATA6,
         input  FAB_ACT_RDATA7,
-        input  FAB_OUT_ACT0,
-        input  FAB_OUT_ACT1,
-        input  FAB_OUT_ACT2,
-        input  FAB_OUT_ACT3,
-        input  FAB_OUT_ACT4,
-        input  FAB_OUT_ACT5,
-        input  FAB_OUT_ACT6,
-        input  FAB_OUT_ACT7,
  //Reverse SJUMP outputs (SM -> child tile)
         output  NPU_SLICE_1_TOP_TO_BASE0,
         output  NPU_SLICE_1_TOP_TO_BASE1,
@@ -110,74 +122,86 @@ parameter VDD = 1'b1;
 
  //The configuration bits (if any) are just a long shift register
  //This shift register is padded to an even number of flops/latches
- //switch matrix multiplexer FAB_XBAR_SEL0 MUX-1
-assign FAB_XBAR_SEL0 = NPU_SLICE_1_BASE_TO_TOP0;
-
- //switch matrix multiplexer FAB_XBAR_SEL1 MUX-1
-assign FAB_XBAR_SEL1 = NPU_SLICE_1_BASE_TO_TOP1;
-
- //switch matrix multiplexer FAB_XBAR_SEL2 MUX-1
-assign FAB_XBAR_SEL2 = NPU_SLICE_1_BASE_TO_TOP2;
-
- //switch matrix multiplexer FAB_XBAR_SEL3 MUX-1
-assign FAB_XBAR_SEL3 = NPU_SLICE_1_BASE_TO_TOP3;
-
  //switch matrix multiplexer FAB_ACT_ADDR0 MUX-1
-assign FAB_ACT_ADDR0 = NPU_SLICE_1_BASE_TO_TOP4;
+assign FAB_ACT_ADDR0 = NPU_SLICE_1_BASE_TO_TOP0;
 
  //switch matrix multiplexer FAB_ACT_ADDR1 MUX-1
-assign FAB_ACT_ADDR1 = NPU_SLICE_1_BASE_TO_TOP5;
+assign FAB_ACT_ADDR1 = NPU_SLICE_1_BASE_TO_TOP1;
 
  //switch matrix multiplexer FAB_ACT_ADDR2 MUX-1
-assign FAB_ACT_ADDR2 = NPU_SLICE_1_BASE_TO_TOP6;
+assign FAB_ACT_ADDR2 = NPU_SLICE_1_BASE_TO_TOP2;
 
  //switch matrix multiplexer FAB_ACT_ADDR3 MUX-1
-assign FAB_ACT_ADDR3 = NPU_SLICE_1_BASE_TO_TOP7;
+assign FAB_ACT_ADDR3 = NPU_SLICE_1_BASE_TO_TOP3;
 
  //switch matrix multiplexer FAB_ACT_ADDR4 MUX-1
-assign FAB_ACT_ADDR4 = NPU_SLICE_1_BASE_TO_TOP8;
+assign FAB_ACT_ADDR4 = NPU_SLICE_1_BASE_TO_TOP4;
 
  //switch matrix multiplexer FAB_ACT_ADDR5 MUX-1
-assign FAB_ACT_ADDR5 = NPU_SLICE_1_BASE_TO_TOP9;
+assign FAB_ACT_ADDR5 = NPU_SLICE_1_BASE_TO_TOP5;
 
  //switch matrix multiplexer FAB_ACT_ADDR6 MUX-1
-assign FAB_ACT_ADDR6 = NPU_SLICE_1_BASE_TO_TOP10;
+assign FAB_ACT_ADDR6 = NPU_SLICE_1_BASE_TO_TOP6;
 
  //switch matrix multiplexer FAB_ACT_ADDR7 MUX-1
-assign FAB_ACT_ADDR7 = NPU_SLICE_1_BASE_TO_TOP11;
+assign FAB_ACT_ADDR7 = NPU_SLICE_1_BASE_TO_TOP7;
 
  //switch matrix multiplexer FAB_ACT_ADDR8 MUX-1
-assign FAB_ACT_ADDR8 = NPU_SLICE_1_BASE_TO_TOP12;
+assign FAB_ACT_ADDR8 = NPU_SLICE_1_BASE_TO_TOP8;
 
- //switch matrix multiplexer FAB_ACT_WE MUX-1
-assign FAB_ACT_WE = NPU_SLICE_1_BASE_TO_TOP13;
+ //switch matrix multiplexer FAB_ACT_RE MUX-1
+assign FAB_ACT_RE = NPU_SLICE_1_BASE_TO_TOP9;
+
+ //switch matrix multiplexer FAB_WEIGHT_IN0 MUX-1
+assign FAB_WEIGHT_IN0 = NPU_SLICE_1_BASE_TO_TOP10;
+
+ //switch matrix multiplexer FAB_WEIGHT_IN1 MUX-1
+assign FAB_WEIGHT_IN1 = NPU_SLICE_1_BASE_TO_TOP11;
+
+ //switch matrix multiplexer FAB_WEIGHT_IN2 MUX-1
+assign FAB_WEIGHT_IN2 = NPU_SLICE_1_BASE_TO_TOP12;
+
+ //switch matrix multiplexer FAB_WEIGHT_IN3 MUX-1
+assign FAB_WEIGHT_IN3 = NPU_SLICE_1_BASE_TO_TOP13;
+
+ //switch matrix multiplexer FAB_WEIGHT_IN4 MUX-1
+assign FAB_WEIGHT_IN4 = NPU_SLICE_1_BASE_TO_TOP14;
+
+ //switch matrix multiplexer FAB_WEIGHT_IN5 MUX-1
+assign FAB_WEIGHT_IN5 = NPU_SLICE_1_BASE_TO_TOP15;
+
+ //switch matrix multiplexer FAB_WEIGHT_IN6 MUX-1
+assign FAB_WEIGHT_IN6 = NPU_SLICE_1_BASE_TO_TOP16;
+
+ //switch matrix multiplexer FAB_WEIGHT_IN7 MUX-1
+assign FAB_WEIGHT_IN7 = NPU_SLICE_1_BASE_TO_TOP17;
 
  //switch matrix multiplexer FAB_WEIGHT_SHIFT_EN MUX-1
-assign FAB_WEIGHT_SHIFT_EN = NPU_SLICE_1_BASE_TO_TOP14;
+assign FAB_WEIGHT_SHIFT_EN = NPU_SLICE_1_BASE_TO_TOP18;
 
  //switch matrix multiplexer NPU_SLICE_1_TOP_TO_BASE0 MUX-1
-assign NPU_SLICE_1_TOP_TO_BASE0 = FAB_OUT_ACT0;
+assign NPU_SLICE_1_TOP_TO_BASE0 = FAB_ACT_RDATA0;
 
  //switch matrix multiplexer NPU_SLICE_1_TOP_TO_BASE1 MUX-1
-assign NPU_SLICE_1_TOP_TO_BASE1 = FAB_OUT_ACT1;
+assign NPU_SLICE_1_TOP_TO_BASE1 = FAB_ACT_RDATA1;
 
  //switch matrix multiplexer NPU_SLICE_1_TOP_TO_BASE2 MUX-1
-assign NPU_SLICE_1_TOP_TO_BASE2 = FAB_OUT_ACT2;
+assign NPU_SLICE_1_TOP_TO_BASE2 = FAB_ACT_RDATA2;
 
  //switch matrix multiplexer NPU_SLICE_1_TOP_TO_BASE3 MUX-1
-assign NPU_SLICE_1_TOP_TO_BASE3 = FAB_OUT_ACT3;
+assign NPU_SLICE_1_TOP_TO_BASE3 = FAB_ACT_RDATA3;
 
  //switch matrix multiplexer NPU_SLICE_1_TOP_TO_BASE4 MUX-1
-assign NPU_SLICE_1_TOP_TO_BASE4 = FAB_OUT_ACT4;
+assign NPU_SLICE_1_TOP_TO_BASE4 = FAB_ACT_RDATA4;
 
  //switch matrix multiplexer NPU_SLICE_1_TOP_TO_BASE5 MUX-1
-assign NPU_SLICE_1_TOP_TO_BASE5 = FAB_OUT_ACT5;
+assign NPU_SLICE_1_TOP_TO_BASE5 = FAB_ACT_RDATA5;
 
  //switch matrix multiplexer NPU_SLICE_1_TOP_TO_BASE6 MUX-1
-assign NPU_SLICE_1_TOP_TO_BASE6 = FAB_OUT_ACT6;
+assign NPU_SLICE_1_TOP_TO_BASE6 = FAB_ACT_RDATA6;
 
  //switch matrix multiplexer NPU_SLICE_1_TOP_TO_BASE7 MUX-1
-assign NPU_SLICE_1_TOP_TO_BASE7 = FAB_OUT_ACT7;
+assign NPU_SLICE_1_TOP_TO_BASE7 = FAB_ACT_RDATA7;
 
  //switch matrix multiplexer FAB_ACT_WDATA0 MUX-1
 assign FAB_ACT_WDATA0 = NPU_SLICE_0_BASE_TO_TOP0;
@@ -203,29 +227,47 @@ assign FAB_ACT_WDATA6 = NPU_SLICE_0_BASE_TO_TOP6;
  //switch matrix multiplexer FAB_ACT_WDATA7 MUX-1
 assign FAB_ACT_WDATA7 = NPU_SLICE_0_BASE_TO_TOP7;
 
- //switch matrix multiplexer FAB_WEIGHT_IN0 MUX-1
-assign FAB_WEIGHT_IN0 = NPU_SLICE_0_BASE_TO_TOP8;
+ //switch matrix multiplexer FAB_ACT_WADDR0 MUX-1
+assign FAB_ACT_WADDR0 = NPU_SLICE_0_BASE_TO_TOP8;
 
- //switch matrix multiplexer FAB_WEIGHT_IN1 MUX-1
-assign FAB_WEIGHT_IN1 = NPU_SLICE_0_BASE_TO_TOP9;
+ //switch matrix multiplexer FAB_ACT_WADDR1 MUX-1
+assign FAB_ACT_WADDR1 = NPU_SLICE_0_BASE_TO_TOP9;
 
- //switch matrix multiplexer FAB_WEIGHT_IN2 MUX-1
-assign FAB_WEIGHT_IN2 = NPU_SLICE_0_BASE_TO_TOP10;
+ //switch matrix multiplexer FAB_ACT_WADDR2 MUX-1
+assign FAB_ACT_WADDR2 = NPU_SLICE_0_BASE_TO_TOP10;
 
- //switch matrix multiplexer FAB_WEIGHT_IN3 MUX-1
-assign FAB_WEIGHT_IN3 = NPU_SLICE_0_BASE_TO_TOP11;
+ //switch matrix multiplexer FAB_ACT_WADDR3 MUX-1
+assign FAB_ACT_WADDR3 = NPU_SLICE_0_BASE_TO_TOP11;
 
- //switch matrix multiplexer FAB_WEIGHT_IN4 MUX-1
-assign FAB_WEIGHT_IN4 = NPU_SLICE_0_BASE_TO_TOP12;
+ //switch matrix multiplexer FAB_ACT_WADDR4 MUX-1
+assign FAB_ACT_WADDR4 = NPU_SLICE_0_BASE_TO_TOP12;
 
- //switch matrix multiplexer FAB_WEIGHT_IN5 MUX-1
-assign FAB_WEIGHT_IN5 = NPU_SLICE_0_BASE_TO_TOP13;
+ //switch matrix multiplexer FAB_ACT_WADDR5 MUX-1
+assign FAB_ACT_WADDR5 = NPU_SLICE_0_BASE_TO_TOP13;
 
- //switch matrix multiplexer FAB_WEIGHT_IN6 MUX-1
-assign FAB_WEIGHT_IN6 = NPU_SLICE_0_BASE_TO_TOP14;
+ //switch matrix multiplexer FAB_ACT_WADDR6 MUX-1
+assign FAB_ACT_WADDR6 = NPU_SLICE_0_BASE_TO_TOP14;
 
- //switch matrix multiplexer FAB_WEIGHT_IN7 MUX-1
-assign FAB_WEIGHT_IN7 = NPU_SLICE_0_BASE_TO_TOP15;
+ //switch matrix multiplexer FAB_ACT_WADDR7 MUX-1
+assign FAB_ACT_WADDR7 = NPU_SLICE_0_BASE_TO_TOP15;
+
+ //switch matrix multiplexer FAB_ACT_WADDR8 MUX-1
+assign FAB_ACT_WADDR8 = NPU_SLICE_0_BASE_TO_TOP16;
+
+ //switch matrix multiplexer FAB_ACT_WE MUX-1
+assign FAB_ACT_WE = NPU_SLICE_0_BASE_TO_TOP17;
+
+ //switch matrix multiplexer FAB_XBAR_SEL0 MUX-1
+assign FAB_XBAR_SEL0 = NPU_SLICE_0_BASE_TO_TOP18;
+
+ //switch matrix multiplexer FAB_XBAR_SEL1 MUX-1
+assign FAB_XBAR_SEL1 = NPU_SLICE_0_BASE_TO_TOP19;
+
+ //switch matrix multiplexer FAB_XBAR_SEL2 MUX-1
+assign FAB_XBAR_SEL2 = NPU_SLICE_0_BASE_TO_TOP20;
+
+ //switch matrix multiplexer FAB_XBAR_SEL3 MUX-1
+assign FAB_XBAR_SEL3 = NPU_SLICE_0_BASE_TO_TOP21;
 
  //switch matrix multiplexer NPU_SLICE_0_TOP_TO_BASE0 MUX-1
 assign NPU_SLICE_0_TOP_TO_BASE0 = FAB_ACT_RDATA0;

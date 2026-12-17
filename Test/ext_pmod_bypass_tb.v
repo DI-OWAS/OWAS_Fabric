@@ -4,7 +4,7 @@
 // EXT_PMOD functional test 'bypass': loads the bitstream, drives random pad
 // inputs every cycle and checks PMOD_IO_O / PMOD_IO_OE_O
 // against a cycle-accurate model of EXT_PMOD_BEL with these config bits:
-//   BYPASS_IN_REG=1, BYPASS_OUT_REG=1, TIE_OFF_OE=1, STATIC_OE=8'hA6, OPEN_DRAIN_EN=1
+//   BYPASS_IN_REG=1, BYPASS_OUT_REG=1, STATIC_OE=8'hA6, OPEN_DRAIN_EN=1
 // Build: task build-test-design run-simulation DESIGN=ext_pmod_bypass
 //        TOP_WRAPPER=ext_pmod_bypass_top
 module ext_pmod_bypass_tb;
@@ -36,7 +36,7 @@ module ext_pmod_bypass_tb;
     // ---- model of EXT_PMOD_BEL plus the fabric logic ----
     localparam BYPASS_IN_REG  = 1;
     localparam BYPASS_OUT_REG = 1;
-    localparam TIE_OFF_OE     = 1;
+    localparam DYNAMIC_OE_EN  = 0;
     localparam OPEN_DRAIN_EN  = 1;
     localparam LOOPBACK_EN    = 0;
     localparam [7:0] STATIC_OE = 8'hA6;
@@ -44,7 +44,7 @@ module ext_pmod_bypass_tb;
     wire [7:0] fab_i;
     wire [7:0] fab_o  = {fab_i[6:0], fab_i[7]} ^ 8'h5A;
     wire [7:0] fab_oe = {fab_i[4:0], fab_i[7:5]} ^ fab_i;
-    wire [7:0] eff_oe = TIE_OFF_OE ? STATIC_OE : fab_oe;
+    wire [7:0] eff_oe = DYNAMIC_OE_EN ? fab_oe : STATIC_OE;
     assign fab_i = BYPASS_IN_REG ? (LOOPBACK_EN ? fab_o : PAD_I) : r_fab_i;
     always @(posedge CLK) begin
         r_o     <= fab_o;
@@ -56,7 +56,7 @@ module ext_pmod_bypass_tb;
     wire [7:0] exp_o  = OPEN_DRAIN_EN ? 8'b0 : act_o;
     wire [7:0] exp_oe = OPEN_DRAIN_EN ? (act_oe & ~act_o) : act_oe;
 
-    localparam integer MAX_BITBYTES = 49152;  // must match MAX_BITBYTES in Test/Taskfile.yml
+    localparam integer MAX_BITBYTES = 65536;  // must match MAX_BITBYTES in Test/Taskfile.yml
     reg [7:0] bitstream[MAX_BITBYTES];
     reg [2047:0] bitstream_hex_arg;
     reg [2047:0] output_waveform_arg;

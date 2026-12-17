@@ -18,11 +18,11 @@ switch-matrix config bits and the BEL config bits, not just the BEL RTL.
 | `ext_pmod_reg` | EXT_PMOD (north, cols 1..2) | none | `PMOD_IO_O`, `PMOD_IO_OE_O` every cycle |
 | `ext_pmod_bypass` | EXT_PMOD | both bypasses, static OE, open drain | as above, plus combinational paths |
 | `ext_pmod_loop` | EXT_PMOD (+ AXIL_S as stimulus) | loopback | as above, pads must be ignored |
-| `npu_ctrl_skew_off` | NPU_CTRL_CFG (north, cols 3..4) (+ AXIL_S) | none | all 37 NPU outputs, one cycle later |
-| `npu_ctrl_skew_on` | NPU_CTRL_CFG (+ AXIL_S) | `TIE_OFF_SKEW_EN` | as above, skew clamped to 1 |
-| `npu_accum_loopback` | NPU_ACCUM banks A and B (north/south, cols 5..9) | bank B `WRITE_LOCK=8'h5A` | `NPU_ADDR/WE/WDATA/READ_BANK_SEL`, two register stages |
-| `npu_slice_loopback` | NPU_SLICE x8 (east, rows 1..16) | a different combination per slice | all slice outputs, two register stages |
-| `full_io` | all 18 IO BELs at once | EXT_PMOD bypass, NPU_CTRL skew on, the rest as above | every IO output of `eFPGA_top`; routing with all IO pins in use |
+| `npu_ctrl_skew_off` | NPU_CTRL_CFG (north, cols 3..4) (+ AXIL_S) | none | all 44 NPU outputs, one cycle later |
+| `npu_ctrl_skew_on` | NPU_CTRL_CFG (+ AXIL_S) | all: `TIE_OFF_SKEW_EN`, `QUANT_LOCK`, `STATIC_MODE_EN` + values, `STATIC_RDATA_MODE_EN` + value, `BYPASS_OUT_REG` | as above, combinational, overridden outputs fixed |
+| `npu_accum_loopback` | NPU_ACCUM banks A and B (north/south, cols 5..9) | bank A none; bank B `WRITE_LOCK=8'h5A`, both bypasses, static `RE=1` | `NPU_ADDR/WE/RE/WDATA/READ_BANK_SEL`; bank A through two register stages, bank B combinational |
+| `npu_slice_loopback` | NPU_SLICE x8 (east, rows 1..16) | a different combination per slice; every config bit set in some slice and clear in another | all slice outputs; 0, 1 or 2 register stages depending on the bypass bits |
+| `full_io` | all 18 IO BELs at once | EXT_PMOD bypass, NPU_CTRL `skew_on`, the rest as above | every IO output of `eFPGA_top`; routing with all IO pins in use |
 
 ## Running a test
 
@@ -41,33 +41,40 @@ Prerequisites:
   wrapper has no frame registers for the border rows, so their tiles cannot
   be configured and every test fails.
 
+Yosys no longer ships the FABulous primitives and techmaps, so `run-yosys`
+passes the project's copy in `../yosys` (taken from the demo project) to
+`synth_fabulous`. The demo's RegFile and IO pad maps are left out: this fabric
+has neither tile, and its IO goes through the IO BELs (`-noiopad`).
+
 All commands run in this directory. `build-test-design` synthesizes, places
 and routes the design and writes the bitstream to `build/<DESIGN>.bin`/`.hex`;
 `run-simulation` loads the bitstream into the fabric RTL and runs the
 testbench; `clean` removes `build/`.
 
-### The combined test (default)
+### The baseline test (default)
 
-`full_io` is the Taskfile default:
+`ext_pmod_reg` is the Taskfile default and the quick baseline: one IO BEL,
+combinational fabric logic, the full flow from synthesis to simulation.
 
 ```sh
 task build-test-design run-simulation
 task clean
 ```
 
-which is the same as `DESIGN=full_io TOP_WRAPPER=full_io_top`. `task` on its
-own (alias of `fab-sim`) additionally regenerates the fabric first (see the
-note on border-row config bits above) and cleans up afterwards. A pass ends with
+which is the same as `DESIGN=ext_pmod_reg TOP_WRAPPER=ext_pmod_reg_top`. `task`
+on its own (alias of `fab-sim`) additionally regenerates the fabric first (see
+the note on border-row config bits above) and cleans up afterwards. A pass ends
+with
 
 ```
-296 cycles x 36 output groups checked twice, 0 failing cycles, 0 mismatches
+297 cycles checked, 0 mismatches
 TEST PASSED
 ```
 
-and exit code 0. A failure prints up to 30 lines of the form
-`MISMATCH cycle N: <group> got <value> expected <value> (diff <xor>)`, then
-stops with `$fatal` and a non-zero exit code; the group names the BEL and pin
-(e.g. `NPU_SLICE XBAR_SEL`) and the diff shows which bits are wrong.
+and exit code 0. A failure prints the mismatching cycles, then stops with
+`$fatal` and a non-zero exit code. `full_io` covers all IO BELs at once and
+prints per-group mismatches (`MISMATCH cycle N: <group> got <value> expected
+<value> (diff <xor>)`).
 
 ### A single test
 
@@ -80,7 +87,7 @@ task clean
 ```
 
 Without `DESIGN`/`TOP_WRAPPER`, `task` (alias of `fab-sim`) builds the fabric and runs
-`full_io`.
+`ext_pmod_reg`.
 
 `build-test-design` synthesizes, places and routes the design and writes the
 bitstream to `build/<DESIGN>.bin`/`.hex`; `run-simulation` compiles the fabric
@@ -110,6 +117,9 @@ the same pattern:
   input a *distinct* function of the outputs (rotations, XORs, `a ^ (b & c)`).
   A swapped or misrouted pin therefore changes some result. Design and
   testbench use the same mapping, so keep them in sync when changing one.
+  The NPU_CTRL_CFG, NPU_ACCUM and NPU_SLICE tests and their parts of
+  `full_io` are written by `gen_npu_ctrl_tests.py`, `gen_npu_accum_tests.py`
+  and `gen_npu_slice_tests.py`; change the generator and rerun it instead.
 - **BEL placement and config.** The top wrapper (`<DESIGN>_top.v`) pins each
   BEL with `(* keep, BEL="X<x>Y<y>.A" *)` at its master tile and sets the
   config bits under test as BEL parameters.
@@ -139,9 +149,8 @@ those bits with a non-zero exit. Do the same after changing a test.
   slice 0 and bank A slice 1; NPU_SLICE slice 0 of the bus is the bottom
   instance, so README slice `[s]` is bus slice `7-s`. SOC_DEBUG instance `k`
   (column `k+1`) is slice `k`.
-- **`MAX_BITBYTES`.** The bitstream is 20 + columns x 47 frames x 76 + 4 bytes
-  (q-of-n frame strobes, border rows with configuration frames): 39316 bytes
-  with 11 columns, 42888 with 12. `MAX_BITBYTES` (49152) must be the same in
+- **`MAX_BITBYTES`.** The bitstream is about 39 KB because the border rows
+  carry configuration frames. `MAX_BITBYTES` (65536) must be the same in
   `Taskfile.yml` and every testbench's `localparam`; `makehex.py`
   aborts with an `AssertionError` when the bitstream outgrows it.
 - **Two files per design.** The Taskfile's synthesis reads both

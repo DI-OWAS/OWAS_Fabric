@@ -4,6 +4,7 @@ module NPU_ACCUM_N_1_switch_matrix
         parameter NoConfigBits=112
     )
     (
+        input  Ci0,
         input  N1END0,
         input  N1END1,
         input  N1END2,
@@ -56,7 +57,6 @@ module NPU_ACCUM_N_1_switch_matrix
         input  NN4END13,
         input  NN4END14,
         input  NN4END15,
-        input  Ci0,
         output  S1BEG0,
         output  S1BEG1,
         output  S1BEG2,

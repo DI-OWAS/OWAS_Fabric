@@ -9,6 +9,7 @@ module EXT_PMOD
     )
     (
     //Tile_X0Y0_Direction.NORTH
+        input  [0:0] Tile_X0Y0_Ci, //TilePort({S} INPUT Ci[0:0])
         input  [3:0] Tile_X0Y0_N1END, //TilePort({S} INPUT N1END[3:0])
         input  [7:0] Tile_X0Y0_N2MID, //TilePort({S} INPUT N2MID[7:0])
         input  [7:0] Tile_X0Y0_N2END, //TilePort({S} INPUT N2END[7:0])
@@ -19,8 +20,8 @@ module EXT_PMOD
         output  [7:0] Tile_X0Y0_S2BEGb, //TilePort({S} OUTPUT S2BEGb[7:0])
         output  [15:0] Tile_X0Y0_S4BEG, //TilePort({S} OUTPUT S4BEG[3:0])
         output  [15:0] Tile_X0Y0_SS4BEG, //TilePort({S} OUTPUT SS4BEG[3:0])
-        input  [0:0] Tile_X0Y0_Ci, //TilePort({S} INPUT Ci[0:0])
     //Tile_X1Y0_Direction.NORTH
+        input  [0:0] Tile_X1Y0_Ci, //TilePort({S} INPUT Ci[0:0])
         input  [3:0] Tile_X1Y0_N1END, //TilePort({S} INPUT N1END[3:0])
         input  [7:0] Tile_X1Y0_N2MID, //TilePort({S} INPUT N2MID[7:0])
         input  [7:0] Tile_X1Y0_N2END, //TilePort({S} INPUT N2END[7:0])
@@ -31,7 +32,6 @@ module EXT_PMOD
         output  [7:0] Tile_X1Y0_S2BEGb, //TilePort({S} OUTPUT S2BEGb[7:0])
         output  [15:0] Tile_X1Y0_S4BEG, //TilePort({S} OUTPUT S4BEG[3:0])
         output  [15:0] Tile_X1Y0_SS4BEG, //TilePort({S} OUTPUT SS4BEG[3:0])
-        input  [0:0] Tile_X1Y0_Ci, //TilePort({S} INPUT Ci[0:0])
     //Tile IO ports from BELs
     //SuperTile BEL IO ports
         input  PMOD_IO_I0,
@@ -113,12 +113,12 @@ EXT_PMOD_0
 `endif
     Tile_X0Y0_EXT_PMOD_0
     (
+    .Ci(Tile_X0Y0_Ci),
     .N1END(Tile_X0Y0_N1END),
     .N2MID(Tile_X0Y0_N2MID),
     .N2END(Tile_X0Y0_N2END),
     .N4END(Tile_X0Y0_N4END),
     .NN4END(Tile_X0Y0_NN4END),
-    .Ci(Tile_X0Y0_Ci),
     .S1BEG(Tile_X0Y0_S1BEG),
     .S2BEG(Tile_X0Y0_S2BEG),
     .S2BEGb(Tile_X0Y0_S2BEGb),
@@ -142,12 +142,12 @@ EXT_PMOD_1
 `endif
     Tile_X1Y0_EXT_PMOD_1
     (
+    .Ci(Tile_X1Y0_Ci),
     .N1END(Tile_X1Y0_N1END),
     .N2MID(Tile_X1Y0_N2MID),
     .N2END(Tile_X1Y0_N2END),
     .N4END(Tile_X1Y0_N4END),
     .NN4END(Tile_X1Y0_NN4END),
-    .Ci(Tile_X1Y0_Ci),
     .S1BEG(Tile_X1Y0_S1BEG),
     .S2BEG(Tile_X1Y0_S2BEG),
     .S2BEGb(Tile_X1Y0_S2BEGb),
