@@ -14,12 +14,19 @@ pdk::ihp-sg13cmos5l:
     +Odb.ManualGlobalPlacement: FABulous.ClockBufferRow
     OpenROAD.CTS: null
     +OpenROAD.Floorplan: FABulous.CoreRows
+    -OpenROAD.GlobalRouting: FABulous.ClockFirstRouting
   RUN_CTS: false
   FABULOUS_CLOCK_PINS:
   - UserCLKo
   FABULOUS_CLOCK_BUFFER_PATTERNS:
   - '*.clk_pass_buf'
-  FABULOUS_CLOCK_BUFFER_AT_OUTPUT_PIN: true
+  FABULOUS_CLOCK_BUFFER_AT_OUTPUT_PIN: false
+  FABULOUS_CLOCK_BUFFER_AT_INPUT_PIN: true
+  FABULOUS_CLOCK_BUFFER_ROW_SEARCH: 1
+  FABULOUS_CLOCK_PIN_ALIGN:
+  - UserCLK=UserCLKo
+  FABULOUS_CLOCK_FIRST_PORTS:
+  - UserCLKo
   FABULOUS_CLOCK_PASS_CELL: sg13cmos5l_buf_16
   FABULOUS_CLOCK_PASS_OUTPUTS:
   - '*UserCLKo'

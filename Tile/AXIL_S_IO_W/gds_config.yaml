@@ -11,6 +11,7 @@ pdk::ihp-sg13cmos5l:
     +Odb.ApplyDEFTemplate: FABulous.ClockPinLayer
     +FABulous.ClockPinLayer: FABulous.ClockPassThrough
     +Odb.ManualGlobalPlacement: FABulous.ClockBufferRow
+    -OpenROAD.GlobalRouting: FABulous.ClockFirstRouting
   FABULOUS_CLOCK_PINS:
   - Tile_X0Y0_UserCLKo
   - Tile_X0Y1_UserCLKo
@@ -20,7 +21,23 @@ pdk::ihp-sg13cmos5l:
   - Tile_X0Y5_UserCLKo
   FABULOUS_CLOCK_BUFFER_PATTERNS:
   - '*.clk_pass_buf'
-  FABULOUS_CLOCK_BUFFER_AT_OUTPUT_PIN: true
+  FABULOUS_CLOCK_BUFFER_AT_OUTPUT_PIN: false
+  FABULOUS_CLOCK_BUFFER_AT_INPUT_PIN: true
+  FABULOUS_CLOCK_BUFFER_ROW_SEARCH: 1
+  FABULOUS_CLOCK_PIN_ALIGN:
+  - Tile_X0Y0_UserCLK=Tile_X0Y0_UserCLKo
+  - Tile_X0Y1_UserCLK=Tile_X0Y1_UserCLKo
+  - Tile_X0Y2_UserCLK=Tile_X0Y2_UserCLKo
+  - Tile_X0Y3_UserCLK=Tile_X0Y3_UserCLKo
+  - Tile_X0Y4_UserCLK=Tile_X0Y4_UserCLKo
+  - Tile_X0Y5_UserCLK=Tile_X0Y5_UserCLKo
+  FABULOUS_CLOCK_FIRST_PORTS:
+  - Tile_X0Y0_UserCLKo
+  - Tile_X0Y1_UserCLKo
+  - Tile_X0Y2_UserCLKo
+  - Tile_X0Y3_UserCLKo
+  - Tile_X0Y4_UserCLKo
+  - Tile_X0Y5_UserCLKo
   FABULOUS_CLOCK_PASS_CELL: sg13cmos5l_buf_16
   FABULOUS_CLOCK_PASS_OUTPUTS:
   - '*UserCLKo'
