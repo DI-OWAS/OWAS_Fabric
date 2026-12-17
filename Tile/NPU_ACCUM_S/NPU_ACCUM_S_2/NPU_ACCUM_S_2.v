@@ -5,10 +5,11 @@ module NPU_ACCUM_S_2
 `endif
         parameter MaxFramesPerCol=20,
         parameter FrameBitsPerRow=32,
-        parameter NoConfigBits=96
+        parameter NoConfigBits=98
     )
     (
  //N
+        output  [0:0] Co,        //TilePort({N} OUTPUT Co[0:0])
         output  [3:0] N1BEG,        //TilePort({N} OUTPUT N1BEG[3:0])
         output  [7:0] N2BEG,        //TilePort({N} OUTPUT N2BEG[7:0])
         output  [7:0] N2BEGb,        //TilePort({N} OUTPUT N2BEGb[7:0])
@@ -19,9 +20,8 @@ module NPU_ACCUM_S_2
         input  [7:0] S2END,        //TilePort({N} INPUT S2END[7:0])
         input  [15:0] S4END,        //TilePort({N} INPUT S4END[3:0])
         input  [15:0] SS4END,        //TilePort({N} INPUT SS4END[3:0])
-        output  [0:0] Co,        //TilePort({N} OUTPUT Co[0:0])
     //SJUMP ports (supertile BEL interface)
-        output  [8-1:0] BASE_TO_TOP,
+        output  [9-1:0] BASE_TO_TOP,
         input  [8-1:0] TOP_TO_BASE,
     //Tile IO ports from BELs
         input  UserCLK,
@@ -643,6 +643,7 @@ NPU_ACCUM_S_2_switch_matrix Inst_NPU_ACCUM_S_2_switch_matrix (
     .SS4END13(SS4END[13]),
     .SS4END14(SS4END[14]),
     .SS4END15(SS4END[15]),
+    .Co0(Co[0]),
     .N1BEG0(N1BEG[0]),
     .N1BEG1(N1BEG[1]),
     .N1BEG2(N1BEG[2]),
@@ -695,7 +696,6 @@ NPU_ACCUM_S_2_switch_matrix Inst_NPU_ACCUM_S_2_switch_matrix (
     .NN4BEG13(NN4BEG[13]),
     .NN4BEG14(NN4BEG[14]),
     .NN4BEG15(NN4BEG[15]),
-    .Co0(Co[0]),
     .BASE_TO_TOP0(BASE_TO_TOP[0]),
     .BASE_TO_TOP1(BASE_TO_TOP[1]),
     .BASE_TO_TOP2(BASE_TO_TOP[2]),
@@ -704,6 +704,7 @@ NPU_ACCUM_S_2_switch_matrix Inst_NPU_ACCUM_S_2_switch_matrix (
     .BASE_TO_TOP5(BASE_TO_TOP[5]),
     .BASE_TO_TOP6(BASE_TO_TOP[6]),
     .BASE_TO_TOP7(BASE_TO_TOP[7]),
+    .BASE_TO_TOP8(BASE_TO_TOP[8]),
     .TOP_TO_BASE0(TOP_TO_BASE[0]),
     .TOP_TO_BASE1(TOP_TO_BASE[1]),
     .TOP_TO_BASE2(TOP_TO_BASE[2]),
@@ -712,8 +713,8 @@ NPU_ACCUM_S_2_switch_matrix Inst_NPU_ACCUM_S_2_switch_matrix (
     .TOP_TO_BASE5(TOP_TO_BASE[5]),
     .TOP_TO_BASE6(TOP_TO_BASE[6]),
     .TOP_TO_BASE7(TOP_TO_BASE[7]),
-    .ConfigBits(ConfigBits[96-1:0]),
-    .ConfigBits_N(ConfigBits_N[96-1:0])
+    .ConfigBits(ConfigBits[98-1:0]),
+    .ConfigBits_N(ConfigBits_N[98-1:0])
 );
 
 endmodule

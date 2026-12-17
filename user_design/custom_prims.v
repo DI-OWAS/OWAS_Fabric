@@ -967,6 +967,8 @@ module SOC_DEBUG_CTRL_BEL (
     parameter INV_IRQ = 0;
     parameter BYPASS_RST = 0;
     parameter BYPASS_IRQ = 0;
+    parameter BYPASS_IN_REG = 0;
+    parameter BYPASS_OUT_REG = 0;
 endmodule
 
 //Warning: The primitive EXT_PMOD_BEL was added by FABulous automatically.
@@ -1048,129 +1050,10 @@ module EXT_PMOD_BEL (
 );
     parameter BYPASS_IN_REG = 0;
     parameter BYPASS_OUT_REG = 0;
-    parameter TIE_OFF_OE = 0;
+    parameter DYNAMIC_OE_EN = 0;
     parameter [7:0] STATIC_OE = 0;
     parameter OPEN_DRAIN_EN = 0;
     parameter LOOPBACK_EN = 0;
-endmodule
-
-//Warning: The primitive NPU_CTRL_CFG_BEL was added by FABulous automatically.
-(* blackbox, keep *)
-module NPU_CTRL_CFG_BEL (
-    input FAB_QUANT_SHIFT_IN0,
-    input FAB_QUANT_SHIFT_IN1,
-    input FAB_QUANT_SHIFT_IN2,
-    input FAB_QUANT_SHIFT_IN3,
-    input FAB_QUANT_SHIFT_IN4,
-    input FAB_QUANT_SHIFT_IN5,
-    input FAB_QUANT_SHIFT_IN6,
-    input FAB_QUANT_SHIFT_IN7,
-    input FAB_QUANT_SHIFT_IN8,
-    input FAB_QUANT_SHIFT_IN9,
-    input FAB_QUANT_SHIFT_IN10,
-    input FAB_QUANT_SHIFT_IN11,
-    input FAB_QUANT_SHIFT_IN12,
-    input FAB_QUANT_SHIFT_IN13,
-    input FAB_QUANT_SHIFT_IN14,
-    input FAB_QUANT_SHIFT_IN15,
-    input FAB_QUANT_SHIFT_IN16,
-    input FAB_QUANT_SHIFT_IN17,
-    input FAB_QUANT_SHIFT_IN18,
-    input FAB_QUANT_SHIFT_IN19,
-    input FAB_QUANT_SHIFT_IN20,
-    input FAB_QUANT_SHIFT_IN21,
-    input FAB_QUANT_SHIFT_IN22,
-    input FAB_QUANT_SHIFT_IN23,
-    input FAB_QUANT_SHIFT_IN24,
-    input FAB_QUANT_SHIFT_IN25,
-    input FAB_QUANT_SHIFT_IN26,
-    input FAB_QUANT_SHIFT_IN27,
-    input FAB_QUANT_SHIFT_IN28,
-    input FAB_QUANT_SHIFT_IN29,
-    input FAB_QUANT_SHIFT_EN,
-    input FAB_ARRAY_EN,
-    input FAB_PSUM_SYSTOLIC_EN,
-    input FAB_PSUM_LUT_EN,
-    input FAB_SWAP_WEIGHTS,
-    input FAB_PSUM_SKEW_EN,
-    input FAB_COMPUTE_BANK_SWAP,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN0,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN1,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN2,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN3,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN4,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN5,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN6,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN7,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN8,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN9,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN10,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN11,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN12,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN13,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN14,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN15,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN16,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN17,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN18,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN19,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN20,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN21,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN22,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN23,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN24,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN25,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN26,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN27,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN28,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_IN29,
-    (* iopad_external_pin *)
-    output NPU_QUANT_SHIFT_EN,
-    (* iopad_external_pin *)
-    output NPU_ARRAY_EN,
-    (* iopad_external_pin *)
-    output NPU_PSUM_SYSTOLIC_EN,
-    (* iopad_external_pin *)
-    output NPU_PSUM_LUT_EN,
-    (* iopad_external_pin *)
-    output NPU_SWAP_WEIGHTS,
-    (* iopad_external_pin *)
-    output NPU_PSUM_SKEW_EN,
-    (* iopad_external_pin *)
-    output NPU_COMPUTE_BANK_SWAP,
-    input CLK
-);
-    parameter TIE_OFF_SKEW_EN = 0;
 endmodule
 
 //Warning: The primitive NPU_ACCUM_SRAM_BEL was added by FABulous automatically.
@@ -1184,6 +1067,7 @@ module NPU_ACCUM_SRAM_BEL (
     input FAB_ADDR5,
     input FAB_ADDR6,
     input FAB_ADDR7,
+    input FAB_ADDR8,
     input FAB_WE0,
     input FAB_WE1,
     input FAB_WE2,
@@ -1192,6 +1076,7 @@ module NPU_ACCUM_SRAM_BEL (
     input FAB_WE5,
     input FAB_WE6,
     input FAB_WE7,
+    input FAB_RE,
     input FAB_WDATA0,
     input FAB_WDATA1,
     input FAB_WDATA2,
@@ -1340,6 +1225,8 @@ module NPU_ACCUM_SRAM_BEL (
     (* iopad_external_pin *)
     output NPU_ADDR7,
     (* iopad_external_pin *)
+    output NPU_ADDR8,
+    (* iopad_external_pin *)
     output NPU_WE0,
     (* iopad_external_pin *)
     output NPU_WE1,
@@ -1355,6 +1242,8 @@ module NPU_ACCUM_SRAM_BEL (
     output NPU_WE6,
     (* iopad_external_pin *)
     output NPU_WE7,
+    (* iopad_external_pin *)
+    output NPU_RE,
     (* iopad_external_pin *)
     output NPU_WDATA0,
     (* iopad_external_pin *)
@@ -1428,6 +1317,10 @@ module NPU_ACCUM_SRAM_BEL (
     input CLK
 );
     parameter [7:0] WRITE_LOCK = 0;
+    parameter BYPASS_IN_REG = 0;
+    parameter BYPASS_OUT_REG = 0;
+    parameter STATIC_RE_EN = 0;
+    parameter STATIC_RE_VAL = 0;
 endmodule
 
 //Warning: The primitive NPU_SLICE_DATA_SRAM_BEL was added by FABulous automatically.
@@ -1442,6 +1335,15 @@ module NPU_SLICE_DATA_SRAM_BEL (
     input FAB_ACT_ADDR6,
     input FAB_ACT_ADDR7,
     input FAB_ACT_ADDR8,
+    input FAB_ACT_WADDR0,
+    input FAB_ACT_WADDR1,
+    input FAB_ACT_WADDR2,
+    input FAB_ACT_WADDR3,
+    input FAB_ACT_WADDR4,
+    input FAB_ACT_WADDR5,
+    input FAB_ACT_WADDR6,
+    input FAB_ACT_WADDR7,
+    input FAB_ACT_WADDR8,
     input FAB_ACT_WDATA0,
     input FAB_ACT_WDATA1,
     input FAB_ACT_WDATA2,
@@ -1451,6 +1353,7 @@ module NPU_SLICE_DATA_SRAM_BEL (
     input FAB_ACT_WDATA6,
     input FAB_ACT_WDATA7,
     input FAB_ACT_WE,
+    input FAB_ACT_RE,
     input FAB_WEIGHT_IN0,
     input FAB_WEIGHT_IN1,
     input FAB_WEIGHT_IN2,
@@ -1472,14 +1375,6 @@ module NPU_SLICE_DATA_SRAM_BEL (
     output FAB_ACT_RDATA5,
     output FAB_ACT_RDATA6,
     output FAB_ACT_RDATA7,
-    output FAB_OUT_ACT0,
-    output FAB_OUT_ACT1,
-    output FAB_OUT_ACT2,
-    output FAB_OUT_ACT3,
-    output FAB_OUT_ACT4,
-    output FAB_OUT_ACT5,
-    output FAB_OUT_ACT6,
-    output FAB_OUT_ACT7,
     (* iopad_external_pin *)
     input NPU_ACT_RDATA0,
     (* iopad_external_pin *)
@@ -1496,22 +1391,6 @@ module NPU_SLICE_DATA_SRAM_BEL (
     input NPU_ACT_RDATA6,
     (* iopad_external_pin *)
     input NPU_ACT_RDATA7,
-    (* iopad_external_pin *)
-    input NPU_OUT_ACT0,
-    (* iopad_external_pin *)
-    input NPU_OUT_ACT1,
-    (* iopad_external_pin *)
-    input NPU_OUT_ACT2,
-    (* iopad_external_pin *)
-    input NPU_OUT_ACT3,
-    (* iopad_external_pin *)
-    input NPU_OUT_ACT4,
-    (* iopad_external_pin *)
-    input NPU_OUT_ACT5,
-    (* iopad_external_pin *)
-    input NPU_OUT_ACT6,
-    (* iopad_external_pin *)
-    input NPU_OUT_ACT7,
     (* iopad_external_pin *)
     output NPU_ACT_ADDR0,
     (* iopad_external_pin *)
@@ -1531,6 +1410,24 @@ module NPU_SLICE_DATA_SRAM_BEL (
     (* iopad_external_pin *)
     output NPU_ACT_ADDR8,
     (* iopad_external_pin *)
+    output NPU_ACT_WADDR0,
+    (* iopad_external_pin *)
+    output NPU_ACT_WADDR1,
+    (* iopad_external_pin *)
+    output NPU_ACT_WADDR2,
+    (* iopad_external_pin *)
+    output NPU_ACT_WADDR3,
+    (* iopad_external_pin *)
+    output NPU_ACT_WADDR4,
+    (* iopad_external_pin *)
+    output NPU_ACT_WADDR5,
+    (* iopad_external_pin *)
+    output NPU_ACT_WADDR6,
+    (* iopad_external_pin *)
+    output NPU_ACT_WADDR7,
+    (* iopad_external_pin *)
+    output NPU_ACT_WADDR8,
+    (* iopad_external_pin *)
     output NPU_ACT_WDATA0,
     (* iopad_external_pin *)
     output NPU_ACT_WDATA1,
@@ -1548,6 +1445,8 @@ module NPU_SLICE_DATA_SRAM_BEL (
     output NPU_ACT_WDATA7,
     (* iopad_external_pin *)
     output NPU_ACT_WE,
+    (* iopad_external_pin *)
+    output NPU_ACT_RE,
     (* iopad_external_pin *)
     output NPU_WEIGHT_IN0,
     (* iopad_external_pin *)
@@ -1574,10 +1473,166 @@ module NPU_SLICE_DATA_SRAM_BEL (
     output NPU_XBAR_SEL2,
     (* iopad_external_pin *)
     output NPU_XBAR_SEL3,
+    (* iopad_external_pin *)
+    output FAB_USER_CLK,
     input CLK
 );
     parameter FORCE_ZERO_XBAR = 0;
     parameter STATIC_XBAR_EN = 0;
     parameter [2:0] STATIC_XBAR_VAL = 0;
     parameter WRITE_LOCK = 0;
+    parameter WEIGHT_LOCK = 0;
+    parameter BYPASS_IN_REG = 0;
+    parameter BYPASS_OUT_REG = 0;
+    parameter STATIC_RE_EN = 0;
+    parameter STATIC_RE_VAL = 0;
+endmodule
+
+//Warning: The primitive NPU_CTRL_CFG_BEL was added by FABulous automatically.
+(* blackbox, keep *)
+module NPU_CTRL_CFG_BEL (
+    input FAB_QUANT_SHIFT_IN0,
+    input FAB_QUANT_SHIFT_IN1,
+    input FAB_QUANT_SHIFT_IN2,
+    input FAB_QUANT_SHIFT_IN3,
+    input FAB_QUANT_SHIFT_IN4,
+    input FAB_QUANT_SHIFT_IN5,
+    input FAB_QUANT_SHIFT_IN6,
+    input FAB_QUANT_SHIFT_IN7,
+    input FAB_QUANT_SHIFT_IN8,
+    input FAB_QUANT_SHIFT_IN9,
+    input FAB_QUANT_SHIFT_IN10,
+    input FAB_QUANT_SHIFT_IN11,
+    input FAB_QUANT_SHIFT_IN12,
+    input FAB_QUANT_SHIFT_IN13,
+    input FAB_QUANT_SHIFT_IN14,
+    input FAB_QUANT_SHIFT_IN15,
+    input FAB_QUANT_SHIFT_IN16,
+    input FAB_QUANT_SHIFT_IN17,
+    input FAB_QUANT_SHIFT_IN18,
+    input FAB_QUANT_SHIFT_IN19,
+    input FAB_QUANT_SHIFT_IN20,
+    input FAB_QUANT_SHIFT_IN21,
+    input FAB_QUANT_SHIFT_IN22,
+    input FAB_QUANT_SHIFT_IN23,
+    input FAB_QUANT_SHIFT_IN24,
+    input FAB_QUANT_SHIFT_IN25,
+    input FAB_QUANT_SHIFT_IN26,
+    input FAB_QUANT_SHIFT_IN27,
+    input FAB_QUANT_SHIFT_IN28,
+    input FAB_QUANT_SHIFT_IN29,
+    input FAB_QUANT_SHIFT_EN,
+    input FAB_ARRAY_EN,
+    input FAB_PSUM_SYSTOLIC_EN,
+    input FAB_PSUM_LUT_EN,
+    input FAB_SWAP_WEIGHTS,
+    input FAB_PSUM_SKEW_EN,
+    input FAB_COMPUTE_BANK_SWAP,
+    input FAB_ACT_UNSIGNED,
+    input FAB_WEIGHT_UNSIGNED,
+    input FAB_ACT_INT_FOUR_EN,
+    input FAB_PSUM_IN_SHIFT0,
+    input FAB_PSUM_IN_SHIFT1,
+    input FAB_PSUM_RDATA_MODE0,
+    input FAB_PSUM_RDATA_MODE1,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN0,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN1,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN2,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN3,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN4,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN5,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN6,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN7,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN8,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN9,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN10,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN11,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN12,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN13,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN14,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN15,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN16,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN17,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN18,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN19,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN20,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN21,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN22,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN23,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN24,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN25,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN26,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN27,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN28,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_IN29,
+    (* iopad_external_pin *)
+    output NPU_QUANT_SHIFT_EN,
+    (* iopad_external_pin *)
+    output NPU_ARRAY_EN,
+    (* iopad_external_pin *)
+    output NPU_PSUM_SYSTOLIC_EN,
+    (* iopad_external_pin *)
+    output NPU_PSUM_LUT_EN,
+    (* iopad_external_pin *)
+    output NPU_SWAP_WEIGHTS,
+    (* iopad_external_pin *)
+    output NPU_PSUM_SKEW_EN,
+    (* iopad_external_pin *)
+    output NPU_COMPUTE_BANK_SWAP,
+    (* iopad_external_pin *)
+    output NPU_ACT_UNSIGNED,
+    (* iopad_external_pin *)
+    output NPU_WEIGHT_UNSIGNED,
+    (* iopad_external_pin *)
+    output NPU_ACT_INT_FOUR_EN,
+    (* iopad_external_pin *)
+    output NPU_PSUM_IN_SHIFT0,
+    (* iopad_external_pin *)
+    output NPU_PSUM_IN_SHIFT1,
+    (* iopad_external_pin *)
+    output NPU_PSUM_RDATA_MODE0,
+    (* iopad_external_pin *)
+    output NPU_PSUM_RDATA_MODE1,
+    input CLK
+);
+    parameter TIE_OFF_SKEW_EN = 0;
+    parameter QUANT_LOCK = 0;
+    parameter STATIC_MODE_EN = 0;
+    parameter STATIC_ACT_UNSIGNED = 0;
+    parameter STATIC_WEIGHT_UNSIGNED = 0;
+    parameter STATIC_ACT_INT_FOUR_EN = 0;
+    parameter STATIC_PSUM_IN_SHIFT = 0;
+    parameter STATIC_RDATA_MODE_EN = 0;
+    parameter STATIC_RDATA_MODE = 0;
+    parameter BYPASS_OUT_REG = 0;
 endmodule

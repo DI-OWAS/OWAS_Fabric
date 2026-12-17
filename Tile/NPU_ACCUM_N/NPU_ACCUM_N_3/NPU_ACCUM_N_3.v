@@ -9,6 +9,7 @@ module NPU_ACCUM_N_3
     )
     (
  //S
+        input  [0:0] Ci,        //TilePort({S} INPUT Ci[0:0])
         input  [3:0] N1END,        //TilePort({S} INPUT N1END[3:0])
         input  [7:0] N2MID,        //TilePort({S} INPUT N2MID[7:0])
         input  [7:0] N2END,        //TilePort({S} INPUT N2END[7:0])
@@ -19,7 +20,6 @@ module NPU_ACCUM_N_3
         output  [7:0] S2BEGb,        //TilePort({S} OUTPUT S2BEGb[7:0])
         output  [15:0] S4BEG,        //TilePort({S} OUTPUT S4BEG[3:0])
         output  [15:0] SS4BEG,        //TilePort({S} OUTPUT SS4BEG[3:0])
-        input  [0:0] Ci,        //TilePort({S} INPUT Ci[0:0])
     //SJUMP ports (supertile BEL interface)
         output  [8-1:0] BASE_TO_TOP,
         input  [8-1:0] TOP_TO_BASE,
@@ -591,6 +591,7 @@ NPU_ACCUM_N_3_ConfigMem
 );
 
 NPU_ACCUM_N_3_switch_matrix Inst_NPU_ACCUM_N_3_switch_matrix (
+    .Ci0(Ci[0]),
     .N1END0(N1END[0]),
     .N1END1(N1END[1]),
     .N1END2(N1END[2]),
@@ -643,7 +644,6 @@ NPU_ACCUM_N_3_switch_matrix Inst_NPU_ACCUM_N_3_switch_matrix (
     .NN4END13(NN4END[13]),
     .NN4END14(NN4END[14]),
     .NN4END15(NN4END[15]),
-    .Ci0(Ci[0]),
     .S1BEG0(S1BEG[0]),
     .S1BEG1(S1BEG[1]),
     .S1BEG2(S1BEG[2]),

@@ -1,4 +1,4 @@
-# NPU_ACCUM_S subtile: 8 BEL inputs (BASE_TO_TOP), 8 BEL outputs (TOP_TO_BASE).
+# NPU_ACCUM_S subtile: 9 BEL inputs (BASE_TO_TOP), 8 BEL outputs (TOP_TO_BASE).
 
 # BEL inputs: WDATA on the quads by depth (LSB from the adjacent row),
 # ADDR, WE, READ_BANK_SEL on ends launched 1-2 rows above.
@@ -10,6 +10,8 @@
 {4}BASE_TO_TOP5,[S1END1|S2MID5|S2END2|S2MID2]
 {4}BASE_TO_TOP6,[S1END2|S2MID6|S2END1|S2MID1]
 {4}BASE_TO_TOP7,[S1END3|S2MID7|S2END0|S2MID0]
+# ADDR8: all end patterns are taken, so it comes from the quads.
+{4}BASE_TO_TOP8,[S4END0|SS4END0|S4END1|SS4END2]
 
 # North wires: turnaround, a BEL output, and two other ends.
 {4}N4BEG0,[S4END15|TOP_TO_BASE0|SS4END0|S2MID0]

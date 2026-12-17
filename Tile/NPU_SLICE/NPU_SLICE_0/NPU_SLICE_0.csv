@@ -29,7 +29,7 @@ JUMP,J_NS1_BEG,0,0,J_NS1_END,4,,,,,,,,,,,,,
 JUMP,NULL,0,0,GND,1,,,,,,,,,,,,,
 JUMP,NULL,0,0,VCC,1,,,,,,,,,,,,,
 # FIXME: ADD_AS_CUSTOM_PRIM is temporary fix until we have upstream Yosys support for these Bels
-SJUMP,BASE_TO_TOP,0,0,NULL,16,,,
+SJUMP,BASE_TO_TOP,0,0,NULL,22,,,
 SJUMP,NULL,0,0,TOP_TO_BASE,8,,,
 MATRIX,./NPU_SLICE_0_switch_matrix.list,,,,,,,,,,,,,,,,,
 EndTILE,,,,,,,,,,,,,,,,,,

@@ -4,6 +4,7 @@ module EXT_PMOD_0_switch_matrix
         parameter NoConfigBits=92
     )
     (
+        input  Ci0,
         input  N1END0,
         input  N1END1,
         input  N1END2,
@@ -56,7 +57,6 @@ module EXT_PMOD_0_switch_matrix
         input  NN4END13,
         input  NN4END14,
         input  NN4END15,
-        input  Ci0,
         output  S1BEG0,
         output  S1BEG1,
         output  S1BEG2,

@@ -1,0 +1,245 @@
+fabulous_generated_sha256: 794dd2a72ebd253a54252dc57cb6e2c9e9e24b675bc3f1692abf5a81a65027f1
+X0Y0:
+  EAST: []
+  NORTH:
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_FrameStrobe_O\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - NPU_QUANT_SHIFT_IN0
+    - NPU_QUANT_SHIFT_IN1
+    - NPU_QUANT_SHIFT_IN2
+    - NPU_QUANT_SHIFT_IN3
+    - NPU_QUANT_SHIFT_IN4
+    - NPU_QUANT_SHIFT_IN5
+    - NPU_QUANT_SHIFT_IN6
+    - NPU_QUANT_SHIFT_IN7
+    - NPU_QUANT_SHIFT_IN8
+    - NPU_QUANT_SHIFT_IN9
+    - NPU_QUANT_SHIFT_IN10
+    - NPU_QUANT_SHIFT_IN11
+    - NPU_QUANT_SHIFT_IN12
+    - NPU_QUANT_SHIFT_IN13
+    - NPU_QUANT_SHIFT_IN14
+    - NPU_QUANT_SHIFT_EN
+    - NPU_ARRAY_EN
+    - NPU_PSUM_SYSTOLIC_EN
+    - NPU_ACT_UNSIGNED
+    - NPU_WEIGHT_UNSIGNED
+    - NPU_ACT_INT_FOUR_EN
+    - NPU_PSUM_IN_SHIFT0
+    reverse_result: false
+    sort_mode: bus_major
+  SOUTH:
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_Ci
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_N1END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_N2MID\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_N2END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_N4END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_NN4END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_S1BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_S2BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_S2BEGb\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_S4BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_SS4BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_FrameStrobe\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  WEST:
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_UserCLK
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_FrameData\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+X1Y0:
+  EAST:
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X1Y0_UserCLKo
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X1Y0_FrameData_O\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  NORTH:
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X1Y0_FrameStrobe_O\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - NPU_QUANT_SHIFT_IN15
+    - NPU_QUANT_SHIFT_IN16
+    - NPU_QUANT_SHIFT_IN17
+    - NPU_QUANT_SHIFT_IN18
+    - NPU_QUANT_SHIFT_IN19
+    - NPU_QUANT_SHIFT_IN20
+    - NPU_QUANT_SHIFT_IN21
+    - NPU_QUANT_SHIFT_IN22
+    - NPU_QUANT_SHIFT_IN23
+    - NPU_QUANT_SHIFT_IN24
+    - NPU_QUANT_SHIFT_IN25
+    - NPU_QUANT_SHIFT_IN26
+    - NPU_QUANT_SHIFT_IN27
+    - NPU_QUANT_SHIFT_IN28
+    - NPU_QUANT_SHIFT_IN29
+    - NPU_PSUM_LUT_EN
+    - NPU_SWAP_WEIGHTS
+    - NPU_PSUM_SKEW_EN
+    - NPU_COMPUTE_BANK_SWAP
+    - NPU_PSUM_IN_SHIFT1
+    - NPU_PSUM_RDATA_MODE0
+    - NPU_PSUM_RDATA_MODE1
+    reverse_result: false
+    sort_mode: bus_major
+  SOUTH:
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X1Y0_Ci
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X1Y0_N1END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X1Y0_N2MID\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X1Y0_N2END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X1Y0_N4END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X1Y0_NN4END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X1Y0_S1BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X1Y0_S2BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X1Y0_S2BEGb\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X1Y0_S4BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X1Y0_SS4BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X1Y0_FrameStrobe\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  WEST: []
