@@ -37,8 +37,8 @@ pdk::ihp-sg13cmos5l:
   - dir::../../../FLUT51PSDM-LIB/common/FLUT51PSDM_architecture.v
   - dir::../../../FLUT51PSDM-LIB/common/MUX8LUT_frame_config_mux.v
   - dir::../../../../Fabric/models_pack.v
-  # Frame-bit order chosen from the placement (rounds up to global placement, defaults), written to the csv.
-  FABULOUS_CONFIGMEM_REMAP: true
+  # Frame-bit order fixed: the tracked csv was chosen by the remap rounds and routes clean at this width.
+  FABULOUS_CONFIGMEM_REMAP: false
   # Strong drivers on the long-wire BEG ports.
   FABULOUS_SYNTH_RECIPE_OPTIONS:
     port_buffer_cells: '*1BEG*=sg13cmos5l_buf_4;*2BEG*=sg13cmos5l_buf_4;*BEG*=sg13cmos5l_buf_2'

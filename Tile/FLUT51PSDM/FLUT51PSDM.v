@@ -5,10 +5,11 @@ module FLUT51PSDM
 `endif
         parameter MaxFramesPerCol=20,
         parameter FrameBitsPerRow=32,
-        parameter NoConfigBits=1080
+        parameter NoConfigBits=1096
     )
     (
  //N
+        output  [0:0] Co,        //TilePort({N} OUTPUT Co[0:0])
         output  [3:0] N1BEG,        //TilePort({N} OUTPUT N1BEG[3:0])
         output  [7:0] N2BEG,        //TilePort({N} OUTPUT N2BEG[7:0])
         output  [7:0] N2BEGb,        //TilePort({N} OUTPUT N2BEGb[7:0])
@@ -19,30 +20,30 @@ module FLUT51PSDM
         input  [7:0] S2END,        //TilePort({N} INPUT S2END[7:0])
         input  [15:0] S4END,        //TilePort({N} INPUT S4END[3:0])
         input  [15:0] SS4END,        //TilePort({N} INPUT SS4END[3:0])
-        output  [0:0] Co,        //TilePort({N} OUTPUT Co[0:0])
  //E
         output  [3:0] E1BEG,        //TilePort({E} OUTPUT E1BEG[3:0])
         output  [7:0] E2BEG,        //TilePort({E} OUTPUT E2BEG[7:0])
         output  [7:0] E2BEGb,        //TilePort({E} OUTPUT E2BEGb[7:0])
-        output  [15:0] EE4BEG,        //TilePort({E} OUTPUT EE4BEG[3:0])
         output  [11:0] E6BEG,        //TilePort({E} OUTPUT E6BEG[1:0])
+        output  [15:0] EE4BEG,        //TilePort({E} OUTPUT EE4BEG[3:0])
         input  [3:0] W1END,        //TilePort({E} INPUT W1END[3:0])
         input  [7:0] W2MID,        //TilePort({E} INPUT W2MID[7:0])
         input  [7:0] W2END,        //TilePort({E} INPUT W2END[7:0])
-        input  [15:0] WW4END,        //TilePort({E} INPUT WW4END[3:0])
         input  [11:0] W6END,        //TilePort({E} INPUT W6END[1:0])
+        input  [15:0] WW4END,        //TilePort({E} INPUT WW4END[3:0])
  //W
         input  [3:0] E1END,        //TilePort({W} INPUT E1END[3:0])
         input  [7:0] E2MID,        //TilePort({W} INPUT E2MID[7:0])
         input  [7:0] E2END,        //TilePort({W} INPUT E2END[7:0])
-        input  [15:0] EE4END,        //TilePort({W} INPUT EE4END[3:0])
         input  [11:0] E6END,        //TilePort({W} INPUT E6END[1:0])
+        input  [15:0] EE4END,        //TilePort({W} INPUT EE4END[3:0])
         output  [3:0] W1BEG,        //TilePort({W} OUTPUT W1BEG[3:0])
         output  [7:0] W2BEG,        //TilePort({W} OUTPUT W2BEG[7:0])
         output  [7:0] W2BEGb,        //TilePort({W} OUTPUT W2BEGb[7:0])
-        output  [15:0] WW4BEG,        //TilePort({W} OUTPUT WW4BEG[3:0])
         output  [11:0] W6BEG,        //TilePort({W} OUTPUT W6BEG[1:0])
+        output  [15:0] WW4BEG,        //TilePort({W} OUTPUT WW4BEG[3:0])
  //S
+        input  [0:0] Ci,        //TilePort({S} INPUT Ci[0:0])
         input  [3:0] N1END,        //TilePort({S} INPUT N1END[3:0])
         input  [7:0] N2MID,        //TilePort({S} INPUT N2MID[7:0])
         input  [7:0] N2END,        //TilePort({S} INPUT N2END[7:0])
@@ -53,7 +54,6 @@ module FLUT51PSDM
         output  [7:0] S2BEGb,        //TilePort({S} OUTPUT S2BEGb[7:0])
         output  [15:0] S4BEG,        //TilePort({S} OUTPUT S4BEG[3:0])
         output  [15:0] SS4BEG,        //TilePort({S} OUTPUT SS4BEG[3:0])
-        input  [0:0] Ci,        //TilePort({S} INPUT Ci[0:0])
     //Tile IO ports from BELs
         input  UserCLK,
         output  UserCLKo,
@@ -194,13 +194,13 @@ wire M_AD;
 wire M_AH;
 wire M_EF;
  //Jump wires
-wire[8-1:0] JN2BEG;
+wire[64-1:0] HBEG;
 wire[8-1:0] JE2BEG;
+wire[8-1:0] JN2BEG;
 wire[8-1:0] JS2BEG;
 wire[8-1:0] JW2BEG;
-wire[1-1:0] J_SR_BEG;
 wire[1-1:0] J_EN_BEG;
-wire[64-1:0] HBEG;
+wire[1-1:0] J_SR_BEG;
 wire[16-1:0] OSELBEG;
  //internal configuration data signal to daisy-chain all BELs (if any and in the order they are listed in the fabric.csv)
 wire[NoConfigBits-1:0] ConfigBits;
@@ -215,18 +215,18 @@ wire[15:0] N4END_i;
 wire[11:0] N4BEG_i;
 wire[15:0] NN4END_i;
 wire[11:0] NN4BEG_i;
-wire[15:0] EE4END_i;
-wire[11:0] EE4BEG_i;
 wire[11:0] E6END_i;
 wire[9:0] E6BEG_i;
+wire[15:0] EE4END_i;
+wire[11:0] EE4BEG_i;
 wire[15:0] S4END_i;
 wire[11:0] S4BEG_i;
 wire[15:0] SS4END_i;
 wire[11:0] SS4BEG_i;
-wire[15:0] WW4END_i;
-wire[11:0] WW4BEG_i;
 wire[11:0] W6END_i;
 wire[9:0] W6BEG_i;
+wire[15:0] WW4END_i;
+wire[11:0] WW4BEG_i;
 
 assign FrameData_O_i = FrameData_i;
 
@@ -996,6 +996,108 @@ my_buf NN4BEG_outbuf_11 (
     .X(NN4BEG[11])
 );
 
+assign E6BEG_i[11-2:0] = E6END_i[11:2];
+
+my_buf E6END_inbuf_0 (
+    .A(E6END[2]),
+    .X(E6END_i[2])
+);
+
+my_buf E6END_inbuf_1 (
+    .A(E6END[3]),
+    .X(E6END_i[3])
+);
+
+my_buf E6END_inbuf_2 (
+    .A(E6END[4]),
+    .X(E6END_i[4])
+);
+
+my_buf E6END_inbuf_3 (
+    .A(E6END[5]),
+    .X(E6END_i[5])
+);
+
+my_buf E6END_inbuf_4 (
+    .A(E6END[6]),
+    .X(E6END_i[6])
+);
+
+my_buf E6END_inbuf_5 (
+    .A(E6END[7]),
+    .X(E6END_i[7])
+);
+
+my_buf E6END_inbuf_6 (
+    .A(E6END[8]),
+    .X(E6END_i[8])
+);
+
+my_buf E6END_inbuf_7 (
+    .A(E6END[9]),
+    .X(E6END_i[9])
+);
+
+my_buf E6END_inbuf_8 (
+    .A(E6END[10]),
+    .X(E6END_i[10])
+);
+
+my_buf E6END_inbuf_9 (
+    .A(E6END[11]),
+    .X(E6END_i[11])
+);
+
+my_buf E6BEG_outbuf_0 (
+    .A(E6BEG_i[0]),
+    .X(E6BEG[0])
+);
+
+my_buf E6BEG_outbuf_1 (
+    .A(E6BEG_i[1]),
+    .X(E6BEG[1])
+);
+
+my_buf E6BEG_outbuf_2 (
+    .A(E6BEG_i[2]),
+    .X(E6BEG[2])
+);
+
+my_buf E6BEG_outbuf_3 (
+    .A(E6BEG_i[3]),
+    .X(E6BEG[3])
+);
+
+my_buf E6BEG_outbuf_4 (
+    .A(E6BEG_i[4]),
+    .X(E6BEG[4])
+);
+
+my_buf E6BEG_outbuf_5 (
+    .A(E6BEG_i[5]),
+    .X(E6BEG[5])
+);
+
+my_buf E6BEG_outbuf_6 (
+    .A(E6BEG_i[6]),
+    .X(E6BEG[6])
+);
+
+my_buf E6BEG_outbuf_7 (
+    .A(E6BEG_i[7]),
+    .X(E6BEG[7])
+);
+
+my_buf E6BEG_outbuf_8 (
+    .A(E6BEG_i[8]),
+    .X(E6BEG[8])
+);
+
+my_buf E6BEG_outbuf_9 (
+    .A(E6BEG_i[9]),
+    .X(E6BEG[9])
+);
+
 assign EE4BEG_i[15-4:0] = EE4END_i[15:4];
 
 my_buf EE4END_inbuf_0 (
@@ -1116,108 +1218,6 @@ my_buf EE4BEG_outbuf_10 (
 my_buf EE4BEG_outbuf_11 (
     .A(EE4BEG_i[11]),
     .X(EE4BEG[11])
-);
-
-assign E6BEG_i[11-2:0] = E6END_i[11:2];
-
-my_buf E6END_inbuf_0 (
-    .A(E6END[2]),
-    .X(E6END_i[2])
-);
-
-my_buf E6END_inbuf_1 (
-    .A(E6END[3]),
-    .X(E6END_i[3])
-);
-
-my_buf E6END_inbuf_2 (
-    .A(E6END[4]),
-    .X(E6END_i[4])
-);
-
-my_buf E6END_inbuf_3 (
-    .A(E6END[5]),
-    .X(E6END_i[5])
-);
-
-my_buf E6END_inbuf_4 (
-    .A(E6END[6]),
-    .X(E6END_i[6])
-);
-
-my_buf E6END_inbuf_5 (
-    .A(E6END[7]),
-    .X(E6END_i[7])
-);
-
-my_buf E6END_inbuf_6 (
-    .A(E6END[8]),
-    .X(E6END_i[8])
-);
-
-my_buf E6END_inbuf_7 (
-    .A(E6END[9]),
-    .X(E6END_i[9])
-);
-
-my_buf E6END_inbuf_8 (
-    .A(E6END[10]),
-    .X(E6END_i[10])
-);
-
-my_buf E6END_inbuf_9 (
-    .A(E6END[11]),
-    .X(E6END_i[11])
-);
-
-my_buf E6BEG_outbuf_0 (
-    .A(E6BEG_i[0]),
-    .X(E6BEG[0])
-);
-
-my_buf E6BEG_outbuf_1 (
-    .A(E6BEG_i[1]),
-    .X(E6BEG[1])
-);
-
-my_buf E6BEG_outbuf_2 (
-    .A(E6BEG_i[2]),
-    .X(E6BEG[2])
-);
-
-my_buf E6BEG_outbuf_3 (
-    .A(E6BEG_i[3]),
-    .X(E6BEG[3])
-);
-
-my_buf E6BEG_outbuf_4 (
-    .A(E6BEG_i[4]),
-    .X(E6BEG[4])
-);
-
-my_buf E6BEG_outbuf_5 (
-    .A(E6BEG_i[5]),
-    .X(E6BEG[5])
-);
-
-my_buf E6BEG_outbuf_6 (
-    .A(E6BEG_i[6]),
-    .X(E6BEG[6])
-);
-
-my_buf E6BEG_outbuf_7 (
-    .A(E6BEG_i[7]),
-    .X(E6BEG[7])
-);
-
-my_buf E6BEG_outbuf_8 (
-    .A(E6BEG_i[8]),
-    .X(E6BEG[8])
-);
-
-my_buf E6BEG_outbuf_9 (
-    .A(E6BEG_i[9]),
-    .X(E6BEG[9])
 );
 
 assign S4BEG_i[15-4:0] = S4END_i[15:4];
@@ -1464,6 +1464,108 @@ my_buf SS4BEG_outbuf_11 (
     .X(SS4BEG[11])
 );
 
+assign W6BEG_i[11-2:0] = W6END_i[11:2];
+
+my_buf W6END_inbuf_0 (
+    .A(W6END[2]),
+    .X(W6END_i[2])
+);
+
+my_buf W6END_inbuf_1 (
+    .A(W6END[3]),
+    .X(W6END_i[3])
+);
+
+my_buf W6END_inbuf_2 (
+    .A(W6END[4]),
+    .X(W6END_i[4])
+);
+
+my_buf W6END_inbuf_3 (
+    .A(W6END[5]),
+    .X(W6END_i[5])
+);
+
+my_buf W6END_inbuf_4 (
+    .A(W6END[6]),
+    .X(W6END_i[6])
+);
+
+my_buf W6END_inbuf_5 (
+    .A(W6END[7]),
+    .X(W6END_i[7])
+);
+
+my_buf W6END_inbuf_6 (
+    .A(W6END[8]),
+    .X(W6END_i[8])
+);
+
+my_buf W6END_inbuf_7 (
+    .A(W6END[9]),
+    .X(W6END_i[9])
+);
+
+my_buf W6END_inbuf_8 (
+    .A(W6END[10]),
+    .X(W6END_i[10])
+);
+
+my_buf W6END_inbuf_9 (
+    .A(W6END[11]),
+    .X(W6END_i[11])
+);
+
+my_buf W6BEG_outbuf_0 (
+    .A(W6BEG_i[0]),
+    .X(W6BEG[0])
+);
+
+my_buf W6BEG_outbuf_1 (
+    .A(W6BEG_i[1]),
+    .X(W6BEG[1])
+);
+
+my_buf W6BEG_outbuf_2 (
+    .A(W6BEG_i[2]),
+    .X(W6BEG[2])
+);
+
+my_buf W6BEG_outbuf_3 (
+    .A(W6BEG_i[3]),
+    .X(W6BEG[3])
+);
+
+my_buf W6BEG_outbuf_4 (
+    .A(W6BEG_i[4]),
+    .X(W6BEG[4])
+);
+
+my_buf W6BEG_outbuf_5 (
+    .A(W6BEG_i[5]),
+    .X(W6BEG[5])
+);
+
+my_buf W6BEG_outbuf_6 (
+    .A(W6BEG_i[6]),
+    .X(W6BEG[6])
+);
+
+my_buf W6BEG_outbuf_7 (
+    .A(W6BEG_i[7]),
+    .X(W6BEG[7])
+);
+
+my_buf W6BEG_outbuf_8 (
+    .A(W6BEG_i[8]),
+    .X(W6BEG[8])
+);
+
+my_buf W6BEG_outbuf_9 (
+    .A(W6BEG_i[9]),
+    .X(W6BEG[9])
+);
+
 assign WW4BEG_i[15-4:0] = WW4END_i[15:4];
 
 my_buf WW4END_inbuf_0 (
@@ -1586,108 +1688,6 @@ my_buf WW4BEG_outbuf_11 (
     .X(WW4BEG[11])
 );
 
-assign W6BEG_i[11-2:0] = W6END_i[11:2];
-
-my_buf W6END_inbuf_0 (
-    .A(W6END[2]),
-    .X(W6END_i[2])
-);
-
-my_buf W6END_inbuf_1 (
-    .A(W6END[3]),
-    .X(W6END_i[3])
-);
-
-my_buf W6END_inbuf_2 (
-    .A(W6END[4]),
-    .X(W6END_i[4])
-);
-
-my_buf W6END_inbuf_3 (
-    .A(W6END[5]),
-    .X(W6END_i[5])
-);
-
-my_buf W6END_inbuf_4 (
-    .A(W6END[6]),
-    .X(W6END_i[6])
-);
-
-my_buf W6END_inbuf_5 (
-    .A(W6END[7]),
-    .X(W6END_i[7])
-);
-
-my_buf W6END_inbuf_6 (
-    .A(W6END[8]),
-    .X(W6END_i[8])
-);
-
-my_buf W6END_inbuf_7 (
-    .A(W6END[9]),
-    .X(W6END_i[9])
-);
-
-my_buf W6END_inbuf_8 (
-    .A(W6END[10]),
-    .X(W6END_i[10])
-);
-
-my_buf W6END_inbuf_9 (
-    .A(W6END[11]),
-    .X(W6END_i[11])
-);
-
-my_buf W6BEG_outbuf_0 (
-    .A(W6BEG_i[0]),
-    .X(W6BEG[0])
-);
-
-my_buf W6BEG_outbuf_1 (
-    .A(W6BEG_i[1]),
-    .X(W6BEG[1])
-);
-
-my_buf W6BEG_outbuf_2 (
-    .A(W6BEG_i[2]),
-    .X(W6BEG[2])
-);
-
-my_buf W6BEG_outbuf_3 (
-    .A(W6BEG_i[3]),
-    .X(W6BEG[3])
-);
-
-my_buf W6BEG_outbuf_4 (
-    .A(W6BEG_i[4]),
-    .X(W6BEG[4])
-);
-
-my_buf W6BEG_outbuf_5 (
-    .A(W6BEG_i[5]),
-    .X(W6BEG[5])
-);
-
-my_buf W6BEG_outbuf_6 (
-    .A(W6BEG_i[6]),
-    .X(W6BEG[6])
-);
-
-my_buf W6BEG_outbuf_7 (
-    .A(W6BEG_i[7]),
-    .X(W6BEG[7])
-);
-
-my_buf W6BEG_outbuf_8 (
-    .A(W6BEG_i[8]),
-    .X(W6BEG[8])
-);
-
-my_buf W6BEG_outbuf_9 (
-    .A(W6BEG_i[9]),
-    .X(W6BEG[9])
-);
-
 clk_buf inst_clk_buf (
     .A(UserCLK),
     .X(UserCLKo)
@@ -1727,7 +1727,7 @@ FLUT51PSDM_architecture Inst_LA_FLUT51PSDM_architecture (
     .AQ5(LA_AQ5),
     .Co(LA_Co),
     .UserCLK(UserCLK),
-    .ConfigBits(ConfigBits[42-1:0])
+    .ConfigBits(ConfigBits[44-1:0])
 );
 
 FLUT51PSDM_architecture Inst_LB_FLUT51PSDM_architecture (
@@ -1746,7 +1746,7 @@ FLUT51PSDM_architecture Inst_LB_FLUT51PSDM_architecture (
     .AQ5(LB_AQ5),
     .Co(LB_Co),
     .UserCLK(UserCLK),
-    .ConfigBits(ConfigBits[84-1:42])
+    .ConfigBits(ConfigBits[88-1:44])
 );
 
 FLUT51PSDM_architecture Inst_LC_FLUT51PSDM_architecture (
@@ -1765,7 +1765,7 @@ FLUT51PSDM_architecture Inst_LC_FLUT51PSDM_architecture (
     .AQ5(LC_AQ5),
     .Co(LC_Co),
     .UserCLK(UserCLK),
-    .ConfigBits(ConfigBits[126-1:84])
+    .ConfigBits(ConfigBits[132-1:88])
 );
 
 FLUT51PSDM_architecture Inst_LD_FLUT51PSDM_architecture (
@@ -1784,7 +1784,7 @@ FLUT51PSDM_architecture Inst_LD_FLUT51PSDM_architecture (
     .AQ5(LD_AQ5),
     .Co(LD_Co),
     .UserCLK(UserCLK),
-    .ConfigBits(ConfigBits[168-1:126])
+    .ConfigBits(ConfigBits[176-1:132])
 );
 
 FLUT51PSDM_architecture Inst_LE_FLUT51PSDM_architecture (
@@ -1803,7 +1803,7 @@ FLUT51PSDM_architecture Inst_LE_FLUT51PSDM_architecture (
     .AQ5(LE_AQ5),
     .Co(LE_Co),
     .UserCLK(UserCLK),
-    .ConfigBits(ConfigBits[210-1:168])
+    .ConfigBits(ConfigBits[220-1:176])
 );
 
 FLUT51PSDM_architecture Inst_LF_FLUT51PSDM_architecture (
@@ -1822,7 +1822,7 @@ FLUT51PSDM_architecture Inst_LF_FLUT51PSDM_architecture (
     .AQ5(LF_AQ5),
     .Co(LF_Co),
     .UserCLK(UserCLK),
-    .ConfigBits(ConfigBits[252-1:210])
+    .ConfigBits(ConfigBits[264-1:220])
 );
 
 FLUT51PSDM_architecture Inst_LG_FLUT51PSDM_architecture (
@@ -1841,7 +1841,7 @@ FLUT51PSDM_architecture Inst_LG_FLUT51PSDM_architecture (
     .AQ5(LG_AQ5),
     .Co(LG_Co),
     .UserCLK(UserCLK),
-    .ConfigBits(ConfigBits[294-1:252])
+    .ConfigBits(ConfigBits[308-1:264])
 );
 
 FLUT51PSDM_architecture Inst_LH_FLUT51PSDM_architecture (
@@ -1860,7 +1860,7 @@ FLUT51PSDM_architecture Inst_LH_FLUT51PSDM_architecture (
     .AQ5(LH_AQ5),
     .Co(LH_Co),
     .UserCLK(UserCLK),
-    .ConfigBits(ConfigBits[336-1:294])
+    .ConfigBits(ConfigBits[352-1:308])
 );
 
 MUX8LUT_frame_config_mux Inst_MUX8LUT_frame_config_mux (
@@ -1877,10 +1877,11 @@ MUX8LUT_frame_config_mux Inst_MUX8LUT_frame_config_mux (
     .M_AD(M_AD),
     .M_AH(M_AH),
     .M_EF(M_EF),
-    .ConfigBits(ConfigBits[338-1:336])
+    .ConfigBits(ConfigBits[354-1:352])
 );
 
 FLUT51PSDM_switch_matrix Inst_FLUT51PSDM_switch_matrix (
+    .Ci0(Ci[0]),
     .N1END0(N1END[0]),
     .N1END1(N1END[1]),
     .N1END2(N1END[2]),
@@ -1929,12 +1930,12 @@ FLUT51PSDM_switch_matrix Inst_FLUT51PSDM_switch_matrix (
     .E2END5(E2END[5]),
     .E2END6(E2END[6]),
     .E2END7(E2END[7]),
+    .E6END0(E6END[0]),
+    .E6END1(E6END[1]),
     .EE4END0(EE4END[0]),
     .EE4END1(EE4END[1]),
     .EE4END2(EE4END[2]),
     .EE4END3(EE4END[3]),
-    .E6END0(E6END[0]),
-    .E6END1(E6END[1]),
     .S1END0(S1END[0]),
     .S1END1(S1END[1]),
     .S1END2(S1END[2]),
@@ -1983,13 +1984,12 @@ FLUT51PSDM_switch_matrix Inst_FLUT51PSDM_switch_matrix (
     .W2END5(W2END[5]),
     .W2END6(W2END[6]),
     .W2END7(W2END[7]),
+    .W6END0(W6END[0]),
+    .W6END1(W6END[1]),
     .WW4END0(WW4END[0]),
     .WW4END1(WW4END[1]),
     .WW4END2(WW4END[2]),
     .WW4END3(WW4END[3]),
-    .W6END0(W6END[0]),
-    .W6END1(W6END[1]),
-    .Ci0(Ci[0]),
     .LA_AY4(LA_AY4),
     .LA_AQ4(LA_AQ4),
     .LA_AY5(LA_AY5),
@@ -2034,40 +2034,6 @@ FLUT51PSDM_switch_matrix Inst_FLUT51PSDM_switch_matrix (
     .M_AD(M_AD),
     .M_AH(M_AH),
     .M_EF(M_EF),
-    .JN2END0(JN2BEG[0]),
-    .JN2END1(JN2BEG[1]),
-    .JN2END2(JN2BEG[2]),
-    .JN2END3(JN2BEG[3]),
-    .JN2END4(JN2BEG[4]),
-    .JN2END5(JN2BEG[5]),
-    .JN2END6(JN2BEG[6]),
-    .JN2END7(JN2BEG[7]),
-    .JE2END0(JE2BEG[0]),
-    .JE2END1(JE2BEG[1]),
-    .JE2END2(JE2BEG[2]),
-    .JE2END3(JE2BEG[3]),
-    .JE2END4(JE2BEG[4]),
-    .JE2END5(JE2BEG[5]),
-    .JE2END6(JE2BEG[6]),
-    .JE2END7(JE2BEG[7]),
-    .JS2END0(JS2BEG[0]),
-    .JS2END1(JS2BEG[1]),
-    .JS2END2(JS2BEG[2]),
-    .JS2END3(JS2BEG[3]),
-    .JS2END4(JS2BEG[4]),
-    .JS2END5(JS2BEG[5]),
-    .JS2END6(JS2BEG[6]),
-    .JS2END7(JS2BEG[7]),
-    .JW2END0(JW2BEG[0]),
-    .JW2END1(JW2BEG[1]),
-    .JW2END2(JW2BEG[2]),
-    .JW2END3(JW2BEG[3]),
-    .JW2END4(JW2BEG[4]),
-    .JW2END5(JW2BEG[5]),
-    .JW2END6(JW2BEG[6]),
-    .JW2END7(JW2BEG[7]),
-    .J_SR_END0(J_SR_BEG[0]),
-    .J_EN_END0(J_EN_BEG[0]),
     .HEND0(HBEG[0]),
     .HEND1(HBEG[1]),
     .HEND2(HBEG[2]),
@@ -2132,6 +2098,40 @@ FLUT51PSDM_switch_matrix Inst_FLUT51PSDM_switch_matrix (
     .HEND61(HBEG[61]),
     .HEND62(HBEG[62]),
     .HEND63(HBEG[63]),
+    .JE2END0(JE2BEG[0]),
+    .JE2END1(JE2BEG[1]),
+    .JE2END2(JE2BEG[2]),
+    .JE2END3(JE2BEG[3]),
+    .JE2END4(JE2BEG[4]),
+    .JE2END5(JE2BEG[5]),
+    .JE2END6(JE2BEG[6]),
+    .JE2END7(JE2BEG[7]),
+    .JN2END0(JN2BEG[0]),
+    .JN2END1(JN2BEG[1]),
+    .JN2END2(JN2BEG[2]),
+    .JN2END3(JN2BEG[3]),
+    .JN2END4(JN2BEG[4]),
+    .JN2END5(JN2BEG[5]),
+    .JN2END6(JN2BEG[6]),
+    .JN2END7(JN2BEG[7]),
+    .JS2END0(JS2BEG[0]),
+    .JS2END1(JS2BEG[1]),
+    .JS2END2(JS2BEG[2]),
+    .JS2END3(JS2BEG[3]),
+    .JS2END4(JS2BEG[4]),
+    .JS2END5(JS2BEG[5]),
+    .JS2END6(JS2BEG[6]),
+    .JS2END7(JS2BEG[7]),
+    .JW2END0(JW2BEG[0]),
+    .JW2END1(JW2BEG[1]),
+    .JW2END2(JW2BEG[2]),
+    .JW2END3(JW2BEG[3]),
+    .JW2END4(JW2BEG[4]),
+    .JW2END5(JW2BEG[5]),
+    .JW2END6(JW2BEG[6]),
+    .JW2END7(JW2BEG[7]),
+    .J_EN_END0(J_EN_BEG[0]),
+    .J_SR_END0(J_SR_BEG[0]),
     .OSELEND0(OSELBEG[0]),
     .OSELEND1(OSELBEG[1]),
     .OSELEND2(OSELBEG[2]),
@@ -2148,6 +2148,7 @@ FLUT51PSDM_switch_matrix Inst_FLUT51PSDM_switch_matrix (
     .OSELEND13(OSELBEG[13]),
     .OSELEND14(OSELBEG[14]),
     .OSELEND15(OSELBEG[15]),
+    .Co0(Co[0]),
     .N1BEG0(N1BEG[0]),
     .N1BEG1(N1BEG[1]),
     .N1BEG2(N1BEG[2]),
@@ -2196,12 +2197,12 @@ FLUT51PSDM_switch_matrix Inst_FLUT51PSDM_switch_matrix (
     .E2BEGb5(E2BEGb[5]),
     .E2BEGb6(E2BEGb[6]),
     .E2BEGb7(E2BEGb[7]),
+    .E6BEG0(E6BEG[10]),
+    .E6BEG1(E6BEG[11]),
     .EE4BEG0(EE4BEG[12]),
     .EE4BEG1(EE4BEG[13]),
     .EE4BEG2(EE4BEG[14]),
     .EE4BEG3(EE4BEG[15]),
-    .E6BEG0(E6BEG[10]),
-    .E6BEG1(E6BEG[11]),
     .S1BEG0(S1BEG[0]),
     .S1BEG1(S1BEG[1]),
     .S1BEG2(S1BEG[2]),
@@ -2250,13 +2251,12 @@ FLUT51PSDM_switch_matrix Inst_FLUT51PSDM_switch_matrix (
     .W2BEGb5(W2BEGb[5]),
     .W2BEGb6(W2BEGb[6]),
     .W2BEGb7(W2BEGb[7]),
+    .W6BEG0(W6BEG[10]),
+    .W6BEG1(W6BEG[11]),
     .WW4BEG0(WW4BEG[12]),
     .WW4BEG1(WW4BEG[13]),
     .WW4BEG2(WW4BEG[14]),
     .WW4BEG3(WW4BEG[15]),
-    .W6BEG0(W6BEG[10]),
-    .W6BEG1(W6BEG[11]),
-    .Co0(Co[0]),
     .LA_A0(LA_A0),
     .LA_A1(LA_A1),
     .LA_A2(LA_A2),
@@ -2341,40 +2341,6 @@ FLUT51PSDM_switch_matrix Inst_FLUT51PSDM_switch_matrix (
     .S1(S1),
     .S2(S2),
     .S3(S3),
-    .JN2BEG0(JN2BEG[0]),
-    .JN2BEG1(JN2BEG[1]),
-    .JN2BEG2(JN2BEG[2]),
-    .JN2BEG3(JN2BEG[3]),
-    .JN2BEG4(JN2BEG[4]),
-    .JN2BEG5(JN2BEG[5]),
-    .JN2BEG6(JN2BEG[6]),
-    .JN2BEG7(JN2BEG[7]),
-    .JE2BEG0(JE2BEG[0]),
-    .JE2BEG1(JE2BEG[1]),
-    .JE2BEG2(JE2BEG[2]),
-    .JE2BEG3(JE2BEG[3]),
-    .JE2BEG4(JE2BEG[4]),
-    .JE2BEG5(JE2BEG[5]),
-    .JE2BEG6(JE2BEG[6]),
-    .JE2BEG7(JE2BEG[7]),
-    .JS2BEG0(JS2BEG[0]),
-    .JS2BEG1(JS2BEG[1]),
-    .JS2BEG2(JS2BEG[2]),
-    .JS2BEG3(JS2BEG[3]),
-    .JS2BEG4(JS2BEG[4]),
-    .JS2BEG5(JS2BEG[5]),
-    .JS2BEG6(JS2BEG[6]),
-    .JS2BEG7(JS2BEG[7]),
-    .JW2BEG0(JW2BEG[0]),
-    .JW2BEG1(JW2BEG[1]),
-    .JW2BEG2(JW2BEG[2]),
-    .JW2BEG3(JW2BEG[3]),
-    .JW2BEG4(JW2BEG[4]),
-    .JW2BEG5(JW2BEG[5]),
-    .JW2BEG6(JW2BEG[6]),
-    .JW2BEG7(JW2BEG[7]),
-    .J_SR_BEG0(J_SR_BEG[0]),
-    .J_EN_BEG0(J_EN_BEG[0]),
     .HBEG0(HBEG[0]),
     .HBEG1(HBEG[1]),
     .HBEG2(HBEG[2]),
@@ -2439,6 +2405,40 @@ FLUT51PSDM_switch_matrix Inst_FLUT51PSDM_switch_matrix (
     .HBEG61(HBEG[61]),
     .HBEG62(HBEG[62]),
     .HBEG63(HBEG[63]),
+    .JE2BEG0(JE2BEG[0]),
+    .JE2BEG1(JE2BEG[1]),
+    .JE2BEG2(JE2BEG[2]),
+    .JE2BEG3(JE2BEG[3]),
+    .JE2BEG4(JE2BEG[4]),
+    .JE2BEG5(JE2BEG[5]),
+    .JE2BEG6(JE2BEG[6]),
+    .JE2BEG7(JE2BEG[7]),
+    .JN2BEG0(JN2BEG[0]),
+    .JN2BEG1(JN2BEG[1]),
+    .JN2BEG2(JN2BEG[2]),
+    .JN2BEG3(JN2BEG[3]),
+    .JN2BEG4(JN2BEG[4]),
+    .JN2BEG5(JN2BEG[5]),
+    .JN2BEG6(JN2BEG[6]),
+    .JN2BEG7(JN2BEG[7]),
+    .JS2BEG0(JS2BEG[0]),
+    .JS2BEG1(JS2BEG[1]),
+    .JS2BEG2(JS2BEG[2]),
+    .JS2BEG3(JS2BEG[3]),
+    .JS2BEG4(JS2BEG[4]),
+    .JS2BEG5(JS2BEG[5]),
+    .JS2BEG6(JS2BEG[6]),
+    .JS2BEG7(JS2BEG[7]),
+    .JW2BEG0(JW2BEG[0]),
+    .JW2BEG1(JW2BEG[1]),
+    .JW2BEG2(JW2BEG[2]),
+    .JW2BEG3(JW2BEG[3]),
+    .JW2BEG4(JW2BEG[4]),
+    .JW2BEG5(JW2BEG[5]),
+    .JW2BEG6(JW2BEG[6]),
+    .JW2BEG7(JW2BEG[7]),
+    .J_EN_BEG0(J_EN_BEG[0]),
+    .J_SR_BEG0(J_SR_BEG[0]),
     .OSELBEG0(OSELBEG[0]),
     .OSELBEG1(OSELBEG[1]),
     .OSELBEG2(OSELBEG[2]),
@@ -2455,8 +2455,8 @@ FLUT51PSDM_switch_matrix Inst_FLUT51PSDM_switch_matrix (
     .OSELBEG13(OSELBEG[13]),
     .OSELBEG14(OSELBEG[14]),
     .OSELBEG15(OSELBEG[15]),
-    .ConfigBits(ConfigBits[1080-1:338]),
-    .ConfigBits_N(ConfigBits_N[1080-1:338])
+    .ConfigBits(ConfigBits[1096-1:354]),
+    .ConfigBits_N(ConfigBits_N[1096-1:354])
 );
 
 endmodule
