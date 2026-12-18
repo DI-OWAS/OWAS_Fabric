@@ -2,7 +2,7 @@
 `default_nettype none
 
 // FLUT logic test: registered logic in the FLUTs between the pads of the
-// EXT_PMOD_BEL at its master tile (no config bits set in the BEL).
+// EXT_PMOD_BEL at its master tile, pad directions from the logic (DYNAMIC_OE_EN).
 module flut_logic_top;
     wire       clk;
     wire [7:0] fab_i, fab_o, fab_oe;
@@ -11,7 +11,7 @@ module flut_logic_top;
 
     flut_logic logic_i (.clk(clk), .fab_i(fab_i), .fab_o(fab_o), .fab_oe(fab_oe));
 
-    (* keep, BEL="X2Y0.A" *) EXT_PMOD_BEL pmod_i (
+    (* keep, BEL="X2Y0.A" *) EXT_PMOD_BEL #(.DYNAMIC_OE_EN(1)) pmod_i (
         .FAB_PMOD_I0(fab_i[0]),
         .FAB_PMOD_I1(fab_i[1]),
         .FAB_PMOD_I2(fab_i[2]),
