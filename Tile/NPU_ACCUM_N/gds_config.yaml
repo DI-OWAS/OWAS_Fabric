@@ -5,7 +5,6 @@ pdk::ihp-sg13cmos5l:
   CLOCK_PORT: [Tile_X0Y0_UserCLK]
   PNR_SDC_FILE: dir::../../../include/supertile_clk.sdc
   SIGNOFF_SDC_FILE: dir::../../../include/supertile_clk.sdc
-  GRT_ANTENNA_REPAIR_ITERS: 0
   RT_MAX_LAYER: TopMetal1
   RUN_CTS: false
   DRT_ANTENNA_REPAIR_ITERS: 20
