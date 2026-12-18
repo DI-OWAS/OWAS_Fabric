@@ -16,3 +16,4 @@ eFPGA_geometry.csv
 
 __pycache__/
 *.pyc
+Fabric/*.json
