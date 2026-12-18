@@ -67,7 +67,6 @@ pdk::ihp-sg13cmos5l:
   # Clock leaf buffers under the clock strip, clock routed on Metal4 and up with a leaf NDR.
   FABULOUS_CLOCK_BUFFER_PATTERNS:
   - '*clk_leaf_buf*'
-  FABULOUS_CLOCK_BUFFER_AT_SINK_CENTROID: true
   FABULOUS_CLOCK_BUFFER_POWER_CLEARANCE: 1
   FABULOUS_CLOCK_LEAF_GROUP_BY: name
   FABULOUS_CLOCK_PASS_OUTPUTS:
