@@ -72,11 +72,10 @@ def library_priority(path: str) -> int:
     raise ValueError(f"Unsupported synthesis library {match[1]}")
 
 
-# Options from FABULOUS_SYNTH_RECIPE_OPTIONS (strings); set in synthesize(), defaults keep
-# the established recipe: direct_port_drive=false, tie_singleton=false (true: one tie cell per
-# polarity; data: like true, but asynchronous set/reset pins keep their own tie cell), mux4_cost=210,
-# mux2_cost=100, port_buffer_cells="" (see resize_port_buffers).
+# Options from FABULOUS_SYNTH_RECIPE_OPTIONS (strings), set in synthesize():
+# port_buffer_cells (see resize_port_buffers), default "" keeps every buffer.
 RECIPE_OPTIONS: dict = {}
+KNOWN_RECIPE_OPTIONS = {"port_buffer_cells"}
 
 
 def recipe_option(name: str, default: str) -> str:
@@ -103,97 +102,6 @@ def resize_port_buffers(d, rules: str, buffer: list) -> None:
         before = count()
         d.run_pass("chtype", "-set", new, f"o:{pattern}", f"%ci1:+[{out}]", f"t:{cell}", "%i")
         ys.log(f"resize_port_buffers: {before - count()} {cell} -> {new} (ports {pattern})\n")
-
-
-def drive_output_ports_directly(d):
-    """Let cells drive output port bits directly instead of through `assign port = wire`.
-
-    After flattening, a cell inside a former submodule keeps driving that submodule's
-    output wire and the tile port is only an alias of it; `opt_clean` keeps the
-    hierarchical name as the net name and `insbuf` then buffers the alias. Here the
-    cell output and every reader of the old wire are moved onto the port bit and the
-    alias is dropped, so only real port-to-port connections remain for `insbuf`.
-    """
-    top = d.top_module()
-    cells = list(top.cells_.values())
-
-    def key(bit):
-        return (bit.wire.name.str(), bit.offset) if bit.wire is not None else None
-
-    drivers = {}
-    for cell in cells:
-        for pname, sig in cell.connections().items():
-            if cell.output(pname):
-                for k, bit in enumerate(sig.to_sigbit_vector()):
-                    if bit.wire is not None:
-                        drivers[key(bit)] = (cell, pname, k)
-
-    moved = {}
-    kept = []
-    for lhs, rhs in top.connections():
-        for lb, rb in zip(lhs.to_sigbit_vector(), rhs.to_sigbit_vector()):
-            k = key(rb)
-            if (
-                lb.wire is not None
-                and lb.wire.port_output
-                and k in drivers
-                and k not in moved
-                and not rb.wire.port_input
-                and not rb.wire.port_output
-            ):
-                cell, pname, idx = drivers[k]
-                bits = cell.getPort(pname).to_sigbit_vector()
-                bits[idx] = lb
-                cell.setPort(pname, ys.SigSpec(bits))
-                moved[k] = lb
-            else:
-                kept.append((lb, rb))
-
-    def remap(bits):
-        return [moved.get(key(b), b) for b in bits]
-
-    for cell in cells:
-        for pname, sig in cell.connections().items():
-            if cell.output(pname):
-                continue
-            bits = sig.to_sigbit_vector()
-            new = remap(bits)
-            if any(key(a) != key(b) for a, b in zip(bits, new)):
-                cell.setPort(pname, ys.SigSpec(new))
-    new_conns = []
-    for lb, rb in kept:
-        if key(lb) in moved:  # alias of a moved wire: readers are remapped already
-            continue
-        new_conns.append((ys.SigSpec([lb]), ys.SigSpec(remap([rb]))))
-    top.new_connections(new_conns)
-    ys.log(f"drive_output_ports_directly: {len(moved)} output port bits now driven by their cell\n")
-    return len(moved)
-
-
-def own_ties_for_async_pins(d, hicell: list, locell: list) -> int:
-    """Give every constant asynchronous set/reset pin (RESET_B, SET_B) its own tie cell.
-
-    Runs before `hilomap -singleton`, which then shares one tie cell per polarity among the
-    remaining constant inputs (switch-matrix mux inputs). A shared, long and weakly driven tie
-    net on an asynchronous reset could pick up crosstalk glitches that clear the flip-flops;
-    with one tie cell per pin the reset nets stay short, as in the default (non-singleton) map.
-    """
-    top = d.top_module()
-    n = 0
-    for cell in list(top.cells_.values()):
-        for pname, sig in list(cell.connections().items()):
-            if pname.str() not in ("\\RESET_B", "\\SET_B") or cell.output(pname):
-                continue
-            if sig.size() != 1 or not sig.is_fully_const():
-                continue
-            tcell, tport = hicell if sig.as_bool() else locell
-            wire = top.addWire(ys.IdString(f"\\tie_async_{n}_net"), 1)  # wires and cells share the name space
-            tie = top.addCell(ys.IdString(f"\\tie_async_{n}"), ys.IdString(f"\\{tcell}"))
-            tie.setPort(ys.IdString(f"\\{tport}"), ys.SigSpec(wire))
-            cell.setPort(pname, ys.SigSpec(wire))
-            n += 1
-    ys.log(f"own_ties_for_async_pins: {n} asynchronous set/reset pins tied by their own tie cell\n")
-    return n
 
 
 def librelane_proc(d: ys.Design, report_dir: str):
@@ -380,12 +288,7 @@ def librelane_synth(
     librelane_opt(d, fast=True)
 
     # Cover primitive trees using the measured MUX4/MUX2 area ratio.
-    d.run_pass(
-        "muxcover",
-        f"-mux4={recipe_option('mux4_cost', '210')}",
-        f"-mux2={recipe_option('mux2_cost', '100')}",
-        "-nodecode",
-    )
+    d.run_pass("muxcover", "-mux4=210", "-mux2=100", "-nodecode")
     d.run_pass("techmap", "-map", str(RECIPE_DIR / "techmap" / "mux_map.vh"))
     abc_pass = ["abc"]
     if not yosys_version_at_least(0, 68):
@@ -414,6 +317,8 @@ def synthesize(
 ):
     config = json.load(open(config_in))
     RECIPE_OPTIONS.update(config.get("FABULOUS_SYNTH_RECIPE_OPTIONS") or {})
+    if unknown := set(RECIPE_OPTIONS) - KNOWN_RECIPE_OPTIONS:
+        raise ValueError(f"Unknown FABULOUS_SYNTH_RECIPE_OPTIONS: {sorted(unknown)}")
     extra = json.load(open(extra_in))
     if config["PDK"] != "ihp-sg13cmos5l":
         raise ValueError("This tile synthesis recipe requires ihp-sg13cmos5l")
@@ -652,27 +557,18 @@ def synthesize(
             flag = "-zero" if value == "low" else "-one"
             d.run_pass("setundef", flag)
 
-        tie_mode = recipe_option("tie_singleton", "false")
-        if tie_mode == "data":
-            own_ties_for_async_pins(
-                d, config["SYNTH_TIEHI_CELL"].split("/"), config["SYNTH_TIELO_CELL"].split("/")
-            )
         d.run_pass(
             "hilomap",
             "-hicell",
             *config["SYNTH_TIEHI_CELL"].split("/"),
             "-locell",
             *config["SYNTH_TIELO_CELL"].split("/"),
-            *(["-singleton"] if tie_mode in ("true", "data") else []),
         )
 
         if config["SYNTH_SPLITNETS"]:
             d.run_pass("splitnets")
             d.run_pass("opt_clean", "-purge")
 
-        if recipe_option("direct_port_drive", "false") == "true":
-            drive_output_ports_directly(d)
-            d.run_pass("opt_clean", "-purge")
         if config["SYNTH_DIRECT_WIRE_BUFFERING"]:
             d.run_pass("insbuf", "-buf", *config["SYNTH_BUFFER_CELL"].split("/"))
             if rules := recipe_option("port_buffer_cells", ""):
