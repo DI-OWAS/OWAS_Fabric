@@ -8,22 +8,6 @@ OWAS_Fabric root with the FABulous submodule's tools.
 - Tools: `cd FABulous && nix develop "path:$PWD"` (FABulous, LibreLane 3.1.0.dev4, OpenROAD, yosys).
 - PDK: ihp-sg13cmos5l from ciel, version `89d42ee6d2fd9b50b86a1aada6fee6673c3e6008`:
   `export FAB_PDK=ihp-sg13cmos5l FAB_PDK_ROOT=<ciel root holding that version>`.
-- LibreLane patch (`librelane.patch`), needed for FLUT51PSDM: its flow runs `OpenROAD.RepairDesignPostGPL`, which
-  the patch turns into a targeted repair (`owas_repair.tcl`: upsize or buffer only drivers over the slew limit or
-  fanout 10, never clock leaves or frame nets). Without it plain `repair_design` runs and the tile changes.
-  Inside the dev shell, apply it to a copy of LibreLane outside this checkout (`git apply` inside a git work tree
-  skips the paths) and put the copy first on the Python path:
-
-  ```sh
-  LL=<directory outside the checkout>/llpatch
-  src=$(python3 -c 'import librelane, os; print(os.path.dirname(librelane.__file__))')
-  mkdir -p "$LL" && cp -rL "$src" "$LL"/ && chmod -R u+w "$LL"
-  git -C "$LL" init -q && git -C "$LL" apply -p1 "$PWD/flow/librelane.patch"
-  export PYTHONPATH=$LL${PYTHONPATH:+:$PYTHONPATH}
-  python3 -c 'import librelane; print(librelane.__file__)'   # must point into $LL
-  ```
-
-  The patch is inert for tiles without a repair step, so the same environment serves all tiles.
 
 ## Tiles
 

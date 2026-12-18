@@ -23,8 +23,8 @@ pdk::ihp-sg13cmos5l:
     +FABulous.ClockFirstRouting: FABulous.ClockNDR
     +FABulous.DetailedRoutingTimed: FABulous.ClockStripCheck
     +OpenROAD.Floorplan: FABulous.CoreRows
-    # Targeted slew/fanout repair after placement; needs the rsz_target LibreLane patch of OWAS_Fabric.
-    +FABulous.ClockBufferRow: OpenROAD.RepairDesignPostGPL
+    # Slew/fanout repair of selected nets after placement, never on clock or frame nets.
+    +FABulous.ClockBufferRow: FABulous.TargetedRepair
     -OpenROAD.GlobalPlacement: FABulous.ClockLeafInsert
   LEFT_MARGIN_MULT: 3
   RIGHT_MARGIN_MULT: 3
@@ -43,6 +43,32 @@ pdk::ihp-sg13cmos5l:
   FABULOUS_SYNTH_RECIPE_OPTIONS:
     port_buffer_cells: '*1BEG*=sg13cmos5l_buf_4;*2BEG*=sg13cmos5l_buf_4;*BEG*=sg13cmos5l_buf_2'
   MAX_TRANSITION_CONSTRAINT: 0.75
+  DESIGN_REPAIR_TIE_FANOUT: false
+  FABULOUS_TARGETED_REPAIR_MAX_FANOUT: 10
+  FABULOUS_TARGETED_REPAIR_BUFFER: sg13cmos5l_buf_4/A/X
+  # Pin-compatible stronger sizes; mux4_1 and o21ai_1 have none and get the buffer.
+  FABULOUS_TARGETED_REPAIR_UPSIZE:
+    sg13cmos5l_mux2_1: sg13cmos5l_mux2_2
+    sg13cmos5l_a21oi_1: sg13cmos5l_a21oi_2
+    sg13cmos5l_inv_1: sg13cmos5l_inv_4
+    sg13cmos5l_inv_2: sg13cmos5l_inv_4
+    sg13cmos5l_nand2_1: sg13cmos5l_nand2_2
+    sg13cmos5l_nor2_1: sg13cmos5l_nor2_2
+    sg13cmos5l_nor3_1: sg13cmos5l_nor3_2
+    sg13cmos5l_and2_1: sg13cmos5l_and2_2
+    sg13cmos5l_or2_1: sg13cmos5l_or2_2
+    sg13cmos5l_a21o_1: sg13cmos5l_a21o_2
+    sg13cmos5l_buf_1: sg13cmos5l_buf_4
+    sg13cmos5l_buf_2: sg13cmos5l_buf_4
+  # Config latches and drivers that are already strong (BEG port buffers)
+  FABULOUS_TARGETED_REPAIR_SKIP_CELLS:
+  - latch
+  - sg13cmos5l_buf_4
+  - sg13cmos5l_buf_8
+  - sg13cmos5l_buf_16
+  - sg13cmos5l_inv_4
+  - sg13cmos5l_inv_8
+  - sg13cmos5l_inv_16
   FABULOUS_PORT_DIODE_PORTS: in
   # Clock leaf buffers under the clock strip, clock routed on Metal4 and up with a leaf NDR.
   FABULOUS_CLOCK_BUFFER_PATTERNS:
