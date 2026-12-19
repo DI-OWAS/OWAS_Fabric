@@ -3789,7 +3789,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y0_S4BEG[7] ;
  wire \Tile_X10Y0_S4BEG[8] ;
  wire \Tile_X10Y0_S4BEG[9] ;
- wire Tile_X10Y0_UserCLKo;
  wire \Tile_X10Y10_FrameData_O[0] ;
  wire \Tile_X10Y10_FrameData_O[10] ;
  wire \Tile_X10Y10_FrameData_O[11] ;
@@ -3858,7 +3857,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y10_S4BEG[7] ;
  wire \Tile_X10Y10_S4BEG[8] ;
  wire \Tile_X10Y10_S4BEG[9] ;
- wire Tile_X10Y10_UserCLKo;
  wire \Tile_X10Y10_W1BEG[0] ;
  wire \Tile_X10Y10_W1BEG[1] ;
  wire \Tile_X10Y10_W1BEG[2] ;
@@ -3995,7 +3993,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y11_N4BEG[7] ;
  wire \Tile_X10Y11_N4BEG[8] ;
  wire \Tile_X10Y11_N4BEG[9] ;
- wire Tile_X10Y11_UserCLKo;
  wire \Tile_X10Y11_W1BEG[0] ;
  wire \Tile_X10Y11_W1BEG[1] ;
  wire \Tile_X10Y11_W1BEG[2] ;
@@ -4112,7 +4109,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y12_S4BEG[7] ;
  wire \Tile_X10Y12_S4BEG[8] ;
  wire \Tile_X10Y12_S4BEG[9] ;
- wire Tile_X10Y12_UserCLKo;
  wire \Tile_X10Y12_W1BEG[0] ;
  wire \Tile_X10Y12_W1BEG[1] ;
  wire \Tile_X10Y12_W1BEG[2] ;
@@ -4249,7 +4245,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y13_N4BEG[7] ;
  wire \Tile_X10Y13_N4BEG[8] ;
  wire \Tile_X10Y13_N4BEG[9] ;
- wire Tile_X10Y13_UserCLKo;
  wire \Tile_X10Y13_W1BEG[0] ;
  wire \Tile_X10Y13_W1BEG[1] ;
  wire \Tile_X10Y13_W1BEG[2] ;
@@ -4366,7 +4361,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y14_S4BEG[7] ;
  wire \Tile_X10Y14_S4BEG[8] ;
  wire \Tile_X10Y14_S4BEG[9] ;
- wire Tile_X10Y14_UserCLKo;
  wire \Tile_X10Y14_W1BEG[0] ;
  wire \Tile_X10Y14_W1BEG[1] ;
  wire \Tile_X10Y14_W1BEG[2] ;
@@ -4503,7 +4497,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y15_N4BEG[7] ;
  wire \Tile_X10Y15_N4BEG[8] ;
  wire \Tile_X10Y15_N4BEG[9] ;
- wire Tile_X10Y15_UserCLKo;
  wire \Tile_X10Y15_W1BEG[0] ;
  wire \Tile_X10Y15_W1BEG[1] ;
  wire \Tile_X10Y15_W1BEG[2] ;
@@ -4620,7 +4613,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y16_S4BEG[7] ;
  wire \Tile_X10Y16_S4BEG[8] ;
  wire \Tile_X10Y16_S4BEG[9] ;
- wire Tile_X10Y16_UserCLKo;
  wire \Tile_X10Y16_W1BEG[0] ;
  wire \Tile_X10Y16_W1BEG[1] ;
  wire \Tile_X10Y16_W1BEG[2] ;
@@ -4757,7 +4749,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y17_N4BEG[7] ;
  wire \Tile_X10Y17_N4BEG[8] ;
  wire \Tile_X10Y17_N4BEG[9] ;
- wire Tile_X10Y17_UserCLKo;
  wire \Tile_X10Y1_FrameData_O[0] ;
  wire \Tile_X10Y1_FrameData_O[10] ;
  wire \Tile_X10Y1_FrameData_O[11] ;
@@ -4846,7 +4837,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y1_N4BEG[7] ;
  wire \Tile_X10Y1_N4BEG[8] ;
  wire \Tile_X10Y1_N4BEG[9] ;
- wire Tile_X10Y1_UserCLKo;
  wire \Tile_X10Y1_W1BEG[0] ;
  wire \Tile_X10Y1_W1BEG[1] ;
  wire \Tile_X10Y1_W1BEG[2] ;
@@ -4963,7 +4953,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y2_S4BEG[7] ;
  wire \Tile_X10Y2_S4BEG[8] ;
  wire \Tile_X10Y2_S4BEG[9] ;
- wire Tile_X10Y2_UserCLKo;
  wire \Tile_X10Y2_W1BEG[0] ;
  wire \Tile_X10Y2_W1BEG[1] ;
  wire \Tile_X10Y2_W1BEG[2] ;
@@ -5100,7 +5089,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y3_N4BEG[7] ;
  wire \Tile_X10Y3_N4BEG[8] ;
  wire \Tile_X10Y3_N4BEG[9] ;
- wire Tile_X10Y3_UserCLKo;
  wire \Tile_X10Y3_W1BEG[0] ;
  wire \Tile_X10Y3_W1BEG[1] ;
  wire \Tile_X10Y3_W1BEG[2] ;
@@ -5217,7 +5205,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y4_S4BEG[7] ;
  wire \Tile_X10Y4_S4BEG[8] ;
  wire \Tile_X10Y4_S4BEG[9] ;
- wire Tile_X10Y4_UserCLKo;
  wire \Tile_X10Y4_W1BEG[0] ;
  wire \Tile_X10Y4_W1BEG[1] ;
  wire \Tile_X10Y4_W1BEG[2] ;
@@ -5354,7 +5341,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y5_N4BEG[7] ;
  wire \Tile_X10Y5_N4BEG[8] ;
  wire \Tile_X10Y5_N4BEG[9] ;
- wire Tile_X10Y5_UserCLKo;
  wire \Tile_X10Y5_W1BEG[0] ;
  wire \Tile_X10Y5_W1BEG[1] ;
  wire \Tile_X10Y5_W1BEG[2] ;
@@ -5471,7 +5457,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y6_S4BEG[7] ;
  wire \Tile_X10Y6_S4BEG[8] ;
  wire \Tile_X10Y6_S4BEG[9] ;
- wire Tile_X10Y6_UserCLKo;
  wire \Tile_X10Y6_W1BEG[0] ;
  wire \Tile_X10Y6_W1BEG[1] ;
  wire \Tile_X10Y6_W1BEG[2] ;
@@ -5608,7 +5593,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y7_N4BEG[7] ;
  wire \Tile_X10Y7_N4BEG[8] ;
  wire \Tile_X10Y7_N4BEG[9] ;
- wire Tile_X10Y7_UserCLKo;
  wire \Tile_X10Y7_W1BEG[0] ;
  wire \Tile_X10Y7_W1BEG[1] ;
  wire \Tile_X10Y7_W1BEG[2] ;
@@ -5725,7 +5709,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y8_S4BEG[7] ;
  wire \Tile_X10Y8_S4BEG[8] ;
  wire \Tile_X10Y8_S4BEG[9] ;
- wire Tile_X10Y8_UserCLKo;
  wire \Tile_X10Y8_W1BEG[0] ;
  wire \Tile_X10Y8_W1BEG[1] ;
  wire \Tile_X10Y8_W1BEG[2] ;
@@ -5862,7 +5845,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
  wire \Tile_X10Y9_N4BEG[7] ;
  wire \Tile_X10Y9_N4BEG[8] ;
  wire \Tile_X10Y9_N4BEG[9] ;
- wire Tile_X10Y9_UserCLKo;
  wire \Tile_X10Y9_W1BEG[0] ;
  wire \Tile_X10Y9_W1BEG[1] ;
  wire \Tile_X10Y9_W1BEG[2] ;
@@ -47666,7 +47648,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
     \Tile_X1Y10_WW4BEG[1] ,
     \Tile_X1Y10_WW4BEG[0] }));
  N_term_NPU_SLICE Tile_X10Y0_N_term_NPU_SLICE (.UserCLK(Tile_X9Y0_UserCLKo),
-    .UserCLKo(Tile_X10Y0_UserCLKo),
     .FrameData({\Tile_X9Y0_FrameData_O[31] ,
     \Tile_X9Y0_FrameData_O[30] ,
     \Tile_X9Y0_FrameData_O[29] ,
@@ -47894,9 +47875,7 @@ module eFPGA (Tile_X0Y0_UserCLK,
     .NPU_XBAR_SEL2(Tile_X10Y11_NPU_XBAR_SEL2),
     .NPU_XBAR_SEL3(Tile_X10Y11_NPU_XBAR_SEL3),
     .Tile_X0Y0_UserCLK(Tile_X9Y11_UserCLKo),
-    .Tile_X0Y0_UserCLKo(Tile_X10Y11_UserCLKo),
     .Tile_X0Y1_UserCLK(Tile_X9Y12_UserCLKo),
-    .Tile_X0Y1_UserCLKo(Tile_X10Y12_UserCLKo),
     .Tile_X0Y0_E1END({\Tile_X9Y11_E1BEG[3] ,
     \Tile_X9Y11_E1BEG[2] ,
     \Tile_X9Y11_E1BEG[1] ,
@@ -48452,9 +48431,7 @@ module eFPGA (Tile_X0Y0_UserCLK,
     .NPU_XBAR_SEL2(Tile_X10Y13_NPU_XBAR_SEL2),
     .NPU_XBAR_SEL3(Tile_X10Y13_NPU_XBAR_SEL3),
     .Tile_X0Y0_UserCLK(Tile_X9Y13_UserCLKo),
-    .Tile_X0Y0_UserCLKo(Tile_X10Y13_UserCLKo),
     .Tile_X0Y1_UserCLK(Tile_X9Y14_UserCLKo),
-    .Tile_X0Y1_UserCLKo(Tile_X10Y14_UserCLKo),
     .Tile_X0Y0_E1END({\Tile_X9Y13_E1BEG[3] ,
     \Tile_X9Y13_E1BEG[2] ,
     \Tile_X9Y13_E1BEG[1] ,
@@ -49010,9 +48987,7 @@ module eFPGA (Tile_X0Y0_UserCLK,
     .NPU_XBAR_SEL2(Tile_X10Y15_NPU_XBAR_SEL2),
     .NPU_XBAR_SEL3(Tile_X10Y15_NPU_XBAR_SEL3),
     .Tile_X0Y0_UserCLK(Tile_X9Y15_UserCLKo),
-    .Tile_X0Y0_UserCLKo(Tile_X10Y15_UserCLKo),
     .Tile_X0Y1_UserCLK(Tile_X9Y16_UserCLKo),
-    .Tile_X0Y1_UserCLKo(Tile_X10Y16_UserCLKo),
     .Tile_X0Y0_E1END({\Tile_X9Y15_E1BEG[3] ,
     \Tile_X9Y15_E1BEG[2] ,
     \Tile_X9Y15_E1BEG[1] ,
@@ -49518,7 +49493,6 @@ module eFPGA (Tile_X0Y0_UserCLK,
     \Tile_X10Y16_WW4BEG[1] ,
     \Tile_X10Y16_WW4BEG[0] }));
  S_term_NPU_SLICE Tile_X10Y17_S_term_NPU_SLICE (.UserCLK(Tile_X9Y17_UserCLKo),
-    .UserCLKo(Tile_X10Y17_UserCLKo),
     .FrameData({\Tile_X9Y17_FrameData_O[31] ,
     \Tile_X9Y17_FrameData_O[30] ,
     \Tile_X9Y17_FrameData_O[29] ,
@@ -49746,9 +49720,7 @@ module eFPGA (Tile_X0Y0_UserCLK,
     .NPU_XBAR_SEL2(Tile_X10Y1_NPU_XBAR_SEL2),
     .NPU_XBAR_SEL3(Tile_X10Y1_NPU_XBAR_SEL3),
     .Tile_X0Y0_UserCLK(Tile_X9Y1_UserCLKo),
-    .Tile_X0Y0_UserCLKo(Tile_X10Y1_UserCLKo),
     .Tile_X0Y1_UserCLK(Tile_X9Y2_UserCLKo),
-    .Tile_X0Y1_UserCLKo(Tile_X10Y2_UserCLKo),
     .Tile_X0Y0_E1END({\Tile_X9Y1_E1BEG[3] ,
     \Tile_X9Y1_E1BEG[2] ,
     \Tile_X9Y1_E1BEG[1] ,
@@ -50304,9 +50276,7 @@ module eFPGA (Tile_X0Y0_UserCLK,
     .NPU_XBAR_SEL2(Tile_X10Y3_NPU_XBAR_SEL2),
     .NPU_XBAR_SEL3(Tile_X10Y3_NPU_XBAR_SEL3),
     .Tile_X0Y0_UserCLK(Tile_X9Y3_UserCLKo),
-    .Tile_X0Y0_UserCLKo(Tile_X10Y3_UserCLKo),
     .Tile_X0Y1_UserCLK(Tile_X9Y4_UserCLKo),
-    .Tile_X0Y1_UserCLKo(Tile_X10Y4_UserCLKo),
     .Tile_X0Y0_E1END({\Tile_X9Y3_E1BEG[3] ,
     \Tile_X9Y3_E1BEG[2] ,
     \Tile_X9Y3_E1BEG[1] ,
@@ -50862,9 +50832,7 @@ module eFPGA (Tile_X0Y0_UserCLK,
     .NPU_XBAR_SEL2(Tile_X10Y5_NPU_XBAR_SEL2),
     .NPU_XBAR_SEL3(Tile_X10Y5_NPU_XBAR_SEL3),
     .Tile_X0Y0_UserCLK(Tile_X9Y5_UserCLKo),
-    .Tile_X0Y0_UserCLKo(Tile_X10Y5_UserCLKo),
     .Tile_X0Y1_UserCLK(Tile_X9Y6_UserCLKo),
-    .Tile_X0Y1_UserCLKo(Tile_X10Y6_UserCLKo),
     .Tile_X0Y0_E1END({\Tile_X9Y5_E1BEG[3] ,
     \Tile_X9Y5_E1BEG[2] ,
     \Tile_X9Y5_E1BEG[1] ,
@@ -51420,9 +51388,7 @@ module eFPGA (Tile_X0Y0_UserCLK,
     .NPU_XBAR_SEL2(Tile_X10Y7_NPU_XBAR_SEL2),
     .NPU_XBAR_SEL3(Tile_X10Y7_NPU_XBAR_SEL3),
     .Tile_X0Y0_UserCLK(Tile_X9Y7_UserCLKo),
-    .Tile_X0Y0_UserCLKo(Tile_X10Y7_UserCLKo),
     .Tile_X0Y1_UserCLK(Tile_X9Y8_UserCLKo),
-    .Tile_X0Y1_UserCLKo(Tile_X10Y8_UserCLKo),
     .Tile_X0Y0_E1END({\Tile_X9Y7_E1BEG[3] ,
     \Tile_X9Y7_E1BEG[2] ,
     \Tile_X9Y7_E1BEG[1] ,
@@ -51978,9 +51944,7 @@ module eFPGA (Tile_X0Y0_UserCLK,
     .NPU_XBAR_SEL2(Tile_X10Y9_NPU_XBAR_SEL2),
     .NPU_XBAR_SEL3(Tile_X10Y9_NPU_XBAR_SEL3),
     .Tile_X0Y0_UserCLK(Tile_X9Y9_UserCLKo),
-    .Tile_X0Y0_UserCLKo(Tile_X10Y9_UserCLKo),
     .Tile_X0Y1_UserCLK(Tile_X9Y10_UserCLKo),
-    .Tile_X0Y1_UserCLKo(Tile_X10Y10_UserCLKo),
     .Tile_X0Y0_E1END({\Tile_X9Y9_E1BEG[3] ,
     \Tile_X9Y9_E1BEG[2] ,
     \Tile_X9Y9_E1BEG[1] ,
