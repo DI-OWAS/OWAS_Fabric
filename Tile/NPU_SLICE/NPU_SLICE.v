@@ -106,9 +106,7 @@ module NPU_SLICE
         input  [FrameBitsPerRow-1:0] Tile_X0Y1_FrameData, //CONFIG_PORT
         input  [MaxFramesPerCol-1:0] Tile_X0Y1_FrameStrobe, //CONFIG_PORT
         output  [FrameBitsPerRow-1:0] Tile_X0Y1_FrameData_O, //CONFIG_PORT
-        output  Tile_X0Y0_UserCLKo,
         input  Tile_X0Y0_UserCLK,
-        output  Tile_X0Y1_UserCLKo,
         input  Tile_X0Y1_UserCLK
 );
 
@@ -220,7 +218,6 @@ NPU_SLICE_1
     .BASE_TO_TOP(NPU_SLICE_1_BASE_TO_TOP),
     .TOP_TO_BASE(NPU_SLICE_1_TOP_TO_BASE),
     .UserCLK(Tile_X0Y0_UserCLK),
-    .UserCLKo(Tile_X0Y0_UserCLKo),
     .FrameData(Tile_X0Y0_FrameData),
     .FrameData_O(Tile_X0Y0_FrameData_O),
     .FrameStrobe(Tile_X0Y1_FrameStrobe_O),
@@ -264,7 +261,6 @@ NPU_SLICE_0
     .BASE_TO_TOP(NPU_SLICE_0_BASE_TO_TOP),
     .TOP_TO_BASE(NPU_SLICE_0_TOP_TO_BASE),
     .UserCLK(Tile_X0Y1_UserCLK),
-    .UserCLKo(Tile_X0Y1_UserCLKo),
     .FrameData(Tile_X0Y1_FrameData),
     .FrameData_O(Tile_X0Y1_FrameData_O),
     .FrameStrobe(Tile_X0Y1_FrameStrobe),

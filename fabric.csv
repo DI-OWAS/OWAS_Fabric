@@ -30,6 +30,7 @@ MultiplexerStyle,custom,#,custom,generic,,,,,,,,,,,,,,
 SuperTileEnable,TRUE,#,TRUE,FALSE,,,,,,,,,,,,,,
 UserCLKDirection,W2E
 UserCLKPortPerChain,TRUE
+UserCLKoAtExitEdge,FALSE
 FrameStrobeEncoding,q_of_n,2,9
 IncludeBorderRows,TRUE,# config bits in the top/bottom IO rows; limits the fabric to 30 rows
 ,,,,,,,,,,,,,,,,,,

@@ -1,10 +1,10 @@
-fabulous_generated_sha256: d01f38e8b97895882c8d8c544da3847f4cadb7acdd9f1de7c8ebb9985537f86c
+fabulous_generated_sha256: 21d6dbdb6ced7a47b690568ee42811005324ce2413b4437d6823f574b454b4f8
 X0Y0:
   EAST:
   - max_distance: null
     min_distance: null
     pins:
-    - UserCLKo
+    - 1
     reverse_result: false
     sort_mode: bus_major
   - max_distance: null

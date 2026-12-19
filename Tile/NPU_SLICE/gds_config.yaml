@@ -11,7 +11,6 @@ pdk::ihp-sg13cmos5l:
     OpenROAD.CTS: null
     FABulous.DiodesOnPorts: FABulous.PortDiodesAtPins
     +Odb.ApplyDEFTemplate: FABulous.ClockPinLayer
-    +FABulous.ClockPinLayer: FABulous.ClockPassThrough
     +FABulous.PortDiodesAtPins: FABulous.ClockNetDiode
     +Odb.ManualGlobalPlacement: FABulous.ClockBufferRow
     -OpenROAD.GlobalRouting: FABulous.ClockFirstRouting
@@ -28,11 +27,7 @@ pdk::ihp-sg13cmos5l:
   FABULOUS_CLOCK_PIN_ROW_PITCH: 230.16
   FABULOUS_CLOCK_BUFFER_PATTERNS:
   - clk_leaf_buf_*
-  - '*.clk_pass_buf'
   - CLOCK_DIODE_*
-  FABULOUS_CLOCK_PASS_OUTPUTS:
-  - '*UserCLKo'
-  FABULOUS_CLOCK_PASS_CELL: sg13cmos5l_buf_1
   FABULOUS_CLOCK_BUFFER_ROW_OFFSETS:
   - 0
   - -2
