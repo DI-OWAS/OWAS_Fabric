@@ -70,7 +70,7 @@ tasks:
           # The fabric has no plain LUT4 BEL: map the LUTs onto FLUT51PSDM in LUT4 mode.
           SYNTH_CMD: >-
             synth_fabulous -top {{.TOP_WRAPPER}} {{.CUSTOM_PRIMS}} {{.SYNTH_EXTRA_ARGS | default ""}};
-            read_verilog -lib {{.FAB_PROJ_ROOT}}/Tile/FLUT51PSDM/common/FLUT51PSDM_architecture.v;
+            read_verilog -lib {{.FAB_PROJ_ROOT}}/Tile/FLUT51PSDM-LIB/common/FLUT51PSDM_architecture.v;
             techmap -map flut_map.v; opt_clean;
             write_json {{.RESOLVED_JSON_FILE}}
           DESIGN_FILES: "{{.RESOLVED_DESIGN_FILES}}"
@@ -111,7 +111,7 @@ tasks:
     desc: Copy Verilog fabric files to build directory
     deps: [mkdir-build]
     preconditions:
-      # Generated, but gitignored in the FLUT51PSDM submodule.
+      # Tracked in the thin FLUT51PSDM tile dir, the library is the FLUT51PSDM-LIB submodule.
       - sh: test -f {{.FAB_PROJ_ROOT}}/Tile/FLUT51PSDM/FLUT51PSDM.v
         msg: >-
           Tile/FLUT51PSDM/FLUT51PSDM.v is missing. Generate it with
@@ -121,7 +121,7 @@ tasks:
       # the FLUT library's other variants (tiles/), which redefine the RTL modules.
       - >-
         find {{.FAB_PROJ_ROOT}}/Tile/ {{.FAB_PROJ_ROOT}}/Fabric/
-        \( -name macro -o -path '*/Tile/include' -o -path '*/FLUT51PSDM/tiles' \) -prune
+        \( -name macro -o -path '*/Tile/include' -o -path '*/FLUT51PSDM-LIB/tiles' \) -prune
         -o -name '*.v' -type f -exec cp {} {{.FABRIC_FILES_DIR}}/ \;
 
   run-simulation:

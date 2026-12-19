@@ -3,6 +3,6 @@
 	url = https://github.com/DI-OWAS/FABulous-OWAS.git
 	branch = main
 [submodule "Tile/FLUT51PSDM"]
-	path = Tile/FLUT51PSDM
+	path = Tile/FLUT51PSDM-LIB
 	url = https://github.com/hausdinge/FABulous-FLUT51PSDM-LIB.git
 	branch = main
