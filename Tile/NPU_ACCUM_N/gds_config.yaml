@@ -1,10 +1,10 @@
-DIE_AREA: [0, 0, 1252.8, 47.46]
+DIE_AREA: [0, 0, 1276.8, 62.58]
 
 # Supertiles have no plain UserCLK port, so the clock ports are listed explicitly.
 pdk::ihp-sg13cmos5l:
   CLOCK_PORT: [Tile_X0Y0_UserCLK]
-  PNR_SDC_FILE: dir::../../../include/supertile_clk.sdc
-  SIGNOFF_SDC_FILE: dir::../../../include/supertile_clk.sdc
+  PNR_SDC_FILE: dir::../../../include/npu_accum_n_ports.sdc
+  SIGNOFF_SDC_FILE: dir::../../../include/npu_accum_n_ports.sdc
   RT_MAX_LAYER: TopMetal1
   RUN_CTS: false
   DRT_ANTENNA_REPAIR_ITERS: 20
@@ -20,6 +20,9 @@ pdk::ihp-sg13cmos5l:
     +FABulous.DetailedRoutingTimed: FABulous.ClockStripCheck
     +OpenROAD.Floorplan: FABulous.CoreRows
     -FABulous.ClockBufferRow: FABulous.ClockLeafInsert
+    # Slew-free fabric 12-19: functional nets judged by slew + cap with extracted RC, fanout reported only (user rule C, see the split-congestion analysis)
+    +FABulous.ClockBufferRow: FABulous.TargetedRepair
+    +OpenROAD.GlobalRouting: FABulous.TargetedRepairPostGRT
   FABULOUS_PORT_DIODE_PORTS: in
   FABULOUS_CLOCK_PINS:
   - Tile_X0Y0_UserCLK
@@ -33,7 +36,7 @@ pdk::ihp-sg13cmos5l:
   RT_CLOCK_MIN_LAYER: Metal4
   FABULOUS_CLOCK_FIRST_DROP_MIN_LAYER: Metal4
   # Utilization is about 45 %: at the shared 97 % target density, detailed routing still had about 90 violations after 2 h while 70 % routed clean.
-  PL_TARGET_DENSITY_PCT: 70
+  PL_TARGET_DENSITY_PCT: 80
   RT_CLOCK_MAX_LAYER: TopMetal1
   FABULOUS_DRT_REPAIR_ROUTING_LAYERS: true
   MAGIC_EXT_SHORT_RESISTOR: true
@@ -46,5 +49,36 @@ pdk::ihp-sg13cmos5l:
   FABULOUS_CORE_AREA:
   - 1.44
   - 0.96
-  - 1251.36
-  - 46.32
+  - 1275.36
+  - 61.44
+  DESIGN_REPAIR_TIE_FANOUT: false
+  FABULOUS_TARGETED_REPAIR_USE_REPAIR_DESIGN: true
+  FABULOUS_TARGETED_REPAIR_SLEW_LIMIT: 0.3
+  FABULOUS_TARGETED_REPAIR_MAX_FANOUT: 8
+  FABULOUS_TARGETED_REPAIR_BUFFER: sg13cmos5l_buf_4/A/X
+  FABULOUS_TARGETED_REPAIR_UPSIZE:
+    sg13cmos5l_mux2_1: sg13cmos5l_mux2_2
+    sg13cmos5l_a21oi_1: sg13cmos5l_a21oi_2
+    sg13cmos5l_inv_1: sg13cmos5l_inv_4
+    sg13cmos5l_inv_2: sg13cmos5l_inv_4
+    sg13cmos5l_nand2_1: sg13cmos5l_nand2_2
+    sg13cmos5l_nor2_1: sg13cmos5l_nor2_2
+    sg13cmos5l_nor3_1: sg13cmos5l_nor3_2
+    sg13cmos5l_and2_1: sg13cmos5l_and2_2
+    sg13cmos5l_or2_1: sg13cmos5l_or2_2
+    sg13cmos5l_a21o_1: sg13cmos5l_a21o_2
+    sg13cmos5l_buf_1: sg13cmos5l_buf_4
+    sg13cmos5l_buf_2: sg13cmos5l_buf_4
+  FABULOUS_TARGETED_REPAIR_SKIP_CELLS:
+  - latch
+  RSZ_DONT_TOUCH_RX: .*clk_pass_buf.*|.*clk_leaf_buf.*|.*Frame(Data|Strobe).*|.*UserCLK.*
+  STA_EXTRA_CORNER_TCL_FILE: dir::../../../../FABulous/fabulous/fabric_generator/gds_generator/script/functional_slew.tcl
+  SETUP_VIOLATION_CORNERS:
+  - ''
+meta:
+  version: 2
+  substituting_steps:
+    +FABulous.RCX: OpenROAD.STAPostPNR
+    +Checker.MaxSlewViolations: FABulous.FunctionalMaxSlewViolations
+    +FABulous.FunctionalMaxSlewViolations: FABulous.FunctionalMaxCapViolations
+RSZ_DONT_TOUCH_RX: .*clk_pass_buf.*|.*clk_leaf_buf.*|.*Frame(Data|Strobe).*|.*UserCLK.*
