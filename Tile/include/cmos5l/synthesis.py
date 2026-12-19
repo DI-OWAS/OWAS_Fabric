@@ -72,6 +72,45 @@ def library_priority(path: str) -> int:
     raise ValueError(f"Unsupported synthesis library {match[1]}")
 
 
+# Options from FABULOUS_SYNTH_RECIPE_OPTIONS (strings), set in synthesize():
+# port_buffer_cells (see resize_port_buffers), default "" keeps every buffer.
+RECIPE_OPTIONS: dict = {}
+KNOWN_RECIPE_OPTIONS = {"port_buffer_cells"}
+
+
+def resize_port_buffers(d, rules: str, buffer: list, libs: list) -> None:
+    """Give the `insbuf` buffers that drive selected output ports another cell type.
+
+    `rules` is "GLOB=CELL;GLOB=CELL;..." in priority order: a buffer of the SYNTH_BUFFER_CELL
+    type whose output pin drives an output port matching GLOB (yosys wildcard, e.g. `*4BEG*`)
+    becomes CELL (same pins). The first matching rule wins, buffers no rule matches keep the
+    default cell. Used for the tile wire drivers: each BEG port drives the neighbour tile's END
+    net or MID net (about 20-110 fF in the FLUT tile), which the default buf_1 drives slowly.
+    A CELL missing from the synthesis libraries or a GLOB that matches no buffer is an error.
+    """
+    cell, _, out = buffer
+    top = d.top_module()
+    lib_design = ys.Design()
+    for lib in libs:
+        lib_design.run_pass("read_liberty", "-lib", lib)
+    lib_cells = {m.name.str()[1:] for m in lib_design.modules_.values()}
+
+    def count() -> int:
+        return sum(1 for c in top.cells_.values() if c.type.str() == f"\\{cell}")
+
+    for rule in filter(None, (r.strip() for r in rules.split(";"))):
+        pattern, new = (s.strip() for s in rule.split("=", 1))
+        if new not in lib_cells:
+            raise ValueError(f"port_buffer_cells: {new} is not a cell of the synthesis libraries")
+        before = count()
+        d.run_pass("chtype", "-set", new, f"o:{pattern}", f"%ci1:+[{out}]", f"t:{cell}", "%i")
+        if not (changed := before - count()):
+            raise ValueError(
+                f"port_buffer_cells: no {cell} drives an output port matching {pattern}"
+            )
+        ys.log(f"resize_port_buffers: {changed} {cell} -> {new} (ports {pattern})\n")
+
+
 def librelane_proc(d: ys.Design, report_dir: str):
     d.run_pass("proc_clean")  # Clean up unused procedures
     d.run_pass("proc_rmdead")  # Remove dead procedures
@@ -284,6 +323,9 @@ def synthesize(
     inputs,
 ):
     config = json.load(open(config_in))
+    RECIPE_OPTIONS.update(config.get("FABULOUS_SYNTH_RECIPE_OPTIONS") or {})
+    if unknown := set(RECIPE_OPTIONS) - KNOWN_RECIPE_OPTIONS:
+        raise ValueError(f"Unknown FABULOUS_SYNTH_RECIPE_OPTIONS: {sorted(unknown)}")
     extra = json.load(open(extra_in))
     if config["PDK"] != "ihp-sg13cmos5l":
         raise ValueError("This tile synthesis recipe requires ihp-sg13cmos5l")
@@ -536,6 +578,8 @@ def synthesize(
 
         if config["SYNTH_DIRECT_WIRE_BUFFERING"]:
             d.run_pass("insbuf", "-buf", *config["SYNTH_BUFFER_CELL"].split("/"))
+            if rules := RECIPE_OPTIONS.get("port_buffer_cells", ""):
+                resize_port_buffers(d, rules, config["SYNTH_BUFFER_CELL"].split("/"), libs)
 
         d.tee("check", o=os.path.join(report_dir, "chk.rpt"))
         d.tee("stat", "-json", *lib_arguments, o=os.path.join(report_dir, "stat.json"))
