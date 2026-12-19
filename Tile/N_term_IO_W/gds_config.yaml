@@ -34,8 +34,8 @@ pdk::ihp-sg13cmos5l:
   FABULOUS_CLOCK_VIA_ARRAY_CUTS: 4
   FABULOUS_CLOCK_VIA_ARRAY_WIDEN:
   - Metal4
-  # No Metal2 sweep: its pad RECT on the FIXED clock jog is invisible to the detailed router (62.58 build: N1END[1] routed into it, LVS short)
-  FABULOUS_CLOCK_VIA_ARRAY_SWEEP: []
+  FABULOUS_CLOCK_VIA_ARRAY_SWEEP:
+  - Metal2
   FABULOUS_DRT_REPAIR_ROUTING_LAYERS: true
   FABULOUS_CLOCK_PASS_CELL: sg13cmos5l_buf_16
   FABULOUS_CLOCK_PASS_OUTPUTS:
