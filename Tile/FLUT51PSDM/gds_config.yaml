@@ -4,7 +4,7 @@ pdk::ihp-sg13cmos5l:
   DIE_AREA:
   - 0
   - 0
-  - 250.56
+  - 255.36
   - 230.16
   DIODE_ON_PORTS: "out"
   RT_MAX_LAYER: TopMetal1
@@ -26,6 +26,7 @@ pdk::ihp-sg13cmos5l:
     # Slew/fanout repair of selected nets after placement, never on clock or frame nets.
     +FABulous.ClockBufferRow: FABulous.TargetedRepair
     -OpenROAD.GlobalPlacement: FABulous.ClockLeafInsert
+    +OpenROAD.GlobalRouting: FABulous.TargetedRepairPostGRT
   VERILOG_FILES:
   - dir::../../FLUT51PSDM.v
   - dir::../../FLUT51PSDM_switch_matrix.v
@@ -38,7 +39,7 @@ pdk::ihp-sg13cmos5l:
     port_buffer_cells: '*1BEG*=sg13cmos5l_buf_4;*2BEG*=sg13cmos5l_buf_4;*BEG*=sg13cmos5l_buf_2'
   MAX_TRANSITION_CONSTRAINT: 0.75
   DESIGN_REPAIR_TIE_FANOUT: false
-  FABULOUS_TARGETED_REPAIR_MAX_FANOUT: 10
+  FABULOUS_TARGETED_REPAIR_MAX_FANOUT: 8
   FABULOUS_TARGETED_REPAIR_BUFFER: sg13cmos5l_buf_4/A/X
   # Pin-compatible stronger sizes; mux4_1 and o21ai_1 have none and get the buffer.
   FABULOUS_TARGETED_REPAIR_UPSIZE:
@@ -57,12 +58,6 @@ pdk::ihp-sg13cmos5l:
   # Config latches and drivers that are already strong (BEG port buffers)
   FABULOUS_TARGETED_REPAIR_SKIP_CELLS:
   - latch
-  - sg13cmos5l_buf_4
-  - sg13cmos5l_buf_8
-  - sg13cmos5l_buf_16
-  - sg13cmos5l_inv_4
-  - sg13cmos5l_inv_8
-  - sg13cmos5l_inv_16
   FABULOUS_PORT_DIODE_PORTS: in
   # Clock leaf buffers under the clock strip, clock routed on Metal4 and up with a leaf NDR.
   FABULOUS_CLOCK_BUFFER_PATTERNS:
@@ -85,9 +80,28 @@ pdk::ihp-sg13cmos5l:
   FABULOUS_CORE_AREA:
   - 0
   - 1.68
-  - 250.56
+  - 255.36
   - 228.48
   PDN_VOFFSET: 11.44
   # PDK tech LEF with all antenna ratio limits x0.85, so the in-flow antenna repair keeps a margin.
   TECH_LEFS:
     '*': dir::../../../include/cmos5l/antenna/sg13cmos5l_tech_ant085.lef
+  # Slew-free fabric 12-19: functional nets judged by slew + cap with extracted RC, fanout reported only (user rule C, see the split-congestion analysis)
+  FABULOUS_CONFIGMEM_REMAP: true
+  FABULOUS_TARGETED_REPAIR_GRT_SLEW_LIMIT: 0.35
+  FABULOUS_TARGETED_REPAIR_SLEW_LIMIT: 0.25
+  FABULOUS_TARGETED_REPAIR_USE_REPAIR_DESIGN: false
+  RSZ_DONT_TOUCH_RX: .*clk_pass_buf.*|.*clk_leaf_buf.*|.*Frame(Data|Strobe).*|.*UserCLK.*
+  SETUP_VIOLATION_CORNERS:
+  - ''
+  STA_EXTRA_CORNER_TCL_FILE: dir::../../../../FABulous/fabulous/fabric_generator/gds_generator/script/functional_slew.tcl
+  FABULOUS_TARGETED_REPAIR_BUFFER_NETS_RX: .*switch_matrix\.(HBEG|OSELBEG)[0-9]+$
+  MAX_FANOUT_CONSTRAINT: 8
+# Slew-free fabric 12-19: functional nets judged by slew + cap with extracted RC, fanout reported only (user rule C, see the split-congestion analysis)
+RSZ_DONT_TOUCH_RX: .*clk_pass_buf.*|.*clk_leaf_buf.*|.*Frame(Data|Strobe).*|.*UserCLK.*
+meta:
+  substituting_steps:
+    +Checker.MaxSlewViolations: FABulous.FunctionalMaxSlewViolations
+    +FABulous.FunctionalMaxSlewViolations: FABulous.FunctionalMaxCapViolations
+    +FABulous.RCX: OpenROAD.STAPostPNR
+  version: 2
