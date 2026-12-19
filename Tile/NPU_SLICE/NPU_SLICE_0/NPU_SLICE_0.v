@@ -42,7 +42,6 @@ module NPU_SLICE_0
         input  [8-1:0] TOP_TO_BASE,
     //Tile IO ports from BELs
         input  UserCLK,
-        output  UserCLKo,
         input  [FrameBitsPerRow-1:0] FrameData, //CONFIG_PORT
         output  [FrameBitsPerRow-1:0] FrameData_O,
         input  [MaxFramesPerCol-1:0] FrameStrobe, //CONFIG_PORT
@@ -835,11 +834,6 @@ my_buf S4BEG_outbuf_10 (
 my_buf S4BEG_outbuf_11 (
     .A(S4BEG_i[11]),
     .X(S4BEG[11])
-);
-
-clk_buf inst_clk_buf (
-    .A(UserCLK),
-    .X(UserCLKo)
 );
 
 

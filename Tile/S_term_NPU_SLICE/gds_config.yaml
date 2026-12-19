@@ -12,7 +12,6 @@ pdk::ihp-sg13cmos5l:
     +FABulous.PortDiodesAtPins: FABulous.ClockNetDiode
     OpenROAD.CTS: null
     +Odb.ApplyDEFTemplate: FABulous.ClockPinLayer
-    +FABulous.ClockPinLayer: FABulous.ClockPassThrough
     -OpenROAD.GlobalRouting: FABulous.ClockFirstRouting
     +FABulous.DetailedRoutingTimed: FABulous.ClockStripCheck
     +OpenROAD.Floorplan: FABulous.CoreRows
@@ -21,8 +20,6 @@ pdk::ihp-sg13cmos5l:
     +OpenROAD.GlobalRouting: FABulous.TargetedRepairPostGRT
   FABULOUS_CLOCK_PINS:
   - UserCLK
-  FABULOUS_CLOCK_PASS_OUTPUTS:
-  - '*UserCLKo'
   RT_CLOCK_MIN_LAYER: Metal4
   FABULOUS_CLOCK_FIRST_DROP_MIN_LAYER: Metal3
   RT_CLOCK_MAX_LAYER: TopMetal1

@@ -18,7 +18,6 @@ module N_term_NPU_SLICE
         output  [15:0] S4BEG,        //TilePort({S} OUTPUT S4BEG[3:0])
     //Tile IO ports from BELs
         input  UserCLK,
-        output  UserCLKo,
         input  [FrameBitsPerRow-1:0] FrameData, //CONFIG_PORT
         output  [FrameBitsPerRow-1:0] FrameData_O,
         input  [MaxFramesPerCol-1:0] FrameStrobe, //CONFIG_PORT
@@ -558,11 +557,6 @@ my_buf strobe_outbuf_18 (
 my_buf strobe_outbuf_19 (
     .A(FrameStrobe_O_i[19]),
     .X(FrameStrobe_O[19])
-);
-
-clk_buf inst_clk_buf (
-    .A(UserCLK),
-    .X(UserCLKo)
 );
 
 

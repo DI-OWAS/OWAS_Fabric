@@ -1040,7 +1040,6 @@ wire Tile_X6Y0_UserCLKo;
 wire Tile_X7Y0_UserCLKo;
 wire Tile_X8Y0_UserCLKo;
 wire Tile_X9Y0_UserCLKo;
-wire Tile_X10Y0_UserCLKo;
 wire Tile_X0Y1_UserCLKo;
 wire Tile_X1Y1_UserCLKo;
 wire Tile_X2Y1_UserCLKo;
@@ -1051,7 +1050,6 @@ wire Tile_X6Y1_UserCLKo;
 wire Tile_X7Y1_UserCLKo;
 wire Tile_X8Y1_UserCLKo;
 wire Tile_X9Y1_UserCLKo;
-wire Tile_X10Y1_UserCLKo;
 wire Tile_X0Y2_UserCLKo;
 wire Tile_X1Y2_UserCLKo;
 wire Tile_X2Y2_UserCLKo;
@@ -1062,7 +1060,6 @@ wire Tile_X6Y2_UserCLKo;
 wire Tile_X7Y2_UserCLKo;
 wire Tile_X8Y2_UserCLKo;
 wire Tile_X9Y2_UserCLKo;
-wire Tile_X10Y2_UserCLKo;
 wire Tile_X0Y3_UserCLKo;
 wire Tile_X1Y3_UserCLKo;
 wire Tile_X2Y3_UserCLKo;
@@ -1073,7 +1070,6 @@ wire Tile_X6Y3_UserCLKo;
 wire Tile_X7Y3_UserCLKo;
 wire Tile_X8Y3_UserCLKo;
 wire Tile_X9Y3_UserCLKo;
-wire Tile_X10Y3_UserCLKo;
 wire Tile_X0Y4_UserCLKo;
 wire Tile_X1Y4_UserCLKo;
 wire Tile_X2Y4_UserCLKo;
@@ -1084,7 +1080,6 @@ wire Tile_X6Y4_UserCLKo;
 wire Tile_X7Y4_UserCLKo;
 wire Tile_X8Y4_UserCLKo;
 wire Tile_X9Y4_UserCLKo;
-wire Tile_X10Y4_UserCLKo;
 wire Tile_X0Y5_UserCLKo;
 wire Tile_X1Y5_UserCLKo;
 wire Tile_X2Y5_UserCLKo;
@@ -1095,7 +1090,6 @@ wire Tile_X6Y5_UserCLKo;
 wire Tile_X7Y5_UserCLKo;
 wire Tile_X8Y5_UserCLKo;
 wire Tile_X9Y5_UserCLKo;
-wire Tile_X10Y5_UserCLKo;
 wire Tile_X0Y6_UserCLKo;
 wire Tile_X1Y6_UserCLKo;
 wire Tile_X2Y6_UserCLKo;
@@ -1106,7 +1100,6 @@ wire Tile_X6Y6_UserCLKo;
 wire Tile_X7Y6_UserCLKo;
 wire Tile_X8Y6_UserCLKo;
 wire Tile_X9Y6_UserCLKo;
-wire Tile_X10Y6_UserCLKo;
 wire Tile_X0Y7_UserCLKo;
 wire Tile_X1Y7_UserCLKo;
 wire Tile_X2Y7_UserCLKo;
@@ -1117,7 +1110,6 @@ wire Tile_X6Y7_UserCLKo;
 wire Tile_X7Y7_UserCLKo;
 wire Tile_X8Y7_UserCLKo;
 wire Tile_X9Y7_UserCLKo;
-wire Tile_X10Y7_UserCLKo;
 wire Tile_X0Y8_UserCLKo;
 wire Tile_X1Y8_UserCLKo;
 wire Tile_X2Y8_UserCLKo;
@@ -1128,7 +1120,6 @@ wire Tile_X6Y8_UserCLKo;
 wire Tile_X7Y8_UserCLKo;
 wire Tile_X8Y8_UserCLKo;
 wire Tile_X9Y8_UserCLKo;
-wire Tile_X10Y8_UserCLKo;
 wire Tile_X0Y9_UserCLKo;
 wire Tile_X1Y9_UserCLKo;
 wire Tile_X2Y9_UserCLKo;
@@ -1139,7 +1130,6 @@ wire Tile_X6Y9_UserCLKo;
 wire Tile_X7Y9_UserCLKo;
 wire Tile_X8Y9_UserCLKo;
 wire Tile_X9Y9_UserCLKo;
-wire Tile_X10Y9_UserCLKo;
 wire Tile_X0Y10_UserCLKo;
 wire Tile_X1Y10_UserCLKo;
 wire Tile_X2Y10_UserCLKo;
@@ -1150,7 +1140,6 @@ wire Tile_X6Y10_UserCLKo;
 wire Tile_X7Y10_UserCLKo;
 wire Tile_X8Y10_UserCLKo;
 wire Tile_X9Y10_UserCLKo;
-wire Tile_X10Y10_UserCLKo;
 wire Tile_X0Y11_UserCLKo;
 wire Tile_X1Y11_UserCLKo;
 wire Tile_X2Y11_UserCLKo;
@@ -1161,7 +1150,6 @@ wire Tile_X6Y11_UserCLKo;
 wire Tile_X7Y11_UserCLKo;
 wire Tile_X8Y11_UserCLKo;
 wire Tile_X9Y11_UserCLKo;
-wire Tile_X10Y11_UserCLKo;
 wire Tile_X0Y12_UserCLKo;
 wire Tile_X1Y12_UserCLKo;
 wire Tile_X2Y12_UserCLKo;
@@ -1172,7 +1160,6 @@ wire Tile_X6Y12_UserCLKo;
 wire Tile_X7Y12_UserCLKo;
 wire Tile_X8Y12_UserCLKo;
 wire Tile_X9Y12_UserCLKo;
-wire Tile_X10Y12_UserCLKo;
 wire Tile_X0Y13_UserCLKo;
 wire Tile_X1Y13_UserCLKo;
 wire Tile_X2Y13_UserCLKo;
@@ -1183,7 +1170,6 @@ wire Tile_X6Y13_UserCLKo;
 wire Tile_X7Y13_UserCLKo;
 wire Tile_X8Y13_UserCLKo;
 wire Tile_X9Y13_UserCLKo;
-wire Tile_X10Y13_UserCLKo;
 wire Tile_X0Y14_UserCLKo;
 wire Tile_X1Y14_UserCLKo;
 wire Tile_X2Y14_UserCLKo;
@@ -1194,7 +1180,6 @@ wire Tile_X6Y14_UserCLKo;
 wire Tile_X7Y14_UserCLKo;
 wire Tile_X8Y14_UserCLKo;
 wire Tile_X9Y14_UserCLKo;
-wire Tile_X10Y14_UserCLKo;
 wire Tile_X0Y15_UserCLKo;
 wire Tile_X1Y15_UserCLKo;
 wire Tile_X2Y15_UserCLKo;
@@ -1205,7 +1190,6 @@ wire Tile_X6Y15_UserCLKo;
 wire Tile_X7Y15_UserCLKo;
 wire Tile_X8Y15_UserCLKo;
 wire Tile_X9Y15_UserCLKo;
-wire Tile_X10Y15_UserCLKo;
 wire Tile_X0Y16_UserCLKo;
 wire Tile_X1Y16_UserCLKo;
 wire Tile_X2Y16_UserCLKo;
@@ -1216,7 +1200,6 @@ wire Tile_X6Y16_UserCLKo;
 wire Tile_X7Y16_UserCLKo;
 wire Tile_X8Y16_UserCLKo;
 wire Tile_X9Y16_UserCLKo;
-wire Tile_X10Y16_UserCLKo;
 wire Tile_X0Y17_UserCLKo;
 wire Tile_X1Y17_UserCLKo;
 wire Tile_X2Y17_UserCLKo;
@@ -1227,7 +1210,6 @@ wire Tile_X6Y17_UserCLKo;
 wire Tile_X7Y17_UserCLKo;
 wire Tile_X8Y17_UserCLKo;
 wire Tile_X9Y17_UserCLKo;
-wire Tile_X10Y17_UserCLKo;
  //configuration signal declarations
 
 wire[FrameBitsPerRow -1:0] Row_Y0_FrameData;
@@ -5621,7 +5603,6 @@ assign Column_X10_FrameStrobe = FrameStrobe[MaxFramesPerCol*(10+1)-1:MaxFramesPe
     .S2BEGb(Tile_X10Y0_S2BEGb),
     .S4BEG(Tile_X10Y0_S4BEG),
     .UserCLK(Tile_X9Y0_UserCLKo),
-    .UserCLKo(Tile_X10Y0_UserCLKo),
     .FrameData(Tile_X9Y0_FrameData_O),
     .FrameData_O(Tile_X10Y0_FrameData_O),
     .FrameStrobe(Tile_X10Y1_FrameStrobe_O),
@@ -6629,9 +6610,7 @@ assign Column_X10_FrameStrobe = FrameStrobe[MaxFramesPerCol*(10+1)-1:MaxFramesPe
     .NPU_XBAR_SEL3(Tile_X10Y1_NPU_XBAR_SEL3),
     .FAB_USER_CLK(Tile_X10Y1_FAB_USER_CLK),
     .Tile_X0Y0_UserCLK(Tile_X9Y1_UserCLKo),
-    .Tile_X0Y0_UserCLKo(Tile_X10Y1_UserCLKo),
     .Tile_X0Y1_UserCLK(Tile_X9Y2_UserCLKo),
-    .Tile_X0Y1_UserCLKo(Tile_X10Y2_UserCLKo),
     .Tile_X0Y0_FrameData(Tile_X9Y1_FrameData_O),
     .Tile_X0Y0_FrameData_O(Tile_X10Y1_FrameData_O),
     .Tile_X0Y0_FrameStrobe_O(Tile_X10Y1_FrameStrobe_O),
@@ -7818,9 +7797,7 @@ assign Column_X10_FrameStrobe = FrameStrobe[MaxFramesPerCol*(10+1)-1:MaxFramesPe
     .NPU_XBAR_SEL3(Tile_X10Y3_NPU_XBAR_SEL3),
     .FAB_USER_CLK(Tile_X10Y3_FAB_USER_CLK),
     .Tile_X0Y0_UserCLK(Tile_X9Y3_UserCLKo),
-    .Tile_X0Y0_UserCLKo(Tile_X10Y3_UserCLKo),
     .Tile_X0Y1_UserCLK(Tile_X9Y4_UserCLKo),
-    .Tile_X0Y1_UserCLKo(Tile_X10Y4_UserCLKo),
     .Tile_X0Y0_FrameData(Tile_X9Y3_FrameData_O),
     .Tile_X0Y0_FrameData_O(Tile_X10Y3_FrameData_O),
     .Tile_X0Y0_FrameStrobe_O(Tile_X10Y3_FrameStrobe_O),
@@ -9007,9 +8984,7 @@ assign Column_X10_FrameStrobe = FrameStrobe[MaxFramesPerCol*(10+1)-1:MaxFramesPe
     .NPU_XBAR_SEL3(Tile_X10Y5_NPU_XBAR_SEL3),
     .FAB_USER_CLK(Tile_X10Y5_FAB_USER_CLK),
     .Tile_X0Y0_UserCLK(Tile_X9Y5_UserCLKo),
-    .Tile_X0Y0_UserCLKo(Tile_X10Y5_UserCLKo),
     .Tile_X0Y1_UserCLK(Tile_X9Y6_UserCLKo),
-    .Tile_X0Y1_UserCLKo(Tile_X10Y6_UserCLKo),
     .Tile_X0Y0_FrameData(Tile_X9Y5_FrameData_O),
     .Tile_X0Y0_FrameData_O(Tile_X10Y5_FrameData_O),
     .Tile_X0Y0_FrameStrobe_O(Tile_X10Y5_FrameStrobe_O),
@@ -10196,9 +10171,7 @@ assign Column_X10_FrameStrobe = FrameStrobe[MaxFramesPerCol*(10+1)-1:MaxFramesPe
     .NPU_XBAR_SEL3(Tile_X10Y7_NPU_XBAR_SEL3),
     .FAB_USER_CLK(Tile_X10Y7_FAB_USER_CLK),
     .Tile_X0Y0_UserCLK(Tile_X9Y7_UserCLKo),
-    .Tile_X0Y0_UserCLKo(Tile_X10Y7_UserCLKo),
     .Tile_X0Y1_UserCLK(Tile_X9Y8_UserCLKo),
-    .Tile_X0Y1_UserCLKo(Tile_X10Y8_UserCLKo),
     .Tile_X0Y0_FrameData(Tile_X9Y7_FrameData_O),
     .Tile_X0Y0_FrameData_O(Tile_X10Y7_FrameData_O),
     .Tile_X0Y0_FrameStrobe_O(Tile_X10Y7_FrameStrobe_O),
@@ -11385,9 +11358,7 @@ assign Column_X10_FrameStrobe = FrameStrobe[MaxFramesPerCol*(10+1)-1:MaxFramesPe
     .NPU_XBAR_SEL3(Tile_X10Y9_NPU_XBAR_SEL3),
     .FAB_USER_CLK(Tile_X10Y9_FAB_USER_CLK),
     .Tile_X0Y0_UserCLK(Tile_X9Y9_UserCLKo),
-    .Tile_X0Y0_UserCLKo(Tile_X10Y9_UserCLKo),
     .Tile_X0Y1_UserCLK(Tile_X9Y10_UserCLKo),
-    .Tile_X0Y1_UserCLKo(Tile_X10Y10_UserCLKo),
     .Tile_X0Y0_FrameData(Tile_X9Y9_FrameData_O),
     .Tile_X0Y0_FrameData_O(Tile_X10Y9_FrameData_O),
     .Tile_X0Y0_FrameStrobe_O(Tile_X10Y9_FrameStrobe_O),
@@ -12801,9 +12772,7 @@ assign Column_X10_FrameStrobe = FrameStrobe[MaxFramesPerCol*(10+1)-1:MaxFramesPe
     .NPU_XBAR_SEL3(Tile_X10Y11_NPU_XBAR_SEL3),
     .FAB_USER_CLK(Tile_X10Y11_FAB_USER_CLK),
     .Tile_X0Y0_UserCLK(Tile_X9Y11_UserCLKo),
-    .Tile_X0Y0_UserCLKo(Tile_X10Y11_UserCLKo),
     .Tile_X0Y1_UserCLK(Tile_X9Y12_UserCLKo),
-    .Tile_X0Y1_UserCLKo(Tile_X10Y12_UserCLKo),
     .Tile_X0Y0_FrameData(Tile_X9Y11_FrameData_O),
     .Tile_X0Y0_FrameData_O(Tile_X10Y11_FrameData_O),
     .Tile_X0Y0_FrameStrobe_O(Tile_X10Y11_FrameStrobe_O),
@@ -13990,9 +13959,7 @@ assign Column_X10_FrameStrobe = FrameStrobe[MaxFramesPerCol*(10+1)-1:MaxFramesPe
     .NPU_XBAR_SEL3(Tile_X10Y13_NPU_XBAR_SEL3),
     .FAB_USER_CLK(Tile_X10Y13_FAB_USER_CLK),
     .Tile_X0Y0_UserCLK(Tile_X9Y13_UserCLKo),
-    .Tile_X0Y0_UserCLKo(Tile_X10Y13_UserCLKo),
     .Tile_X0Y1_UserCLK(Tile_X9Y14_UserCLKo),
-    .Tile_X0Y1_UserCLKo(Tile_X10Y14_UserCLKo),
     .Tile_X0Y0_FrameData(Tile_X9Y13_FrameData_O),
     .Tile_X0Y0_FrameData_O(Tile_X10Y13_FrameData_O),
     .Tile_X0Y0_FrameStrobe_O(Tile_X10Y13_FrameStrobe_O),
@@ -15179,9 +15146,7 @@ assign Column_X10_FrameStrobe = FrameStrobe[MaxFramesPerCol*(10+1)-1:MaxFramesPe
     .NPU_XBAR_SEL3(Tile_X10Y15_NPU_XBAR_SEL3),
     .FAB_USER_CLK(Tile_X10Y15_FAB_USER_CLK),
     .Tile_X0Y0_UserCLK(Tile_X9Y15_UserCLKo),
-    .Tile_X0Y0_UserCLKo(Tile_X10Y15_UserCLKo),
     .Tile_X0Y1_UserCLK(Tile_X9Y16_UserCLKo),
-    .Tile_X0Y1_UserCLKo(Tile_X10Y16_UserCLKo),
     .Tile_X0Y0_FrameData(Tile_X9Y15_FrameData_O),
     .Tile_X0Y0_FrameData_O(Tile_X10Y15_FrameData_O),
     .Tile_X0Y0_FrameStrobe_O(Tile_X10Y15_FrameStrobe_O),
@@ -16133,7 +16098,6 @@ assign Column_X10_FrameStrobe = FrameStrobe[MaxFramesPerCol*(10+1)-1:MaxFramesPe
     .N2BEGb(Tile_X10Y17_N2BEGb),
     .N4BEG(Tile_X10Y17_N4BEG),
     .UserCLK(Tile_X9Y17_UserCLKo),
-    .UserCLKo(Tile_X10Y17_UserCLKo),
     .FrameData(Tile_X9Y17_FrameData_O),
     .FrameData_O(Tile_X10Y17_FrameData_O),
     .FrameStrobe(Column_X10_FrameStrobe),

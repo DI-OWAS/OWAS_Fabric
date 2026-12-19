@@ -1,10 +1,10 @@
-fabulous_generated_sha256: 1e7e8a1811bded16f81d24d6f15f5bbf5174629285cc991cff366293b5a65366
+fabulous_generated_sha256: cc14ae37b3f1f9ebdc89bc8709b5b81c7b772190a658ca3645ed2cc0675e4b1f
 X0Y0:
   EAST:
   - max_distance: null
     min_distance: null
     pins:
-    - Tile_X0Y0_UserCLKo
+    - 1
     reverse_result: false
     sort_mode: bus_major
   - max_distance: null
@@ -147,7 +147,7 @@ X0Y1:
   - max_distance: null
     min_distance: null
     pins:
-    - Tile_X0Y1_UserCLKo
+    - 1
     reverse_result: false
     sort_mode: bus_major
   - max_distance: null
