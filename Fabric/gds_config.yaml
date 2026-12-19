@@ -54,6 +54,42 @@ pdk::ihp-sg13cmos5l:
   RT_CLOCK_MAX_LAYER: Metal4
   OPENROAD_THREADS: 12
   MAGIC_EXT_SHORT_RESISTOR: true
+  # Fabric timing model of the stitched fabric (FABulous.FabricTimingModel, runs fab-sta = OpenSTA 3.1.0 of the devshell)
+  RUN_FABRIC_TIMING_MODEL: true
+  FABRIC_TIMING_VIEWS:
+    slow: nom_slow_1p08V_125C
+    typ: nom_typ_1p20V_25C
+    fast: nom_fast_1p32V_m40C
+  FABRIC_TIMING_EXTRA_LIBS:
+    nom_typ_1p20V_25C:
+    - dir::../../Tile/include/cmos5l/konrads_cells/lib/kip_smallcells_tt_1p20V_25C-doiacuxuzprmzndo7odyhfnjje.lib
+    nom_fast_1p32V_m40C:
+    - dir::../../Tile/include/cmos5l/konrads_cells/lib/kip_smallcells_ff_1p32V_m40C-qfdaiz9qxigwpf5ifmgypthmmw.lib
+    nom_slow_1p08V_125C:
+    - dir::../../Tile/include/cmos5l/konrads_cells/lib/kip_smallcells_ss_1p08V_125C-be98ciu9njdkxnjxp13rwwsrwc.lib
+  # The timing owner's OWAS example values, kept for comparability (not derived here)
+  FABRIC_TIMING_MARGINS: {slow: 0.055, typ: 0.025, fast: 0.02}
+  # One UserCLK pin per fabric row; FAB_USER_CLK outputs forward a row clock to the NPU
+  FABRIC_TIMING_CLOCK_PATTERN: 'Tile_X0Y\d+_UserCLK'
+  FABRIC_TIMING_FORWARDED_SUFFIX: _FAB_USER_CLK
+  FABRIC_TIMING_REGISTER: sg13cmos5l_dfrbpq_1
+  FABRIC_TIMING_IGNORED_CELLS: [latch, sg13cmos5l_antennanp]
+  FABRIC_TIMING_REGISTER_TIES: {RESET_B: 1}
+  # Timing owner's R2 rule (docs/owas.md): FLUT registers, not their local enable/set-reset nets.
+  # NPU_SLICE: its BEL flops are the only registers on the NPU act pins (none sampled without it)
+  FABRIC_TIMING_ENDPOINT_TILE_TYPES: [FLUT51PSDM, NPU_SLICE]
+  FABRIC_TIMING_EXCLUDE_CAPTURE_NETS:
+  - FLUT51PSDM:Inst_FLUT51PSDM_switch_matrix.L?_EN
+  - FLUT51PSDM:Inst_FLUT51PSDM_switch_matrix.L?_SR
+  FABRIC_TIMING_PATHS_PER_PIN: 2
+  FABRIC_TIMING_GRID:
+    clock: [0, 0.02, 0.1, 0.25, 0.5, 0.8, 1.0, 1.2]
+    data: [0, 0.02, 0.1, 0.25, 0.5, 0.8]
+    loads: [0, 0.005, 0.02, 0.05, 0.1, 0.2]
+  # Boundary pins slower than MAX_TRANSITION_CONSTRAINT at zero load fail the step
+  FABRIC_TIMING_MAX_TRANSITION: 0.8
+  # ~4.5 GB per sweep worker on this fabric (3 corners one after another)
+  FABRIC_TIMING_JOBS: 6
 pdk::ihp-sg13g2:
   PDN_VERTICAL_LAYER: TopMetal1
   PDN_HORIZONTAL_LAYER: TopMetal2
