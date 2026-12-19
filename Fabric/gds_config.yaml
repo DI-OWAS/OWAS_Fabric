@@ -72,6 +72,9 @@ pdk::ihp-sg13cmos5l:
   # One UserCLK pin per fabric row; FAB_USER_CLK outputs forward a row clock to the NPU
   FABRIC_TIMING_CLOCK_PATTERN: 'Tile_X0Y\d+_UserCLK'
   FABRIC_TIMING_FORWARDED_SUFFIX: _FAB_USER_CLK
+  # NPU pins: keep only the row clock of the flop in their own tile (the eFPGA timing contract)
+  FABRIC_TIMING_REGISTERED_PINS: 'Tile_X\d+Y\d+_NPU_\w+'
+  FABRIC_TIMING_REGISTERED_PIN_COUNT: 606
   FABRIC_TIMING_REGISTER: sg13cmos5l_dfrbpq_1
   FABRIC_TIMING_IGNORED_CELLS: [latch, sg13cmos5l_antennanp]
   FABRIC_TIMING_REGISTER_TIES: {RESET_B: 1}
