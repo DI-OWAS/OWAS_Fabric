@@ -1,4 +1,4 @@
-DIE_AREA: [0, 0, 91.2, 62.58]
+DIE_AREA: [0, 0, 91.2, 60.9]
 
 pdk::gf180mcuD:
   DIE_AREA: [0, 0, 320, 250]
@@ -47,7 +47,7 @@ pdk::ihp-sg13cmos5l:
   - 1.44
   - 0.96
   - 89.76
-  - 61.44
+  - 57.66
   DESIGN_REPAIR_TIE_FANOUT: false
   FABULOUS_TARGETED_REPAIR_USE_REPAIR_DESIGN: true
   FABULOUS_TARGETED_REPAIR_SLEW_LIMIT: 0.3

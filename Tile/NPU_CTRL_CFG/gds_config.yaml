@@ -1,4 +1,4 @@
-DIE_AREA: [0, 0, 510.72, 62.58]
+DIE_AREA: [0, 0, 510.72, 60.9]
 
 # Supertiles have no plain UserCLK port, so the clock ports are listed explicitly.
 pdk::ihp-sg13cmos5l:
@@ -47,7 +47,7 @@ pdk::ihp-sg13cmos5l:
   - 1.44
   - 0.96
   - 509.28
-  - 61.44
+  - 57.66
   DESIGN_REPAIR_TIE_FANOUT: false
   FABULOUS_TARGETED_REPAIR_USE_REPAIR_DESIGN: true
   FABULOUS_TARGETED_REPAIR_SLEW_LIMIT: 0.3
