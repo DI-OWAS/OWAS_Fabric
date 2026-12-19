@@ -16,6 +16,9 @@ pdk::ihp-sg13cmos5l:
     -OpenROAD.GlobalRouting: FABulous.ClockFirstRouting
     +FABulous.DetailedRoutingTimed: FABulous.ClockStripCheck
     +OpenROAD.Floorplan: FABulous.CoreRows
+    # Slew-free fabric 12-19: functional nets judged by slew + cap with extracted RC, fanout reported only (user rule C, see the split-congestion analysis)
+    +Odb.ManualGlobalPlacement: FABulous.TargetedRepair
+    +OpenROAD.GlobalRouting: FABulous.TargetedRepairPostGRT
   FABULOUS_CLOCK_PINS:
   - UserCLK
   FABULOUS_CLOCK_PASS_OUTPUTS:
@@ -33,3 +36,35 @@ pdk::ihp-sg13cmos5l:
   - 0.96
   - 87.84
   - 46.32
+  DESIGN_REPAIR_TIE_FANOUT: false
+  FABULOUS_TARGETED_REPAIR_USE_REPAIR_DESIGN: true
+  FABULOUS_TARGETED_REPAIR_SLEW_LIMIT: 0.3
+  FABULOUS_TARGETED_REPAIR_MAX_FANOUT: 8
+  FABULOUS_TARGETED_REPAIR_BUFFER: sg13cmos5l_buf_4/A/X
+  FABULOUS_TARGETED_REPAIR_UPSIZE:
+    sg13cmos5l_mux2_1: sg13cmos5l_mux2_2
+    sg13cmos5l_a21oi_1: sg13cmos5l_a21oi_2
+    sg13cmos5l_inv_1: sg13cmos5l_inv_4
+    sg13cmos5l_inv_2: sg13cmos5l_inv_4
+    sg13cmos5l_nand2_1: sg13cmos5l_nand2_2
+    sg13cmos5l_nor2_1: sg13cmos5l_nor2_2
+    sg13cmos5l_nor3_1: sg13cmos5l_nor3_2
+    sg13cmos5l_and2_1: sg13cmos5l_and2_2
+    sg13cmos5l_or2_1: sg13cmos5l_or2_2
+    sg13cmos5l_a21o_1: sg13cmos5l_a21o_2
+    sg13cmos5l_buf_1: sg13cmos5l_buf_4
+    sg13cmos5l_buf_2: sg13cmos5l_buf_4
+  FABULOUS_TARGETED_REPAIR_SKIP_CELLS:
+  - latch
+  RSZ_DONT_TOUCH_RX: .*clk_pass_buf.*|.*clk_leaf_buf.*|.*Frame(Data|Strobe).*|.*UserCLK.*
+  STA_EXTRA_CORNER_TCL_FILE: dir::../../../../FABulous/fabulous/fabric_generator/gds_generator/script/functional_slew.tcl
+  SETUP_VIOLATION_CORNERS:
+  - ''
+  OUTPUT_CAP_LOAD: 140
+meta:
+  version: 2
+  substituting_steps:
+    +FABulous.RCX: OpenROAD.STAPostPNR
+    +Checker.MaxSlewViolations: FABulous.FunctionalMaxSlewViolations
+    +FABulous.FunctionalMaxSlewViolations: FABulous.FunctionalMaxCapViolations
+RSZ_DONT_TOUCH_RX: .*clk_pass_buf.*|.*clk_leaf_buf.*|.*Frame(Data|Strobe).*|.*UserCLK.*
