@@ -1,4 +1,4 @@
-DIE_AREA: [0, 0, 110.4, 2301.6]
+DIE_AREA: [0, 0, 91.2, 2301.6]
 
 pdk::gf180mcuD:
   DIE_AREA: [0, 0, 320, 320]
@@ -6,4 +6,71 @@ pdk::gf180mcuD:
 pdk::ihp-sg13cmos5l:
   PL_TARGET_DENSITY_PCT: 70
   GPL_CELL_PADDING: 2
-  DPL_CELL_PADDING: 2
+  FABULOUS_LOOP_SUBSTITUTE_STEPS:
+    FABulous.DiodesOnPorts: FABulous.PortDiodesAtPins
+    +FABulous.PortDiodesAtPins: FABulous.ClockNetDiode
+    +Odb.ApplyDEFTemplate: FABulous.ClockPinLayer
+    +FABulous.ClockPinLayer: FABulous.ClockPassThrough
+    +Odb.ManualGlobalPlacement: FABulous.ClockBufferRow
+    +FABulous.ClockBufferRow: FABulous.LoadCells
+    -OpenROAD.GlobalRouting: FABulous.ClockFirstRouting
+    +FABulous.ClockFirstRouting: FABulous.ClockViaArray
+  FABULOUS_LOAD_CELLS:
+  - Tile_X0Y9_FrameStrobe[8]|*/GATE|sg13cmos5l_inv_16|sink
+  FABULOUS_CLOCK_PINS:
+  - Tile_X0Y0_UserCLKo
+  - Tile_X0Y1_UserCLKo
+  - Tile_X0Y2_UserCLKo
+  - Tile_X0Y3_UserCLKo
+  - Tile_X0Y4_UserCLKo
+  - Tile_X0Y5_UserCLKo
+  - Tile_X0Y6_UserCLKo
+  - Tile_X0Y7_UserCLKo
+  - Tile_X0Y8_UserCLKo
+  - Tile_X0Y9_UserCLKo
+  FABULOUS_CLOCK_BUFFER_PATTERNS:
+  - '*.clk_pass_buf'
+  FABULOUS_CLOCK_BUFFER_AT_INPUT_PIN: true
+  FABULOUS_CLOCK_BUFFER_ROW_SEARCH: 1
+  FABULOUS_CLOCK_PIN_ALIGN:
+  - Tile_X0Y0_UserCLK=Tile_X0Y0_UserCLKo
+  - Tile_X0Y1_UserCLK=Tile_X0Y1_UserCLKo
+  - Tile_X0Y2_UserCLK=Tile_X0Y2_UserCLKo
+  - Tile_X0Y3_UserCLK=Tile_X0Y3_UserCLKo
+  - Tile_X0Y4_UserCLK=Tile_X0Y4_UserCLKo
+  - Tile_X0Y5_UserCLK=Tile_X0Y5_UserCLKo
+  - Tile_X0Y6_UserCLK=Tile_X0Y6_UserCLKo
+  - Tile_X0Y7_UserCLK=Tile_X0Y7_UserCLKo
+  - Tile_X0Y8_UserCLK=Tile_X0Y8_UserCLKo
+  - Tile_X0Y9_UserCLK=Tile_X0Y9_UserCLKo
+  FABULOUS_CLOCK_FIRST_PORTS:
+  - Tile_X0Y0_UserCLKo
+  - Tile_X0Y1_UserCLKo
+  - Tile_X0Y2_UserCLKo
+  - Tile_X0Y3_UserCLKo
+  - Tile_X0Y4_UserCLKo
+  - Tile_X0Y5_UserCLKo
+  - Tile_X0Y6_UserCLKo
+  - Tile_X0Y7_UserCLKo
+  - Tile_X0Y8_UserCLKo
+  - Tile_X0Y9_UserCLKo
+  FABULOUS_CLOCK_VIA_ARRAY_PORTS:
+  - Tile_X0Y0_UserCLKo
+  - Tile_X0Y1_UserCLKo
+  - Tile_X0Y2_UserCLKo
+  - Tile_X0Y3_UserCLKo
+  - Tile_X0Y4_UserCLKo
+  - Tile_X0Y5_UserCLKo
+  - Tile_X0Y6_UserCLKo
+  - Tile_X0Y7_UserCLKo
+  - Tile_X0Y8_UserCLKo
+  - Tile_X0Y9_UserCLKo
+  FABULOUS_CLOCK_VIA_ARRAY_CUTS: 4
+  FABULOUS_CLOCK_VIA_ARRAY_WIDEN:
+  - Metal4
+  FABULOUS_CLOCK_VIA_ARRAY_SWEEP:
+  - Metal2
+  FABULOUS_CLOCK_VIA_ARRAY_HULL:
+  - Metal2
+  FABULOUS_CLOCK_PASS_CELL: sg13cmos5l_buf_16
+  FABULOUS_CLOCK_PIN_ROW_PITCH: 230.16

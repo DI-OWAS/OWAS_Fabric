@@ -19,3 +19,9 @@ fabulous run 'gen_tile FLUT51PSDM; gen_macro tile FLUT51PSDM'
 
 Only the custom latch is currently enabled. GDS and original SPICE files are
 unchanged, custom SPICE is not used by the abstract LVS flow.
+
+## RCX rules
+
+`rcx/sg13cmos5l.TYP.rules` is the OpenRCX rules file for the 5-layer CMOS5L
+stack (same file as the subsystem's `librelane/rcx/`). The PDK default
+`IHP_rcx_patterns.rules` is the 7-layer sg13g2 file.

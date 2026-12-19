@@ -1,5 +1,41 @@
-DIE_AREA: [0, 0, 110.4, 75.18]
-PDN_HOFFSET: 2.132
+DIE_AREA: [0, 0, 91.2, 47.46]
+PDN_HOFFSET: 20.444
 
 pdk::gf180mcuD:
   DIE_AREA: [0, 0, 320, 250]
+pdk::ihp-sg13cmos5l:
+  FABULOUS_LOOP_SUBSTITUTE_STEPS:
+    FABulous.DiodesOnPorts: FABulous.PortDiodesAtPins
+    +FABulous.PortDiodesAtPins: FABulous.ClockNetDiode
+    +Odb.ApplyDEFTemplate: FABulous.ClockPinLayer
+    +FABulous.ClockPinLayer: FABulous.ClockPassThrough
+    +Odb.ManualGlobalPlacement: FABulous.ClockBufferRow
+    OpenROAD.CTS: null
+    +OpenROAD.Floorplan: FABulous.CoreRows
+    -OpenROAD.GlobalRouting: FABulous.ClockFirstRouting
+    +FABulous.ClockFirstRouting: FABulous.ClockViaArray
+  RUN_CTS: false
+  FABULOUS_CLOCK_PINS:
+  - UserCLKo
+  FABULOUS_CLOCK_BUFFER_PATTERNS:
+  - '*.clk_pass_buf'
+  FABULOUS_CLOCK_BUFFER_AT_INPUT_PIN: true
+  FABULOUS_CLOCK_BUFFER_ROW_SEARCH: 1
+  FABULOUS_CLOCK_PIN_ALIGN:
+  - UserCLK=UserCLKo
+  FABULOUS_CLOCK_FIRST_PORTS:
+  - UserCLKo
+  FABULOUS_CLOCK_VIA_ARRAY_PORTS:
+  - UserCLKo
+  FABULOUS_CLOCK_VIA_ARRAY_CUTS: 4
+  FABULOUS_CLOCK_VIA_ARRAY_WIDEN:
+  - Metal4
+  FABULOUS_CLOCK_VIA_ARRAY_SWEEP:
+  - Metal2
+  FABULOUS_CLOCK_PASS_CELL: sg13cmos5l_buf_16
+  FABULOUS_CLOCK_PIN_CLEARANCE: 3.5
+  FABULOUS_CORE_AREA:
+  - 1.44
+  - 0.96
+  - 89.76
+  - 46.32

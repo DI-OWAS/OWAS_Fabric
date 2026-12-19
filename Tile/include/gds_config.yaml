@@ -10,6 +10,8 @@ DESIGN_REPAIR_BUFFER_INPUT_PORTS: False
 DESIGN_REPAIR_BUFFER_OUTPUT_PORTS: False
 
 PL_TIMING_DRIVEN: False
+# Signoff DRC is KLayout (IHP precheck deck), no Magic DRC: this also skips Checker.MagicDRC.
+RUN_MAGIC_DRC: False
 FABULOUS_DRT_TIMEOUT: 100000000000000000000000000000
 CLOCK_PERIOD: 20.0
 CLOCK_PORT: "UserCLK"
@@ -29,6 +31,8 @@ LEFT_MARGIN_MULT: 3
 RIGHT_MARGIN_MULT: 3
 
 DIODE_ON_PORTS: "both"
+# The resizer leaves the clock pass and leaf buffers and the frame nets alone.
+RSZ_DONT_TOUCH_RX: .*clk_pass_buf.*|.*clk_leaf_buf.*|.*Frame(Data|Strobe).*
 
 pdk::sky130A:
   #Floor planning
@@ -64,6 +68,14 @@ pdk::gf180mcuD:
 
 # Shared CMOS5L synthesis, small-latch views, placement and routing settings.
 pdk::ihp-sg13cmos5l:
+  # Timing constraints of the chip top (chip-di-owas units/top/rtl2gds: diowas_top_signoff.sdc, config.yaml),
+  # replacing the PDK placeholders (0.25 ns uncertainty, 5 % derate, fanout 10)
+  CLOCK_UNCERTAINTY_CONSTRAINT: 0.1
+  TIME_DERATING_CONSTRAINT: 0
+  CLOCK_TRANSITION_CONSTRAINT: 0.25
+  MAX_TRANSITION_CONSTRAINT: 0.8
+  # Mirrors the chip top SDC. Effective limit = min(this, IHP lib default_max_fanout 8) = 8
+  MAX_FANOUT_CONSTRAINT: 16
   DIODE_ON_PORTS: both
   RUN_LINTER: false
   DPL_CELL_PADDING: 0
@@ -118,7 +130,7 @@ pdk::ihp-sg13cmos5l:
   GRT_OVERFLOW_ITERS: 50
   GRT_ALLOW_CONGESTION: true
   RT_MIN_LAYER: Metal2
-  RT_MAX_LAYER: Metal4
+  RT_MAX_LAYER: TopMetal1
   GRT_ANTENNA_REPAIR_ITERS: 0
   DRT_ANTENNA_REPAIR_ITERS: 10
   DRT_ANTENNA_REPAIR_MARGIN: 0
@@ -127,7 +139,6 @@ pdk::ihp-sg13cmos5l:
   DRT_SAVE_SNAPSHOTS: true
   DESIGN_REPAIR_BUFFER_INPUT_PORTS: false
   DESIGN_REPAIR_BUFFER_OUTPUT_PORTS: false
-  RSZ_DONT_TOUCH_RX: ".*clk_pass_buf.*|.*clk_leaf_buf.*"
   RUN_POST_GRT_DESIGN_REPAIR: false
   RUN_POST_GRT_RESIZER_TIMING: false
   PDN_MULTILAYER: false
@@ -144,3 +155,17 @@ pdk::ihp-sg13cmos5l:
   - tri_buff
   - tri_buff_cell
   - sg13cmos5l_dlhq_*
+  # Tracked copy: the PDK default RCX rules are the 7-layer sg13g2 file (TopMetal1 extracted as thin Metal5)
+  RCX_RULESETS:
+    nom_*: dir::../../../include/cmos5l/rcx/sg13cmos5l.TYP.rules
+  FABULOUS_PDN_BAND_MARGIN: 0.3
+  FABULOUS_CLOCK_STRIP_FENCE: 1
+  FABULOUS_CLOCK_LEAF_CELL: sg13cmos5l_buf_4
+  FABULOUS_CLOCK_PIN_LAYER: TopMetal1
+  FABULOUS_CLOCK_PASS_OUTPUTS:
+  - '*UserCLKo'
+  FABULOUS_PORT_DIODE_PORTS: in
+  FABULOUS_DRT_REPAIR_ROUTING_LAYERS: true
+  # PDK tech LEF with all antenna ratio limits x0.85, so the in-flow antenna repair keeps a margin.
+  TECH_LEFS:
+    '*': dir::../../../include/cmos5l/antenna/sg13cmos5l_tech_ant085.lef

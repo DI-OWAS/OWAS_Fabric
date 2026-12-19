@@ -1,12 +1,13 @@
 RUN_POST_GPL_DESIGN_REPAIR: False
 RUN_POST_CTS_RESIZER_TIMING: False
-DESIGN_REPAIR_BUFFER_INPUT_PORTS: False
 PDN_ENABLE_RAILS: False
 RUN_ANTENNA_REPAIR: False
 RUN_FILL_INSERTION: False
 RUN_TAP_ENDCAP_INSERTION: False
 RUN_CTS: False
 RUN_IRDROP_REPORT: False
+# Signoff DRC is KLayout (IHP precheck deck), no Magic DRC: this also skips Checker.MagicDRC.
+RUN_MAGIC_DRC: False
 ERROR_ON_SYNTH_CHECKS: False
 
 GRT_ANTENNA_REPAIR_ITERS: 0
@@ -18,7 +19,7 @@ MAGIC_EXT_UNIQUE: notopports
 #DRT_OPT_ITERS: 1
 KLAYOUT_CONFLICT_RESOLUTION: "SkipNewCell"
 
-FABULOUS_HALO_SPACING: [ 15, 15, 1, 1 ]
+FABULOUS_HALO_SPACING: [ 0, 0, 0, 0 ]
 FABULOUS_TILE_SPACING: [ 0, 0 ]
 
 pdk::sky130A:
@@ -39,20 +40,20 @@ pdk::sky130A:
   RT_MAX_LAYER: "met4"
 
 pdk::ihp-sg13cmos5l:
+  # Timing constraints of the chip top (chip-di-owas units/top/rtl2gds: diowas_top_signoff.sdc, config.yaml),
+  # replacing the PDK placeholders (0.25 ns uncertainty, 5 % derate, fanout 10)
+  CLOCK_UNCERTAINTY_CONSTRAINT: 0.1
+  TIME_DERATING_CONSTRAINT: 0
+  CLOCK_TRANSITION_CONSTRAINT: 0.25
+  MAX_TRANSITION_CONSTRAINT: 0.8
+  # Mirrors the chip top SDC. Effective limit = min(this, IHP lib default_max_fanout 8) = 8
+  MAX_FANOUT_CONSTRAINT: 16
   # The stitch powers the fabric with Odb.FABulousPDN (copies the tile VPWR/VGND pins), so no PDN_* here.
   # Stitch routing (edge pins across the halo) stays on Metal4 and below; TopMetal1 is left to the top level.
   RT_MAX_LAYER: Metal4
   RT_CLOCK_MAX_LAYER: Metal4
   OPENROAD_THREADS: 12
-  # Wide UserCLK spine; OpenRCX ignores the NDR width, so its extracted R is pessimistic.
-  NON_DEFAULT_RULES:
-    clk_spine:
-      width: ["*3"]
-      spacing: ["*2"]
-      via: null
-  DRT_ASSIGN_NDR:
-    "^UserCLK$": clk_spine
-
+  MAGIC_EXT_SHORT_RESISTOR: true
 pdk::ihp-sg13g2:
   PDN_VERTICAL_LAYER: TopMetal1
   PDN_HORIZONTAL_LAYER: TopMetal2
