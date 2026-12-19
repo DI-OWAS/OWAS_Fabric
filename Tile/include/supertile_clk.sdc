@@ -41,7 +41,22 @@ set_driving_cell \
     -pin [lindex [split $::env(SYNTH_CLK_DRIVING_CELL) "/"] 1] \
     $clk_ports
 
-set_load [expr $::env(OUTPUT_CAP_LOAD) / 1000.0] [all_outputs]
+# OUTPUT_CAP_LOAD models the neighbour tile's data-input load; clock pass-through outputs (FABulous.ClockPassThrough
+# buffer) drive the next tile's clock pin instead and are checked with their real load at eFPGA level
+set clock_pass_buffer_pattern "*clk_pass_buf"
+set clock_pass_names [list]
+set clock_pass_buffers [get_cells -quiet $clock_pass_buffer_pattern]
+if { [llength $clock_pass_buffers] > 0 } {
+    set clock_pass_nets [get_nets -quiet -of_objects [get_pins -of_objects $clock_pass_buffers -filter "direction == output"]]
+    foreach p [get_ports -quiet -of_objects $clock_pass_nets] { lappend clock_pass_names [get_full_name $p] }
+}
+set data_outputs [list]
+foreach p [all_outputs] {
+    if { [get_full_name $p] ni $clock_pass_names } { lappend data_outputs [get_full_name $p] }
+}
+if { [llength $data_outputs] > 0 } {
+    set_load [expr $::env(OUTPUT_CAP_LOAD) / 1000.0] [get_ports $data_outputs]
+}
 set_clock_uncertainty $::env(CLOCK_UNCERTAINTY_CONSTRAINT) $clocks
 set_clock_transition $::env(CLOCK_TRANSITION_CONSTRAINT) $clocks
 set_timing_derate -early [expr 1-[expr $::env(TIME_DERATING_CONSTRAINT) / 100.0]]
